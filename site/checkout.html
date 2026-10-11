@@ -86,9 +86,9 @@
           <h2>Payment</h2>
           <p class="checkout-payment-notice">
             <i class="fa-solid fa-circle-info"></i>
-            Placing your order takes you to a real Stripe-hosted checkout page (test mode — use
-            card <strong>4242 4242 4242 4242</strong>, any future expiry, any CVC). Your order is
-            saved as <strong>Pending Payment</strong> until that completes.
+            Continuing takes you to a real Stripe-hosted checkout page (test mode — use card
+            <strong>4242 4242 4242 4242</strong>, any future expiry, any CVC). Your order is placed
+            once payment succeeds; if you cancel, your cart is kept as it is.
           </p>
         </section>
       </div>
@@ -97,7 +97,7 @@
         <h2>Order Summary</h2>
         <div class="order-summary-items" id="checkout-summary-items"></div>
         <div class="order-summary-rows" id="checkout-summary-rows"></div>
-        <button type="button" class="btn-primary" style="width: 100%;" id="checkout-place-order-btn">Place Order</button>
+        <button type="button" class="btn-primary" style="width: 100%;" id="checkout-place-order-btn">Continue to Payment</button>
         <div id="checkout-form-message" class="form-message" role="status"></div>
       </aside>
     </div>

@@ -2,18 +2,12 @@
 // after a successful Checkout Session -- to the real
 // GET /api/checkout/session-status endpoint.
 //
-// There's no webhook anywhere in this app (see checkoutService on the
-// backend), so this polling loop is the ONLY place a payment actually gets
-// confirmed server-side. A buyer who closes the tab before this finishes
-// polling leaves their order stuck on pending_payment until they revisit
-// this exact URL (Stripe's success_url, with session_id) again.
-//
-// session-status only ever returns { status } -- no order/checkout_group_id
-// details -- so there's nothing here to build a real order summary from.
-// The "View Order" link instead uses the checkout_group_id checkout.js
-// stashed in sessionStorage right before redirecting to Stripe; if that's
-// missing (e.g. this URL was reopened in a fresh tab/session), the link
-// falls back to the account orders page rather than guessing a group id.
+// Orders are created only once Stripe confirms payment: normally by the
+// backend's Stripe webhook, and otherwise by session-status itself, which
+// fulfils a paid session that the webhook hasn't reached yet. Either way
+// the response carries the checkout_group_id the "View Order" link needs.
+// The short polling loop covers the moment between Stripe redirecting here
+// and Stripe marking the session paid.
 
 const POLL_ATTEMPTS = 5;
 const POLL_DELAY_MS = 1500;
@@ -51,8 +45,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   showOnly(loadingEl);
 
-  let status = null;
-  let requestFailed = false;
+  let body = null;
 
   for (let attempt = 0; attempt < POLL_ATTEMPTS; attempt++) {
     const res = await window.MarketplaceAuth.fetchWithAuth(
@@ -60,37 +53,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
 
     if (!res.ok) {
-      requestFailed = true;
+      body = null;
       break;
     }
 
-    const body = await res.json();
-    status = body.status;
-    if (status === 'paid') break;
+    body = await res.json();
+    if (body.status === 'paid') break;
 
     if (attempt < POLL_ATTEMPTS - 1) {
       await sleep(POLL_DELAY_MS);
     }
   }
 
-  if (requestFailed || !status) {
+  if (!body || !body.status) {
     showOnly(notFoundEl);
     return;
   }
 
-  if (status === 'paid') {
-    const checkoutGroupId = sessionStorage.getItem('pendingCheckoutGroupId');
-    if (checkoutGroupId) {
-      viewOrderLink.href = `../order-confirmation.html?checkout_group_id=${encodeURIComponent(checkoutGroupId)}`;
-      sessionStorage.removeItem('pendingCheckoutGroupId');
-    } else {
-      viewOrderLink.href = '../account/orders.html';
-    }
+  if (body.status === 'paid') {
+    viewOrderLink.href = body.checkout_group_id
+      ? `../order-confirmation.html?checkout_group_id=${encodeURIComponent(body.checkout_group_id)}`
+      : '../account/orders.html';
     showOnly(paidEl);
     return;
   }
 
-  // Still pending_payment (or some other non-paid status) after every
-  // attempt -- say so plainly rather than implying success.
+  // Not paid after every attempt -- say so plainly rather than implying
+  // success.
   showOnly(notPaidEl);
 });
