@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shop Manager — Add a New Listing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Styles/main.compiled.css" />
+  <link rel="stylesheet" href="../Styles/site-footer.css" />
+  <link rel="stylesheet" href="../Styles/masthead.css" />
+  <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/seller-listing-form.js" defer></script>
+  <script src="../js/newsletter.js" defer></script>
+</head>
+<body>
+  <script src="../js/masthead.js"></script>
+  <div class="dashboard-shell">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-checkbox" />
+    <aside class="dashboard-sidebar">
+      <a href="../index.html" class="sidebar-brand">
+        <i class="fa-solid fa-store"></i>
+        <span>Shop Manager</span>
+      </a>
+      <ul class="dashboard-nav">
+        <li><a href="dashboard.html"><i class="fa-solid fa-gauge"></i><span>Dashboard</span></a></li>
+        <li><a href="listings.html" class="active"><i class="fa-solid fa-boxes-stacked"></i><span>Listings</span></a></li>
+        <li><a href="../account/settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+        <li><a href="../index.html" data-sign-out><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></a></li>
+      </ul>
+    </aside>
+    <label for="sidebar-toggle" class="sidebar-toggle-backdrop"></label>
+    <main class="dashboard-main">
+      <label for="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></label>
+      <h1 id="form-heading">Add a new listing</h1>
+
+      <div id="form-signin-required" class="cart-empty-state" hidden>
+        <p>Log in as a seller to manage listings.</p>
+      </div>
+
+      <div id="form-forbidden" class="cart-empty-state" hidden>
+        <p>This area is for sellers only.</p>
+      </div>
+
+      <div id="form-not-found" class="cart-empty-state" hidden>
+        <p>That listing doesn't exist, or isn't yours.</p>
+        <a href="listings.html" class="btn-primary">Back to Listings</a>
+      </div>
+
+      <div id="listing-form-content" hidden>
+        <section class="form-section">
+          <h2>Photos</h2>
+          <p>Add as many as you can so buyers can see every detail (up to 10 at a time, 5MB each).</p>
+
+          <div class="photo-upload-grid" id="photo-upload-grid">
+            <button type="button" class="photo-upload-add" id="photo-upload-add-btn">
+              <i class="fa-solid fa-camera"></i>
+              <span>Add Photos</span>
+            </button>
+          </div>
+          <input type="file" id="photo-file-input" accept="image/*" multiple hidden />
+          <div id="photo-upload-message" class="form-message" role="status"></div>
+        </section>
+
+        <section class="form-section">
+          <h2>Listing Details</h2>
+          <form class="form-shell-fields" id="listing-form">
+            <div class="form-field">
+              <label for="title">Title</label>
+              <input type="text" id="title" placeholder="e.g. Floral Midi Tea Dress" />
+            </div>
+
+            <div class="form-field-row">
+              <div class="form-field">
+                <label for="category">Category</label>
+                <select id="category">
+                  <option value="">No category</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="condition">Condition</label>
+                <select id="condition">
+                  <option value="">Not specified</option>
+                  <option value="new">New</option>
+                  <option value="like_new">Like New</option>
+                  <option value="used">Used</option>
+                  <option value="for_parts">For Parts</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field-row">
+              <div class="form-field">
+                <label for="price">Price (£)</label>
+                <input type="text" id="price" placeholder="0.00" inputmode="decimal" />
+              </div>
+              <div class="form-field">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" value="1" step="1" />
+              </div>
+            </div>
+
+            <fieldset class="form-field form-field-checks" id="seasons-field">
+              <legend>Season <span class="form-field-optional">(optional)</span></legend>
+              <div class="form-field-check-options">
+                <label class="form-field-check"><input type="checkbox" name="seasons" value="spring" /> Spring</label>
+                <label class="form-field-check"><input type="checkbox" name="seasons" value="summer" /> Summer</label>
+                <label class="form-field-check"><input type="checkbox" name="seasons" value="autumn" /> Autumn</label>
+                <label class="form-field-check"><input type="checkbox" name="seasons" value="winter" /> Winter</label>
+              </div>
+              <p class="form-field-hint">Tick the seasons it suits, so buyers can find it in Shop by Season.</p>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="description">Description</label>
+              <textarea id="description" placeholder="Describe the item's condition, scale, packaging, and any other details buyers should know."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" id="listing-form-submit-btn">Publish Listing</button>
+            <div id="listing-form-message" class="form-message" role="status"></div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/site-footer.js"></script>
+</body>
+</html>

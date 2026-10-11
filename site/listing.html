@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Listing details — Marketplace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Styles/main.compiled.css" />
+  <link rel="stylesheet" href="Styles/site-footer.css" />
+  <link rel="stylesheet" href="Styles/masthead.css" />
+  <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/listing.js" defer></script>
+  <script src="js/newsletter.js" defer></script>
+  <script src="js/site-banner.js" defer></script>
+</head>
+<body class="listing-page theme-light">
+  <div id="site-announcement-banner" class="site-announcement-banner" hidden></div>
+  <script src="js/masthead.js"></script>
+
+  <div class="container listing-container">
+    <p id="listing-loading">Loading listing&hellip;</p>
+
+    <div id="listing-not-found" class="detail-not-found" hidden>
+      <h1>Listing not found</h1>
+      <p>This listing doesn't exist, or is no longer available.</p>
+      <a href="browse.html" class="btn-primary">Back to Browse</a>
+    </div>
+
+    <!-- Category link + title filled in by js/listing.js -->
+    <nav class="breadcrumb" id="listing-breadcrumb" aria-label="Breadcrumb" hidden>
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li id="breadcrumb-category-item" hidden><a href="browse.html" id="breadcrumb-category"></a></li>
+        <li><span id="breadcrumb-title" aria-current="page"></span></li>
+      </ol>
+    </nav>
+
+    <div class="product-detail" id="product-detail" hidden>
+      <div class="product-detail-main">
+        <div class="product-gallery">
+          <div class="product-gallery-thumbs" id="listing-gallery-thumbs" hidden></div>
+          <div class="product-gallery-main" id="listing-gallery-main">
+            <div class="product-image-placeholder"><i class="fa-solid fa-image"></i></div>
+          </div>
+        </div>
+
+        <section class="product-description">
+          <h2>Description</h2>
+          <p id="listing-description"></p>
+
+          <!-- Only fields the API actually returns -- see js/listing.js -->
+          <dl class="item-details" id="listing-details" hidden></dl>
+        </section>
+      </div>
+
+      <!-- Self-contained purchase panel — bidding UI will extend .purchase-panel-actions
+           or add a new .purchase-panel-bidding block here later, without touching
+           the gallery or description above. -->
+      <aside class="purchase-panel">
+        <h1 id="listing-title"></h1>
+
+        <div class="purchase-panel-price" id="listing-price"></div>
+
+        <div class="purchase-panel-meta">
+          <span id="listing-condition"></span>
+          <span id="listing-stock"></span>
+        </div>
+
+        <div class="purchase-panel-seller">
+          <div class="purchase-panel-seller-avatar" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+          <div>
+            <div class="purchase-panel-seller-label">Sold by</div>
+            <div class="purchase-panel-seller-name" id="listing-seller-name">&nbsp;</div>
+          </div>
+        </div>
+
+        <div class="purchase-panel-quantity">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" value="1" min="1" />
+        </div>
+
+        <div class="purchase-panel-actions">
+          <a href="checkout.html" class="btn-primary" id="buy-now-link">Buy It Now</a>
+          <a href="cart.html" class="btn-secondary" id="add-to-cart-link">Add to Cart</a>
+        </div>
+
+        <div id="purchase-panel-message" class="form-message" role="status"></div>
+
+        <!-- Summarises shipping-returns.html; keep the two in step. -->
+        <div class="purchase-panel-shipping">
+          <div class="purchase-panel-shipping-row">
+            <i class="fa-solid fa-truck" aria-hidden="true"></i>
+            <div><strong>Shipping:</strong> Posted by the seller within 3 working days. UK delivery usually takes 2 to 5 working days. Postage is set by the seller and shown at checkout.</div>
+          </div>
+          <div class="purchase-panel-shipping-row">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <div><strong>Returns:</strong> Within 14 days of delivery if the item arrives damaged, faulty or not as described.</div>
+          </div>
+          <a href="shipping-returns.html" class="purchase-panel-policy-link">Shipping &amp; returns policy</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="similar-items" id="similar-items-section" hidden>
+      <h2>Similar Items</h2>
+      <div class="product-grid similar" id="similar-items-cards"></div>
+    </section>
+  </div>
+
+  <script src="js/site-footer.js"></script>
+</body>
+</html>

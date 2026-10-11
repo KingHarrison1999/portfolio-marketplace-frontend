@@ -1,0 +1,23 @@
+.legal-content {
+  max-width: 720px;
+  margin: 0 auto;
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  section {
+    margin-top: 2rem;
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    p {
+      color: #374151;
+      line-height: 1.6;
+    }
+  }
+}

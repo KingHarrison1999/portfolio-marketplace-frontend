@@ -1,0 +1,1542 @@
+@charset "UTF-8";
+/* home.css — Magazine/grid, parallax, earthy tones, serif headings */
+body.home {
+  margin: 0;
+  background: #fbfaf7;
+  color: #1f2937;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  overflow-x: clip;
+  overflow-y: visible;
+  height: auto;
+  min-height: unset;
+}
+
+body.home.theme-dark {
+  background: #141210;
+  color: #e8e8e8;
+}
+
+/* One shared "this is clickable" rule -- identical copy of
+   sass/Base/_interactive.scss (main.compiled.css), which this page doesn't
+   load. Keep the two in sync. Disabled controls are excluded so they keep
+   the default cursor. */
+a[href]:not([aria-disabled="true"]),
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="option"]:not([aria-disabled="true"]),
+label:has(input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled)),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="range"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+select:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+/* Tiered dark palette instead of flattening everything to black: the page
+   background, the masthead/footer, and cards each sit one step apart so
+   there's actual depth, with one shared border tone (#2e2a24) tying the
+   tiers together. Accent tiles like the "Hearth & Mend" ad keep their own
+   light background regardless of theme, by design -- nothing here touches
+   them. */
+body.home.theme-dark .masthead {
+  background: #0d0c0b;
+  color: #e8e8e8;
+  border-color: #2e2a24;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+body.home.theme-dark .feature.block,
+body.home.theme-dark .card {
+  background: #1c1a17;
+  color: #e8e8e8;
+  border-color: #2e2a24;
+}
+
+/* The hero sits directly under the navbar and is also near-black in dark
+   mode (photo + a dark overlay), so without an explicit border/shadow
+   here the two visually merge into one black mass. */
+body.home.theme-dark .masthead .bar .logo {
+  color: #fff;
+}
+
+body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle {
+  background: #374151;
+  border-color: #4b5563;
+}
+
+body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle:hover {
+  border-color: #059669;
+}
+
+body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle .toggle-knob {
+  background: #1f2937;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle .toggle-knob .sun-icon {
+  color: #fbbf24;
+}
+
+body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
+  background: #065f46;
+  border-color: #059669;
+}
+
+.masthead {
+  position: relative;
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #e6e2da;
+  z-index: 100;
+}
+
+.masthead .bar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.masthead .bar .logo {
+  font-family: "Merriweather", serif;
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.masthead .bar .hamburger {
+  border: 1px solid #e6e2da;
+  background: white;
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.5rem;
+}
+
+.masthead .bar .mode-toggle.pill-toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 2px solid #e6e2da;
+  background: #e5e7eb;
+  padding: 2px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, visibility 0.2s ease, all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.masthead .bar .mode-toggle.pill-toggle.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.masthead .bar .mode-toggle.pill-toggle:hover {
+  border-color: #059669;
+}
+
+.masthead .bar .mode-toggle.pill-toggle .toggle-knob {
+  position: absolute;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.masthead .bar .mode-toggle.pill-toggle .toggle-knob .toggle-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.masthead .bar .mode-toggle.pill-toggle .toggle-knob .sun-icon {
+  display: block;
+  color: #f59e0b;
+}
+
+.masthead .bar .mode-toggle.pill-toggle .toggle-knob .moon-icon {
+  display: none;
+}
+
+.masthead .bar .mode-toggle.pill-toggle .toggle-text {
+  display: none;
+}
+
+.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
+  background: #065f46;
+  border-color: #059669;
+}
+
+.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob {
+  transform: translateX(24px);
+}
+
+.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .sun-icon {
+  display: none;
+}
+
+.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .moon-icon {
+  display: block;
+  color: white;
+}
+
+.masthead .bar .mode-toggle.pill-toggle[aria-pressed=false] .toggle-knob {
+  transform: translateX(0);
+}
+
+.masthead .bar .right {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  margin-bottom: 0.5rem;
+}
+
+body.home .carousel-hero {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  height: 50vh;
+  min-height: 360px;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+body.home .carousel-hero .slides {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body.home .carousel-hero .slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each slide's photo is set inline in index.html
+   (style="background:center/cover url('Images/...')"), so the URL resolves
+   against the page, not this stylesheet's Styles/ folder. A url() inside a
+   custom property used here would resolve against Styles/ and 404. */
+body.home .carousel-hero .slides .slide {
+  scroll-snap-align: start;
+  background-position: center;
+  background-size: cover;
+}
+
+body.home .carousel-hero .carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+body.home .carousel-hero .carousel-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+  transition: all 200ms ease;
+}
+
+body.home .carousel-hero .carousel-dots .dot.active {
+  background: rgb(255, 255, 255);
+  transform: scale(1.2);
+}
+
+body.home .carousel-hero .carousel-dots .dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+body.home .carousel-hero .carousel-dots .dot:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+body.home .carousel-hero .overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35));
+}
+
+body.home .carousel-hero .overlay h1 {
+  font-family: "Merriweather", serif;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  margin: 0 0 0.35rem;
+}
+
+body.home .carousel-hero .overlay p {
+  margin: 0 0 0.75rem;
+  color: #f3f4f6;
+}
+
+body.home .carousel-hero .overlay .search.wide {
+  display: inline-flex;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 0.5rem;
+  width: min(760px, 92%);
+}
+
+body.home .carousel-hero .overlay .search.wide input {
+  flex: 1;
+  border: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+}
+
+body.home .carousel-hero .overlay .search.wide button {
+  background: #065f46;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  font-weight: 700;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  /* site-footer.css gives body > main.container width:100% (body is a flex
+     column). This page doesn't load main.compiled.css's global border-box,
+     so without this the 1rem side padding was added on top of that 100%
+     and the page scrolled sideways by 32px. */
+  box-sizing: border-box;
+}
+
+body.home .hero-section + main.container,
+body.home .hero-section + .container,
+body.home .hero-section + .home-main > .container:first-child {
+  padding-top: 0.5rem;
+}
+
+.recently-viewed .rv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.recently-viewed .rv-grid .rv {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid #e6e2da;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.recently-viewed .rv-grid .rv img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  filter: saturate(1.05);
+}
+
+.recently-viewed .rv-grid .rv .ov {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f3f4f6;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: 0.2s ease;
+  font-weight: 700;
+}
+
+.recently-viewed .rv-grid .rv:hover .ov {
+  opacity: 1;
+}
+
+.features-grid {
+  display: grid;
+  /* The 3rd column holds the "Hearth & Mend" ad tile -- wider than a
+     plain 1fr so its copy fits on one line instead of wrapping. */
+  grid-template-columns: 1.6fr 1fr 1.6fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.features-grid .feature.block {
+  background: white;
+  border: 1px solid #e6e2da;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.features-grid .feature.block h3 {
+  margin: 0;
+  font-family: "Merriweather", serif;
+}
+
+/* Wraps instead of scrolling sideways, so every link shows without a
+   scrollbar inside the card. */
+.features-grid .feature.block .carousel.snap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.features-grid .feature.block .carousel.snap a {
+  text-decoration: none;
+  color: #1f2937;
+  border: 1px solid #e6e2da;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+/* The hard-coded color above beats the generic
+   body.home.theme-dark .feature.block color rule on specificity, so it
+   needs its own explicit dark-mode override here. */
+body.home.theme-dark .features-grid .feature.block .carousel.snap a {
+  color: #e8e8e8;
+  border-color: #2e2a24;
+}
+
+.features-grid .feature.block .list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.features-grid .feature.block .list a {
+  color: #047857;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 150ms ease;
+}
+
+.features-grid .feature.block .list a:hover {
+  color: #047857;
+  text-decoration: underline;
+}
+
+body.home.theme-dark .features-grid .feature.block .list a,
+body.home.theme-dark .features-grid .feature.block .list a:hover {
+  color: #34d399;
+}
+
+.features-grid .feature.block .list a:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* "Ad space available" tile -- the sole child of its .feature.block, so it
+   fills the full card rather than sitting inside it as a nested dashed box
+   (which read as a broken/unstyled placeholder next to the other three
+   solid-card tiles). height:100% is a content-box height here (no
+   box-sizing override), so without border-box its own padding+border were
+   being added on top of that 100%, overflowing past the bottom of the
+   parent card -- border-box makes the 100% include them instead. */
+.features-grid .feature.block .ad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: 0.75rem;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.35rem;
+  background: #ecfdf5;
+  color: #047857;
+  text-decoration: none;
+  transition: all 200ms ease;
+}
+
+.features-grid .feature.block .ad .ad-brand {
+  font-family: "Merriweather", serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #047857;
+}
+
+.features-grid .feature.block .ad .ad-tagline {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 400;
+  color: #065f46;
+}
+
+.features-grid .feature.block .ad .ad-cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #047857;
+}
+
+.features-grid .feature.block .ad:hover {
+  border-color: #059669;
+  background: #d1fae5;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+  transform: translateY(-2px);
+}
+
+.features-grid .feature.block .ad:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+.features-grid .feature.block .raffle-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.features-grid .feature.block .raffle-row .raffle {
+  text-decoration: none;
+  color: white;
+  background: #065f46;
+  border-radius: 0.35rem;
+  padding: 0.4rem 0.55rem;
+}
+
+/* Top Sellers + Recently Added carousels -- same markup/class structure as
+   sass/Components/_carousel.scss (.top-sellers .carousel-shell,
+   .recently-added.product-carousel .carousel-track/.carousel-banner), which
+   this page doesn't load, restyled with Design 3's tokens: #e6e2da borders,
+   12px cards with soft shadows, Merriweather card titles, green accents.
+   Cards stay light in dark mode, same as browse.html's shop grid. */
+.top-sellers,
+.recently-added.product-carousel {
+  margin-top: 1.5rem;
+}
+
+.top-sellers .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.top-sellers .section-head h2 {
+  margin: 0.5rem 0;
+}
+
+.top-sellers .section-head .cta {
+  text-decoration: none;
+  color: #fff;
+  background: #047857;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.top-sellers .section-head .cta:hover {
+  background: #065f46;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.top-sellers .carousel-shell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.top-sellers .carousel {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, max-content);
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 0;
+}
+
+.top-sellers .carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* While js/index.js auto-scrolls the row: no snapping or smooth-scroll
+   easing to fight the frame-by-frame movement. */
+.top-sellers .carousel.is-auto-scrolling {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.top-sellers .carousel .slide {
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #e6e2da;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  color: #1f2937;
+  font-family: "Merriweather", serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  text-align: center;
+  transition: all 200ms ease;
+}
+
+.top-sellers .carousel .slide:hover {
+  border-color: #059669;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.top-sellers .carousel-nav,
+:is(.recently-added, .popular-week) .carousel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #e6e2da;
+  border-radius: 50%;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.top-sellers .carousel-nav:hover,
+:is(.recently-added, .popular-week) .carousel-btn:hover {
+  border-color: #059669;
+  color: #047857;
+}
+
+.top-sellers .carousel-nav:focus-visible,
+:is(.recently-added, .popular-week) .carousel-btn:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+.recently-added .carousel-container {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.recently-added .carousel-banner {
+  flex-shrink: 0;
+  width: 200px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+}
+
+.recently-added .carousel-banner h3 {
+  margin: 0 0 0.5rem;
+  font-family: "Merriweather", serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.recently-added .carousel-banner p {
+  margin: 0 0 1rem;
+  color: #d1d5db;
+  font-size: 0.9rem;
+}
+
+.recently-added .carousel-banner .banner-btn {
+  display: inline-block;
+  align-self: flex-start;
+  background: #047857;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.recently-added .carousel-banner .banner-btn:hover {
+  background: #065f46;
+  transform: translateY(-1px);
+}
+
+:is(.recently-added, .popular-week) .carousel-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+:is(.recently-added, .popular-week) .carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.5rem 0.25rem 1.25rem;
+}
+
+:is(.recently-added, .popular-week) .carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Same look as browse.html's shop grid card (Styles/shop.css .shop-grid) */
+:is(.recently-added, .popular-week) .carousel-track .product {
+  scroll-snap-align: start;
+  flex: 0 0 240px;
+  background: #fff;
+  border: 1px solid #e6e2da;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product img,
+:is(.recently-added, .popular-week) .carousel-track .product .product-image-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product .product-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  color: #9ca3af;
+  font-size: 2rem;
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product h3 {
+  font-family: "Merriweather", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1f2937;
+  margin: 0 0 8px;
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product .meta {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 0 0 16px;
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product .btn {
+  margin-top: auto;
+  background: #047857;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product .btn:hover,
+:is(.recently-added, .popular-week) .carousel-track .product:hover .btn {
+  background: #065f46;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+:is(.recently-added, .popular-week) .carousel-btn {
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+:is(.recently-added, .popular-week) .carousel-prev {
+  left: -0.5rem;
+}
+
+:is(.recently-added, .popular-week) .carousel-next {
+  right: -0.5rem;
+}
+
+@media (max-width: 1023px) {
+  .recently-added .carousel-banner {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  :is(.recently-added, .popular-week) .carousel-track .product {
+    flex-basis: min(75vw, 220px);
+  }
+  .top-sellers .carousel-nav,
+  :is(.recently-added, .popular-week) .carousel-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* The ad tile's 2-column desktop ratio doesn't apply here (this
+     breakpoint flattens everything to 1fr 1fr) -- give it the full row
+     instead of a single narrow 1fr column, so its copy still has room. */
+  .features-grid .feature.block:has(.ad) {
+    grid-column: span 2;
+  }
+  .recently-viewed .rv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* ---- Additions for the portfolio marketplace homepage ---- */
+/* (offcanvas menu and small pieces the original
+   demo didn't need — the rest of this file above is untouched
+   from the archived Design 3 stylesheet.) */
+
+.offcanvas {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.4);
+  z-index: 3000;
+  display: none;
+}
+.offcanvas.open {
+  display: block;
+}
+.offcanvas .panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  background: #fff;
+  padding: 1.25rem;
+  overflow-y: auto;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+}
+.offcanvas .panel .close {
+  border: 1px solid #e6e2da;
+  background: #fff;
+  border-radius: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  float: right;
+  cursor: pointer;
+}
+.offcanvas .panel .logo {
+  font-family: "Merriweather", serif;
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 700;
+  clear: both;
+}
+.offcanvas .panel .offcanvas-logo {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-size: 1.15rem;
+}
+.offcanvas .offcanvas-label {
+  margin: 0 0 0.5rem;
+  color: #9ca3af;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.offcanvas .mobile-nav ul {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+.offcanvas .mobile-nav ul li a {
+  display: block;
+  padding: 0.65rem 0.5rem;
+  margin: 0 -0.5rem;
+  border-radius: 0.35rem;
+  color: #1f2937;
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease;
+}
+.offcanvas .mobile-nav ul li a:hover,
+.offcanvas .mobile-nav ul li a:focus-visible {
+  background: #ecfdf5;
+  color: #047857;
+}
+.offcanvas .mobile-nav ul li a:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: -2px;
+}
+/* Visual break between the category list above and the
+   Browse/Cart/Account links below, so the two groups read as distinct
+   sections of the panel rather than one run-on list. */
+.offcanvas-links {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e6e2da;
+}
+.offcanvas-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.5rem;
+  margin: 0 -0.5rem;
+  border-radius: 0.35rem;
+  color: #1f2937;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 150ms ease, color 150ms ease;
+}
+.offcanvas-links a i {
+  width: 1.1em;
+  color: #9ca3af;
+  transition: color 150ms ease;
+}
+.offcanvas-links a:hover,
+.offcanvas-links a:focus-visible {
+  background: #ecfdf5;
+  color: #047857;
+}
+.offcanvas-links a:hover i,
+.offcanvas-links a:focus-visible i {
+  color: #047857;
+}
+.offcanvas-links a:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: -2px;
+}
+body.home.theme-dark .offcanvas .panel {
+  background: #000;
+  color: #fff;
+}
+body.home.theme-dark .offcanvas .panel .logo,
+body.home.theme-dark .offcanvas .mobile-nav ul li a,
+body.home.theme-dark .offcanvas-links a {
+  color: #fff;
+}
+body.home.theme-dark .offcanvas .offcanvas-label {
+  color: #6b7280;
+}
+body.home.theme-dark .offcanvas-links {
+  border-top-color: #333;
+}
+body.home.theme-dark .offcanvas .mobile-nav ul li a:hover,
+body.home.theme-dark .offcanvas .mobile-nav ul li a:focus-visible,
+body.home.theme-dark .offcanvas-links a:hover,
+body.home.theme-dark .offcanvas-links a:focus-visible {
+  background: #111;
+  color: #10b981;
+}
+body.home.theme-dark .offcanvas-links a:hover i,
+body.home.theme-dark .offcanvas-links a:focus-visible i {
+  color: #10b981;
+}
+body.home.theme-dark .offcanvas .panel .close {
+  background: #111;
+  border-color: #333;
+  color: #fff;
+}
+
+/* Hero ad slot (hidden until js/index.js populates it) */
+.hero-ads {
+  margin-top: 0.75rem;
+}
+.hero-ads .ad {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Site-wide announcement banner (shared component, not home-specific
+   in the original build, so it needs a baseline here) */
+/* Announcement carousel layout mirrors sass/Components/_site-announcement.scss
+   (which this page doesn't load); colour stays this page's own. */
+.site-announcement-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #065f46;
+  color: #fff;
+  text-align: center;
+  padding: 1.1rem 3.5rem;
+  font-size: 0.9rem;
+}
+.site-announcement-banner[hidden] {
+  display: none;
+}
+.site-announcement-banner .site-announcement-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+.site-announcement-banner a {
+  color: #fff;
+}
+.site-announcement-banner .site-announcement-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-decoration: none;
+  max-width: 100%;
+}
+.site-announcement-banner .site-announcement-link[hidden] {
+  display: none;
+}
+.site-announcement-banner .site-announcement-link:hover {
+  text-decoration: underline;
+}
+.site-announcement-banner .site-announcement-link img {
+  max-height: 2.5rem;
+  max-width: 100%;
+  display: block;
+}
+.site-announcement-banner .site-announcement-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.site-announcement-banner .site-announcement-arrow:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.site-announcement-banner .site-announcement-arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.site-announcement-banner .site-announcement-arrow-prev {
+  left: 1rem;
+}
+.site-announcement-banner .site-announcement-arrow-next {
+  right: 1rem;
+}
+
+/* Loading/empty states for the dynamic grids */
+.carousel-loading {
+  color: #6b7280;
+  padding: 1rem 0;
+}
+
+/* Hover states for header/hero/feature controls that had none (found by
+   hovering every clickable element on the page). The dark-mode lines are
+   needed because the body.home.theme-dark colour rules above out-rank a
+   plain :hover. */
+.masthead .bar .logo,
+.offcanvas .panel .logo {
+  transition: color 0.2s ease;
+}
+.masthead .bar .logo:hover,
+.offcanvas .panel .logo:hover,
+body.home.theme-dark .masthead .bar .logo:hover,
+body.home.theme-dark .offcanvas .panel .logo:hover {
+  color: #059669;
+}
+
+.masthead .bar .hamburger,
+.offcanvas .panel .close {
+  transition: all 0.2s ease;
+}
+.masthead .bar .hamburger:hover,
+.offcanvas .panel .close:hover,
+body.home.theme-dark .offcanvas .panel .close:hover {
+  border-color: #059669;
+  color: #059669;
+}
+
+body.home .carousel-hero .overlay .search.wide button {
+  transition: all 0.2s ease;
+}
+body.home .carousel-hero .overlay .search.wide button:hover {
+  background: #047857;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.features-grid .feature.block .carousel.snap a {
+  transition: all 0.2s ease;
+}
+.features-grid .feature.block .carousel.snap a:hover,
+body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
+  border-color: #059669;
+  color: #059669;
+}
+
+/* Whole-card product links (Recently Added + Popular This Week). The title's
+   .card-link is the card's one real link; its ::after is stretched over the
+   whole card, so the photo, price and the "Shop Now" span all open it, and
+   middle-click / keyboard focus behave like any link. Same rule lives in
+   sass/Components/_product-card.scss for the other pages. */
+.product {
+  position: relative;
+}
+.product .card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.product .card-link {
+  transition: color 0.2s ease;
+}
+.product:hover .card-link {
+  color: #047857;
+}
+.product .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.product .card-link:focus-visible {
+  outline: none;
+}
+.product:has(.card-link:focus-visible) {
+  outline: 2px solid #10b981;
+  outline-offset: 3px;
+}
+
+/* Cart / account icons in the shared masthead (js/masthead.js). Same as
+   sass/Components/_masthead.scss for the other pages. */
+.masthead .bar .right {
+  align-items: center;
+}
+.masthead .bar .masthead-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #1f2937;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.masthead .bar .masthead-icon:hover {
+  background: #ecfdf5;
+  color: #047857;
+}
+body.home.theme-dark .masthead .bar .masthead-icon {
+  color: #e8e8e8;
+}
+body.home.theme-dark .masthead .bar .masthead-icon:hover {
+  background: #242019;
+  color: #10b981;
+}
+
+/* Match the masthead on every other page (main.compiled.css is border-box
+   throughout): without this the bar's side padding sat outside its 1200px
+   max-width, so the homepage header was 32px wider than everywhere else and
+   out of line with the page content below it. */
+.masthead .bar {
+  box-sizing: border-box;
+}
+
+/* Same green keyboard focus ring as main.compiled.css's :focus-visible. */
+.masthead :focus-visible,
+.offcanvas :focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* Explicit header button type, set identically in
+   sass/Components/_masthead.scss -- the other pages' global <button> rule
+   (_buttons.scss) otherwise made their hamburger icon a different size
+   from this page's. */
+.masthead .bar .hamburger {
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #1f2937;
+}
+body.home.theme-dark .masthead .bar .hamburger {
+  background: #242019;
+  border-color: #2e2a24;
+  color: #e8e8e8;
+}
+
+
+/* ---- Below Recently Added: Buy / Sell, Shop by Category, Popular This
+   Week, Shop by Price, Shop by Season ---- */
+
+/* <main> holds a .container, the full-width Buy / Sell split, then another
+   .container (site-footer.css only widens body > main.container). */
+body.home > main.home-main {
+  width: 100%;
+}
+
+/* Section headings and spacing: same as Top Sellers. */
+.home-section {
+  margin-top: 1.5rem;
+}
+
+.home-section .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.home-section .section-head h2 {
+  margin: 0.5rem 0;
+}
+
+/* Photo tiles (Buy / Sell panels, category and season cards). Each photo
+   is an inline background-image in index.html (a url() set from this file
+   would resolve against Styles/, not the page); the background colour shows
+   if one is missing. ::before is the dark overlay, which deepens on hover
+   and keyboard focus. */
+.photo-tile {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background-color: #1f2937;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+
+.photo-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(0, 0, 0, 0.38);
+  transition: background-color 250ms ease;
+}
+
+.photo-tile:hover::before,
+.photo-tile:focus-visible::before {
+  background-color: rgba(0, 0, 0, 0.62);
+}
+
+.photo-tile:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: 3px;
+}
+
+/* Buy / Sell: two full-bleed 50/50 panels, no gap. */
+.home-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.5rem;
+}
+
+/* A size container, so the title can be sized from the panel's own width. */
+.split-panel {
+  height: clamp(520px, 80vh, 860px);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  box-sizing: border-box;
+  align-items: center;
+  container-type: inline-size;
+}
+
+/* Edge to edge, so the focus ring sits inside the panel. */
+.split-panel:focus-visible {
+  outline-color: #fff;
+  outline-offset: -8px;
+}
+
+/* One row, vertically centred, so both buttons sit on the same line
+   halfway up. Mirror image: Buy has the button on the outer (left) edge and
+   the title against the centre line; Sell has the title against the centre
+   line and the button on the outer (right) edge. */
+.split-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.split-buy .split-content {
+  flex-direction: row-reverse;
+}
+
+.split-buy .split-title {
+  text-align: right;
+}
+
+.split-sell .split-title {
+  text-align: left;
+}
+
+/* Always exactly two lines (.split-line each). The size fits the longer line
+   ("Your Wardrobe Called.", about 11em wide) beside the button and gap, in
+   both panels, so the two stay the same size. */
+.split-title {
+  min-width: 0;
+  font-family: "Merriweather", serif;
+  font-weight: 900;
+  font-size: min(3.25rem, (100cqi - 9.9rem) / 11.3);
+  line-height: 1.12;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.split-line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Looks like a button; the whole panel is the link. */
+.split-btn {
+  display: inline-block;
+  background: #047857;
+  color: #fff;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  flex: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: background-color 250ms ease, transform 250ms ease;
+}
+
+.split-panel:hover .split-btn,
+.split-panel:focus-visible .split-btn {
+  background: #065f46;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1023px) {
+  .home-split {
+    grid-template-columns: 1fr;
+  }
+  .split-panel {
+    height: 45vh;
+    min-height: 300px;
+  }
+  /* Stacked: everything centred, the title's two lines above the button. */
+  .split-content,
+  .split-buy .split-content {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+  .split-buy .split-title,
+  .split-sell .split-title {
+    text-align: center;
+    font-size: min(1.9rem, 100cqi / 11.3);
+  }
+}
+
+/* Shop by Category / Shop by Season: four landscape photo cards. */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.photo-card {
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  align-items: flex-start;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.photo-card-label {
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1023px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 479px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shop by Price: five text cards, brand green accent; the card fills with
+   the accent on hover and keyboard focus. */
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 140px;
+  padding: 1.25rem 0.75rem;
+  border: 1px solid #e6e2da;
+  border-top: 4px solid #10b981;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2937;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
+}
+
+.price-card-under {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #047857;
+  transition: color 250ms ease;
+}
+
+.price-card-amount {
+  font-family: "Merriweather", serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.price-card:hover,
+.price-card:focus-visible {
+  background-color: #047857;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.price-card:hover .price-card-under,
+.price-card:focus-visible .price-card-under {
+  color: #fff;
+}
+
+.price-card:focus-visible {
+  outline: 3px solid #059669;
+  outline-offset: 3px;
+}
+
+body.home.theme-dark .price-card {
+  background: #1c1a17;
+  border-color: #2e2a24;
+  border-top-color: #10b981;
+  color: #e8e8e8;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+body.home.theme-dark .price-card-under {
+  color: #34d399;
+}
+
+body.home.theme-dark .price-card:hover,
+body.home.theme-dark .price-card:focus-visible {
+  background-color: #047857;
+  border-color: #10b981;
+  color: #fff;
+}
+
+body.home.theme-dark .price-card:hover .price-card-under,
+body.home.theme-dark .price-card:focus-visible .price-card-under {
+  color: #fff;
+}
+
+body.home.theme-dark .photo-tile:focus-visible,
+body.home.theme-dark .price-card:focus-visible {
+  outline-color: #34d399;
+}
+
+body.home.theme-dark .split-panel:focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 1023px) {
+  .price-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .price-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-tile::before,
+  .split-btn,
+  .price-card,
+  .price-card-under {
+    transition: none;
+  }
+}

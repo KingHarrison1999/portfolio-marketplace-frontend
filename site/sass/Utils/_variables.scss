@@ -1,0 +1,44 @@
+// Design tokens for the design-1 theme.
+
+:root {
+  color-scheme: light dark;
+
+  // home.css's cards (.feature.block, .filters, browse-by-category tiles)
+  // are flat/border-only at rest and only ever pick up a shadow as a
+  // hover-lift affordance -- this value now matches that hover-lift
+  // magnitude (same as .browse-by-category .grid a:hover in home.css)
+  // rather than being a permanent resting shadow. Components that used to
+  // apply it at rest (form-shell-card, purchase-panel, order-summary,
+  // checkout-section, stat-card) now set box-shadow: none and rely on
+  // their border instead, matching home.css's own non-interactive cards.
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --radius: 0.5rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  // Dark theme tokens — consumed by Themes/_dark.scss. Warm charcoal
+  // family (matching the homepage's tiered dark palette) rather than the
+  // old cool slate-blue one: --dark-bg is the page background, --dark-panel
+  // the card/section tier, --dark-elev a touch lighter for nested
+  // interactive bits (inputs, buttons, stat tiles), --dark-line the shared
+  // border tone. Masthead/footer-level chrome (.masthead, the site footer)
+  // intentionally doesn't use --dark-panel -- it's one tier darker than
+  // cards, same as the homepage's masthead vs. feature-block split.
+  --dark-bg: #141210;
+  --dark-panel: #1c1a17;
+  --dark-elev: #242019;
+  --dark-line: #2e2a24;
+  --dark-ink: #e8e8e8;
+  --dark-muted: #a8a29b;
+  --dark-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+// Hover-state shade for the accent color below -- was two near-identical
+// decimal-RGB darken() outputs of the old #3b82f6 accent blue (e.g.
+// rgb(19.9912195122, 105.1219512195, 244.2087804878)), different only by a
+// fraction of a percent, clearly two separate darken() calls rather than an
+// intentional two-tier system. Unified to one plain hex value now that the
+// accent itself is a plain hex too (#10b981, matching Design 3's accent
+// green), rather than carrying the computed-decimal-RGB pattern forward.
+$color-accent-hover: #065f46;
+$color-accent-hover-alt: #065f46;
