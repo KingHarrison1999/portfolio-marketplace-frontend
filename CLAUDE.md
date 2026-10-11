@@ -15,6 +15,22 @@ There is no other build step. Compiled CSS is committed to the repo (not generat
 time by the host), so `build:css` must be run and the result committed before pushing any SCSS
 change.
 
+## Git history (reset 2026-10-11)
+
+On 2026-10-11 this repo's entire history was replaced with a single commit, "Initial commit:
+Marketplace demo", whose files are byte-for-byte identical to the old `main`. The old history
+contained the original client project's name and its old niche, and the repo had been public;
+the reset removes them from the history this repo serves. The repo is private.
+
+The old history survives only as a git bundle in `marketplace/git-backups/` on Harrison's machine,
+outside this repo. Rules:
+
+- **Never restore from that bundle into this repo** -- no fetch, pull, merge, cherry-pick or
+  `git bundle unbundle` into this working copy, and never as a branch or tag here.
+- **Never push the bundle, or any commit from it, anywhere** -- not to GitHub (this repo or any
+  other), not to a gist, artifact or upload.
+- Don't commit `git-backups/` or any `.bundle` file.
+
 ## Push and deploy approval
 
 When Harrison pastes a prompt that includes push and/or deploy steps, the paste itself is his
