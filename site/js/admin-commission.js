@@ -14,10 +14,9 @@
 // rate," not "zero commission." The form loads the stored values, so
 // clearing a field and saving is how an admin removes a tier's rate.
 //
-// Per the task: since payments aren't live, none of these rates are
-// applied to any real transaction yet -- that's expected, not a gap, and
-// the page says so rather than implying otherwise. Which tier a seller
-// actually falls into is a separate, still-open decision -- out of scope
+// Checkout runs on Stripe in test mode, so these rates only ever apply to
+// test payments -- the page says so rather than implying otherwise. Which
+// tier a seller falls into (self-declared, admin-verified) is out of scope
 // here on purpose.
 
 const RATE_FIELDS = [

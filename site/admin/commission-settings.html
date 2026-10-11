@@ -55,11 +55,10 @@
           <h2>Commission Rates</h2>
           <p class="checkout-payment-notice">
             <i class="fa-solid fa-circle-info"></i>
-            Payment isn't connected yet (Optimise Payments is still a local simulation), so none of
-            these rates apply to any real transaction right now. They're stored for when payment goes
-            live. Three tiers exist -- individual/flat (default), business, and charity (lowest rate)
-            -- but how a seller actually gets assigned to a tier is a separate, still-open decision;
-            this page only sets the rates themselves.
+            Checkout runs on Stripe in test mode, so these rates are applied to test payments only --
+            no real money changes hands yet. Three tiers exist -- individual/flat (default), business,
+            and charity -- and sellers declare their tier, which an admin verifies on Manage Users.
+            Until it's verified, or if a tier has no rate, the seller pays the flat rate.
           </p>
 
           <form class="form-shell-fields" id="commission-form" novalidate>

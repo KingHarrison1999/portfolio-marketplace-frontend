@@ -5,9 +5,9 @@
 // commission_revenue is rendered with its real "provisional" status
 // carried into the UI (a badge plus the backend's own explanatory note),
 // not presented as a finished number -- the backend computes it from
-// order_items.commission_amount on 'paid' orders, but Optimise Payments is
-// a local simulation, not a connected real processor, so no real payment
-// has actually gone through the system yet.
+// order_items.commission_amount on 'paid' orders, but checkout runs on
+// Stripe Checkout in test mode, so those orders were paid with test cards
+// and no real money has changed hands.
 
 document.addEventListener('DOMContentLoaded', async () => {
   const signinRequiredEl = document.getElementById('dashboard-signin-required');
