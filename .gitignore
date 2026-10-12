@@ -1,3 +1,9 @@
 node_modules/
 supabase/
 .wrangler/
+
+# Full-size originals of the homepage category photos -- large, and the men's
+# one is watermarked. The site uses the resized cat-*.jpg copies.
+site/Images/Women clothing.jpg
+site/Images/New arrivals.jpg
+site/Images/men clothing.jpg

@@ -17,3 +17,10 @@ netlify.toml
 # "hero-<name>.jpg" copies. "Hero " with a space, so hero-*.jpg never match.
 Images/Hero *.jpg
 Images/Retro Band T-Shirt.jpg
+
+# Full-size originals of the homepage category photos (cat-women.jpg and
+# cat-new-arrivals.jpg are the copies the page uses). "men clothing.jpg" is
+# watermarked and must never be published.
+Images/Women clothing.jpg
+Images/New arrivals.jpg
+Images/men clothing.jpg
