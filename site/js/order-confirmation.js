@@ -117,10 +117,63 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  function renderPaymentNotice(orders) {
+  // Items that sold out between checkout and payment: not ordered, refunded
+  // through Stripe instead (stripe_refund_id is set once Stripe accepted the
+  // refund). Shown as their own card so the buyer can see exactly what
+  // happened to that part of their payment.
+  function renderRefunds(refunds) {
+    if (refunds.length === 0) return;
+
+    const allRefunded = refunds.every((r) => r.stripe_refund_id);
+    const total = refunds.reduce((sum, r) => sum + Number(r.amount), 0);
+
+    const card = document.createElement('aside');
+    card.className = 'order-summary';
+
+    const heading = document.createElement('h2');
+    heading.innerHTML = `Sold out <span class="status-badge status-badge-cancelled">${allRefunded ? 'Refunded' : 'Refund pending'}</span>`;
+    card.appendChild(heading);
+
+    const itemsWrap = document.createElement('div');
+    itemsWrap.className = 'order-summary-items';
+    for (const refund of refunds) {
+      const row = document.createElement('div');
+      row.className = 'order-summary-item';
+      row.innerHTML = `
+        <span class="order-summary-item-name">${escapeHtml(refund.title_at_purchase)} <span class="order-summary-item-qty">&times;${refund.quantity}</span> — ${refund.stripe_refund_id ? 'Sold out, refunded' : 'Sold out, refund pending'}</span>
+        <span class="order-summary-item-price">£${Number(refund.amount).toFixed(2)}</span>
+      `;
+      itemsWrap.appendChild(row);
+    }
+    card.appendChild(itemsWrap);
+
+    const rows = document.createElement('div');
+    rows.className = 'order-summary-rows';
+    rows.innerHTML = `
+      <div class="order-summary-row order-summary-total"><span>${allRefunded ? 'Refunded' : 'To be refunded'}</span><span>£${total.toFixed(2)}</span></div>
+    `;
+    card.appendChild(rows);
+
+    const note = document.createElement('p');
+    note.textContent = allRefunded
+      ? 'These sold out before your payment went through, so they were not ordered. The amount has been refunded to your card; it can take 5–10 business days to show.'
+      : 'These sold out before your payment went through, so they were not ordered. Your refund is being processed.';
+    card.appendChild(note);
+
+    ordersEl.appendChild(card);
+  }
+
+  function renderPaymentNotice(orders, refunds) {
     const notice = document.getElementById('confirmation-payment-notice');
     const allPaid = orders.every((o) => o.status === 'paid');
-    if (allPaid) {
+    if (orders.length === 0) {
+      contentEl.querySelector('h1').textContent = 'Sold Out — Refunded';
+      notice.innerHTML = 'Sorry — everything in this order sold out before your payment went through, so nothing was ordered and your payment has been refunded.';
+    } else if (refunds.length > 0) {
+      notice.innerHTML =
+        'Thank you — your payment was successful and your order is confirmed. ' +
+        '<strong>Some items sold out</strong> before your payment went through and have been refunded (see below).';
+    } else if (allPaid) {
       notice.innerHTML = 'Thank you — your payment was successful and your order is confirmed.';
     } else {
       notice.innerHTML =
@@ -164,14 +217,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const body = await res.json();
   const orders = body.orders || [];
-  if (orders.length === 0) {
+  const refunds = body.refunds || [];
+  if (orders.length === 0 && refunds.length === 0) {
     showNotFound();
     return;
   }
 
   renderOrders(orders);
-  renderPaymentNotice(orders);
-  renderAddress(orders[0]);
+  renderRefunds(refunds);
+  renderPaymentNotice(orders, refunds);
+  if (orders.length > 0) {
+    renderAddress(orders[0]);
+  } else {
+    // Nothing is being shipped.
+    addressEl.closest('.order-confirmation-address').hidden = true;
+  }
 
   loadingEl.hidden = true;
   contentEl.hidden = false;

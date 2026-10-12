@@ -41,8 +41,26 @@
         <i class="fa-solid fa-circle-check"></i>
         <h1>Payment Successful</h1>
         <p>Thank you — your payment went through and your order is confirmed.</p>
+        <p id="success-partial-refund-note" hidden>
+          Some items sold out before your payment went through, so they weren't ordered and
+          their cost has been refunded to your card.
+        </p>
       </div>
       <a href="#" id="success-view-order-link" class="btn-primary">View Order</a>
+      <a href="../browse.html" class="btn-secondary">Continue Shopping</a>
+    </div>
+
+    <div class="order-confirmation" id="success-refunded" hidden>
+      <div class="order-confirmation-message">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <h1>Sold Out — Refunded</h1>
+        <p>
+          Sorry — everything in your order sold out before your payment went through, so nothing
+          was ordered and your payment has been refunded in full. It can take 5–10 business days
+          to show on your card.
+        </p>
+      </div>
+      <a href="#" id="success-refund-details-link" class="btn-primary">View Details</a>
       <a href="../browse.html" class="btn-secondary">Continue Shopping</a>
     </div>
 

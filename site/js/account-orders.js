@@ -1,6 +1,8 @@
 // Wires account/orders.html to the real GET /api/orders/mine endpoint --
 // every order the signed-in buyer has ever placed, across every checkout
-// and every seller, newest first.
+// and every seller, newest first. Items that sold out between checkout and
+// payment were refunded instead of ordered; each shows as its own
+// "Sold out, refunded" row so the buyer can see where their money went.
 
 document.addEventListener('DOMContentLoaded', async () => {
   const signinMessageEl = document.getElementById('orders-signin-message');
@@ -35,8 +37,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     refunded: 'status-badge-cancelled',
   };
 
-  function renderOrders(orders) {
-    if (orders.length === 0) {
+  function refundRow(refund) {
+    const tr = document.createElement('tr');
+    const dateText = refund.created_at ? new Date(refund.created_at).toLocaleDateString() : '—';
+    // stripe_refund_id is only set once Stripe has accepted the refund.
+    const label = refund.stripe_refund_id ? 'Sold out, refunded' : 'Sold out, refund pending';
+    tr.innerHTML = `
+      <td>—</td>
+      <td>${dateText}</td>
+      <td>${escapeHtml(refund.title_at_purchase)} × ${refund.quantity}</td>
+      <td><span class="status-badge status-badge-cancelled">${label}</span></td>
+      <td>£${Number(refund.amount).toFixed(2)} refunded</td>
+      <td class="list-table-actions">
+        <a href="../order-confirmation.html?checkout_group_id=${encodeURIComponent(refund.checkout_group_id)}" class="cart-item-action">View</a>
+      </td>
+    `;
+    return tr;
+  }
+
+  function renderOrders(orders, refunds) {
+    if (orders.length === 0 && refunds.length === 0) {
       tableWrap.hidden = true;
       emptyEl.hidden = false;
       return;
@@ -46,7 +66,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     emptyEl.hidden = true;
     tbody.innerHTML = '';
 
-    for (const order of orders) {
+    const rows = [
+      ...orders.map((order) => ({ at: order.created_at, order })),
+      ...refunds.map((refund) => ({ at: refund.created_at, refund })),
+    ].sort((a, b) => new Date(b.at) - new Date(a.at));
+
+    for (const { order, refund } of rows) {
+      if (refund) {
+        tbody.appendChild(refundRow(refund));
+        continue;
+      }
       const tr = document.createElement('tr');
       const items = order.order_items || [];
       const itemsSummary = items
@@ -88,5 +117,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const body = await res.json();
-  renderOrders(body.orders || []);
+  renderOrders(body.orders || [], body.refunds || []);
 });

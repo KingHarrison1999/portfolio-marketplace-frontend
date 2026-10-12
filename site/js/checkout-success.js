@@ -23,9 +23,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const paidEl = document.getElementById('success-paid');
   const notPaidEl = document.getElementById('success-not-paid');
   const viewOrderLink = document.getElementById('success-view-order-link');
+  const partialRefundNote = document.getElementById('success-partial-refund-note');
+  const refundedEl = document.getElementById('success-refunded');
+  const refundDetailsLink = document.getElementById('success-refund-details-link');
 
   function showOnly(el) {
-    for (const candidate of [loadingEl, signinRequiredEl, notFoundEl, paidEl, notPaidEl]) {
+    for (const candidate of [loadingEl, signinRequiredEl, notFoundEl, paidEl, notPaidEl, refundedEl]) {
       candidate.hidden = candidate !== el;
     }
   }
@@ -71,9 +74,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   if (body.status === 'paid') {
-    viewOrderLink.href = body.checkout_group_id
+    const detailsHref = body.checkout_group_id
       ? `../order-confirmation.html?checkout_group_id=${encodeURIComponent(body.checkout_group_id)}`
       : '../account/orders.html';
+
+    // Items that sold out while the buyer was paying are refunded rather
+    // than ordered (refunded_items); if that was everything, no order exists.
+    if (body.orders === 0 && body.refunded_items > 0) {
+      refundDetailsLink.href = detailsHref;
+      showOnly(refundedEl);
+      return;
+    }
+
+    viewOrderLink.href = detailsHref;
+    partialRefundNote.hidden = !(body.refunded_items > 0);
     showOnly(paidEl);
     return;
   }
