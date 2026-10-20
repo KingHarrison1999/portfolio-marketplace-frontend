@@ -18,6 +18,10 @@
 
   const root = script.src.replace(/js\/site-footer\.js(\?.*)?$/, '');
 
+  // Copyright year comes from the visitor's clock, so it rolls over on
+  // its own every January instead of needing a manual edit.
+  const year = new Date().getFullYear();
+
   const markup = `
   <footer class="contact-footer">
     <div class="footer-cta-band">
@@ -67,7 +71,7 @@
 
   <footer class="hk-footer">
     <div class="copyright">
-      <p>2025 <span class="fa-solid fa-copyright"></span> Copyright Marketplace - All Rights Reserved. Built by Harrison King.</p>
+      <p>${year} <span class="fa-solid fa-copyright"></span> Copyright Marketplace - All Rights Reserved. Built by Harrison King.</p>
     </div>
   </footer>`;
 
