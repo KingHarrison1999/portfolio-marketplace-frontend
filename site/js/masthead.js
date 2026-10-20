@@ -594,6 +594,7 @@
       btn.setAttribute('aria-expanded', 'false');
       btn.classList.remove('is-active');
       if (returnFocus) btn.focus();
+      dodge();
     }
 
     btn.addEventListener('click', () => (isOpen() ? closePanel() : openPanel()));
@@ -640,30 +641,52 @@
         '.footer-cta-band .cta-text, .newsletter, .purchase-panel-actions, .home-split .split-btn, .popular-week .carousel-btn, .photo-card-label',
       ),
     );
-    let dodgeQueued = false;
+    // No scroll listener: an IntersectionObserver whose root is shrunk (by
+    // a negative rootMargin) to the button's box plus a little padding
+    // reports which obstacles are under the button, so scrolling costs no
+    // JS or layout work. The browser also catches obstacles that move without
+    // a scroll (listing.html fills in the product asynchronously). The box
+    // comes from offset* values, which ignore the button's hide/show
+    // transform; it's rebuilt when the window resizes.
+    const blocked = new Set();
     function dodge() {
-      dodgeQueued = false;
       if (isOpen()) return;
-      const b = btn.getBoundingClientRect();
-      const pad = 12;
-      const blocked = obstacles.some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.width > 0 && r.left < b.right + pad && b.left - pad < r.right && r.top < b.bottom + pad && b.top - pad < r.bottom;
-      });
-      btn.classList.toggle('is-dodging', blocked);
+      btn.classList.toggle('is-dodging', blocked.size > 0);
     }
-    if (obstacles.length > 0) {
-      const queue = () => {
-        if (dodgeQueued) return;
-        dodgeQueued = true;
-        requestAnimationFrame(dodge);
+    if (obstacles.length > 0 && 'IntersectionObserver' in window) {
+      let observer = null;
+      const observe = () => {
+        if (observer) observer.disconnect();
+        blocked.clear();
+        const pad = 12;
+        const vw = document.documentElement.clientWidth;
+        const vh = document.documentElement.clientHeight;
+        const top = btn.offsetTop - pad;
+        const left = btn.offsetLeft - pad;
+        const bottom = vh - (btn.offsetTop + btn.offsetHeight + pad);
+        const right = vw - (btn.offsetLeft + btn.offsetWidth + pad);
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting && entry.boundingClientRect.width > 0) blocked.add(entry.target);
+              else blocked.delete(entry.target);
+            }
+            dodge();
+          },
+          { rootMargin: `${-top}px ${-right}px ${-bottom}px ${-left}px` },
+        );
+        obstacles.forEach((el) => observer.observe(el));
       };
-      window.addEventListener('scroll', queue, { passive: true });
-      window.addEventListener('resize', queue);
-      // Content loaded after page load (listing.html fills in the product
-      // asynchronously) moves the obstacles without any scroll.
-      if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
-      queue();
+      let resizeQueued = false;
+      window.addEventListener('resize', () => {
+        if (resizeQueued) return;
+        resizeQueued = true;
+        requestAnimationFrame(() => {
+          resizeQueued = false;
+          observe();
+        });
+      });
+      observe();
     }
 
     // Homepage: the hero already has a search bar, so the floating button

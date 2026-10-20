@@ -14,12 +14,12 @@ netlify.toml
 # adding an image here.
 #
 # The original "Hero <name>.jpg" photos -- the hero uses the resized
-# "hero-<name>.jpg" copies. "Hero " with a space, so hero-*.jpg never match.
+# "hero-<name>[-<width>].webp" copies. "Hero " with a space, so the hero-* files never match.
 Images/Hero *.jpg
 Images/Retro Band T-Shirt.jpg
 
 # Full-size originals of the homepage category and season photos (the page
-# uses the resized cat-*.jpg and season-*.jpg copies). "men clothing.jpg" is
+# uses the resized cat-*.webp and season-*.webp copies). "men clothing.jpg" is
 # watermarked and must never be published.
 Images/Women clothing.jpg
 Images/New arrivals.jpg

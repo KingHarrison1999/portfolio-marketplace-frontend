@@ -3,8 +3,8 @@ supabase/
 .wrangler/
 
 # Full-size originals of the homepage category and season photos -- large, and
-# the men's one is watermarked. The site uses the resized cat-*.jpg and
-# season-*.jpg copies.
+# the men's one is watermarked. The site uses the resized cat-*.webp and
+# season-*.webp copies.
 site/Images/Women clothing.jpg
 site/Images/New arrivals.jpg
 site/Images/men clothing.jpg
@@ -12,7 +12,7 @@ site/Images/season autumn.jpg
 
 # Full-size originals of the Buy / Sell panel, Accessories and season photos,
 # and of the six menswear listing photos. The site uses the resized
-# home-*.jpg, cat-accessories.jpg, season-*.jpg and "<listing title>.jpg" copies.
+# home-*.webp, cat-accessories.webp, season-*.webp and "<listing title>.jpg" copies.
 site/Images/Hero 1 Vintage.jpg
 site/Images/folding clothes.jpg
 site/Images/vintage clothing shop.jpg

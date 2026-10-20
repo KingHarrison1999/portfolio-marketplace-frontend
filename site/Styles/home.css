@@ -461,63 +461,145 @@ body.home.theme-dark .features-grid .feature.block .list a:hover {
   border-radius: 2px;
 }
 
-/* "Ad space available" tile -- the sole child of its .feature.block, so it
-   fills the full card rather than sitting inside it as a nested dashed box
-   (which read as a broken/unstyled placeholder next to the other three
-   solid-card tiles). height:100% is a content-box height here (no
-   box-sizing override), so without border-box its own padding+border were
-   being added on top of that 100%, overflowing past the bottom of the
-   parent card -- border-box makes the 100% include them instead. */
-.features-grid .feature.block .ad {
+/* ---- Display ad (.display-ad) ----
+   Used by the house ad in index.html and by every ad space js/index.js
+   renders (renderDisplayAd), in the features grid and in the hero. Artwork
+   fills the card, a dark scrim at the bottom carries the copy, and the
+   "Sponsored" label, advertiser line and yellow CTA make it read as an ad
+   rather than site content. Colours are its own (plum / mustard), not the
+   site's green, on purpose. */
+.display-ad {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  text-align: center;
-  height: 100%;
+  justify-content: flex-end;
   box-sizing: border-box;
-  min-height: 80px;
-  padding: 0.75rem;
-  border: 1px solid #a7f3d0;
-  border-radius: 0.35rem;
-  background: #ecfdf5;
-  color: #047857;
+  height: 100%;
+  min-height: 210px;
+  padding: 2.4rem 1rem 1rem;
+  overflow: hidden;
+  border-radius: inherit;
+  color: #fff;
   text-decoration: none;
-  transition: all 200ms ease;
+  /* Shows when an ad has no image_url, and while the artwork loads. */
+  background:
+    radial-gradient(circle at 85% 20%, rgba(244, 211, 94, 0.22), transparent 45%),
+    linear-gradient(135deg, #3b2340, #6b2f3a);
 }
 
-.features-grid .feature.block .ad .ad-brand {
-  font-family: "Merriweather", serif;
+.display-ad-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.display-ad::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(28, 14, 32, 0.94) 0%, rgba(28, 14, 32, 0.72) 45%, rgba(28, 14, 32, 0) 85%);
+}
+
+.display-ad-label {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #4b5563;
+  font-size: 0.68rem;
   font-weight: 700;
-  font-size: 1rem;
-  color: #047857;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
-.features-grid .feature.block .ad .ad-tagline {
-  font-size: 0.75rem;
-  line-height: 1.3;
-  font-weight: 400;
-  color: #065f46;
+.display-ad-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
 }
 
-.features-grid .feature.block .ad .ad-cta {
+.display-ad-brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4d35e;
+}
+
+.display-ad-headline {
+  font-family: "Merriweather", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.display-ad-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: 0.85rem;
-  font-weight: 600;
-  color: #047857;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.features-grid .feature.block .ad:hover {
-  border-color: #059669;
-  background: #d1fae5;
-  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
-  transform: translateY(-2px);
+.display-ad-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: #f4d35e;
+  color: #2a1630;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background-color 200ms ease;
 }
 
-.features-grid .feature.block .ad:focus-visible {
-  outline: 2px solid #059669;
-  outline-offset: 2px;
+.display-ad-cta::after {
+  content: "\2192";
+  transition: transform 200ms ease;
 }
+
+.display-ad:hover .display-ad-img,
+.display-ad:focus-visible .display-ad-img {
+  transform: scale(1.04);
+}
+
+.display-ad:hover .display-ad-cta,
+.display-ad:focus-visible .display-ad-cta {
+  background: #fff;
+}
+
+.display-ad:hover .display-ad-cta::after,
+.display-ad:focus-visible .display-ad-cta::after {
+  transform: translateX(3px);
+}
+
+.display-ad:focus-visible {
+  outline: 3px solid #f4d35e;
+  outline-offset: -3px;
+}
+
+/* In the features grid the ad is the whole card: no inner padding. */
+.features-grid .feature.block.feature-ad {
+  padding: 0;
+  overflow: hidden;
+  border-color: #3b2340;
+}
+
 
 .features-grid .feature.block .raffle-row {
   display: flex;
@@ -837,7 +919,7 @@ body.home.theme-dark .features-grid .feature.block .list a:hover {
   /* The ad tile's 2-column desktop ratio doesn't apply here (this
      breakpoint flattens everything to 1fr 1fr) -- give it the full row
      instead of a single narrow 1fr column, so its copy still has room. */
-  .features-grid .feature.block:has(.ad) {
+  .features-grid .feature.block.feature-ad {
     grid-column: span 2;
   }
   .recently-viewed .rv-grid {
@@ -993,13 +1075,44 @@ body.home.theme-dark .offcanvas .panel .close {
   color: #fff;
 }
 
-/* Hero ad slot (hidden until js/index.js populates it) */
+/* Hero ad slot (hidden until js/index.js populates it): compact display
+   ads under the search bar. */
 .hero-ads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
   margin-top: 0.75rem;
 }
-.hero-ads .ad {
-  color: #fff;
-  text-decoration: underline;
+.hero-ads[hidden] {
+  display: none;
+}
+.hero-ads .display-ad {
+  width: min(440px, 100%);
+  height: auto;
+  min-height: 150px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Photos behind the hero slides and photo tiles are <img> elements (so
+   they can lazy-load and use srcset), laid under the tiles' dark overlays. */
+body.home .carousel-hero .slides .slide {
+  isolation: isolate;
+}
+.slide-img,
+.photo-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide-img {
+  z-index: -1;
+}
+.photo-tile-img {
+  z-index: -2;
 }
 
 /* Site-wide announcement banner (shared component, not home-specific
@@ -1534,6 +1647,9 @@ body.home.theme-dark .split-panel:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .photo-tile::before,
+  .display-ad-img,
+  .display-ad-cta,
+  .display-ad-cta::after,
   .split-btn,
   .price-card,
   .price-card-under {

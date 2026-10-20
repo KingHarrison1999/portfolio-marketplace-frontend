@@ -20,6 +20,9 @@
       const img = document.createElement('img');
       img.src = imageUrl;
       img.alt = title;
+      // Cards sit in carousels and long grids, mostly off-screen.
+      img.loading = 'lazy';
+      img.decoding = 'async';
       article.appendChild(img);
     } else {
       const imagePlaceholder = document.createElement('div');

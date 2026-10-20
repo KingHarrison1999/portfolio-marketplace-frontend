@@ -157,7 +157,9 @@ async function loadTopSellers() {
 // one set's width). The first click or tap anywhere on it -- either arrow or
 // a seller -- stops it for good (until the page reloads); hovering doesn't.
 // After that, the arrows move one seller at a time and wrap at the ends.
-// No auto-scroll at all with prefers-reduced-motion.
+// No auto-scroll at all with prefers-reduced-motion. It also pauses while
+// the section is off-screen or the tab is hidden: a frame loop that never
+// rests keeps the page from going idle and costs every scroll frame work.
 const TOP_SELLERS_SPEED = 28; // px per second
 
 function wireTopSellersCarousel(section, track) {
@@ -167,25 +169,41 @@ function wireTopSellersCarousel(section, track) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let running = false;
+  let onScreen = false;
   let frame = 0;
   let pos = 0;
   let lastTime = 0;
   let clones = [];
+  let width = 0;
 
   // Width of one full set of sellers, gap included: where the clones start.
+  // Measured once per start/resize rather than every frame (offsetLeft
+  // forces layout).
   const loopWidth = () => (clones.length ? clones[0].offsetLeft - originals[0].offsetLeft : 0);
 
   function tick(time) {
+    frame = 0;
     if (!running) return;
     const dt = lastTime ? Math.min(time - lastTime, 100) : 0;
     lastTime = time;
     // Someone scrolled it by other means (trackpad, wheel): carry on from there.
     if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;
     pos += (TOP_SELLERS_SPEED * dt) / 1000;
-    const width = loopWidth();
     if (width > 0 && pos >= width) pos -= width;
     track.scrollLeft = pos;
+    resume();
+  }
+
+  // Runs the frame loop only while it's started, on screen and visible.
+  function resume() {
+    if (frame || !running || !onScreen || document.hidden) return;
     frame = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = 0;
   }
 
   function start() {
@@ -199,17 +217,17 @@ function wireTopSellersCarousel(section, track) {
     });
     clones.forEach((clone) => track.appendChild(clone));
     track.classList.add('is-auto-scrolling');
+    width = loopWidth();
     pos = track.scrollLeft;
     running = true;
-    frame = requestAnimationFrame(tick);
+    resume();
   }
 
   function stop() {
     if (!running) return;
     running = false;
-    cancelAnimationFrame(frame);
+    pause();
     // Back into the original set at the same visual spot, then drop the clones.
-    const width = loopWidth();
     let left = track.scrollLeft;
     if (width > 0 && left >= width) left -= width;
     clones.forEach((clone) => clone.remove());
@@ -243,6 +261,22 @@ function wireTopSellersCarousel(section, track) {
       step(btn.dataset.dir === 'next' ? 1 : -1);
     });
   });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      if (onScreen) resume();
+      else pause();
+    }).observe(section);
+  } else {
+    onScreen = true;
+  }
+  document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (running) width = loopWidth();
+    }).observe(track);
+  }
 
   if (!reduceMotion) start();
 }
@@ -301,50 +335,87 @@ function wireSearchForms() {
   });
 }
 
-async function loadHeroAds() {
-  const container = document.getElementById('homepage-hero-ads');
+// One display ad: artwork, a "Sponsored" label, advertiser, headline, a
+// one-line description and a call-to-action button -- the same markup as the
+// house ad in index.html. ad_spaces rows only carry business_name, image_url
+// and click_through_url today, so headline/description/cta_label are used
+// when present and otherwise fall back to the business name, the
+// destination's domain and "Learn more". With no image_url the ad keeps a
+// plain patterned background (.display-ad without .display-ad-img).
+function renderDisplayAd(adSpace) {
+  const a = document.createElement('a');
+  a.className = 'display-ad';
+  a.href = adSpace.click_through_url || '#';
+  if (adSpace.click_through_url) {
+    a.target = '_blank';
+    a.rel = 'noreferrer noopener sponsored';
+  }
+
+  if (adSpace.image_url) {
+    const img = document.createElement('img');
+    img.className = 'display-ad-img';
+    img.src = adSpace.image_url;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    a.appendChild(img);
+  }
+
+  let domain = '';
+  try {
+    domain = adSpace.click_through_url ? new URL(adSpace.click_through_url).hostname.replace(/^www\./, '') : '';
+  } catch {
+    // Not a full URL -- no domain line.
+  }
+
+  const span = (className, text) => {
+    const el = document.createElement('span');
+    el.className = className;
+    el.textContent = text;
+    return el;
+  };
+
+  a.appendChild(span('display-ad-label', 'Sponsored'));
+  const body = span('display-ad-body', '');
+  const headline = adSpace.headline || adSpace.business_name || 'Featured partner';
+  if (adSpace.business_name && headline !== adSpace.business_name) {
+    body.appendChild(span('display-ad-brand', adSpace.business_name));
+  }
+  body.appendChild(span('display-ad-headline', headline));
+  const description = adSpace.description || domain;
+  if (description) body.appendChild(span('display-ad-desc', description));
+  body.appendChild(span('display-ad-cta', adSpace.cta_label || 'Learn more'));
+  a.appendChild(body);
+  return a;
+}
+
+// Fills an ad slot from GET /api/ad-spaces?placement=X. keepOnEmpty: the
+// slot already holds a house ad, which stays when there's nothing to show
+// (otherwise the slot stays hidden).
+async function loadAdSlot(containerId, placement, { max = Infinity, keepOnEmpty = false } = {}) {
+  const container = document.getElementById(containerId);
   if (!container) return;
 
-  // Same as above: any failure leaves the (already hidden) ad slot hidden.
+  // Same as above: any failure leaves the slot as it was.
   let body;
   try {
-    const res = await window.MarketplaceAuth.fetchWithAuth('/api/ad-spaces?placement=homepage-hero');
+    const res = await window.MarketplaceAuth.fetchWithAuth(`/api/ad-spaces?placement=${encodeURIComponent(placement)}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     body = await res.json();
   } catch (err) {
-    console.warn('index: failed to load hero ads.', err);
-    container.hidden = true;
+    console.warn(`index: failed to load ${placement} ads.`, err);
+    if (!keepOnEmpty) container.hidden = true;
     return;
   }
 
-  const adSpaces = body.ad_spaces || [];
+  const adSpaces = (body.ad_spaces || []).slice(0, max);
 
   if (adSpaces.length === 0) {
-    container.hidden = true;
+    if (!keepOnEmpty) container.hidden = true;
     return;
   }
 
-  container.innerHTML = '';
-  for (const adSpace of adSpaces) {
-    const a = document.createElement('a');
-    a.className = 'ad';
-    a.href = adSpace.click_through_url || '#';
-    if (adSpace.click_through_url) {
-      a.target = '_blank';
-      a.rel = 'noreferrer noopener';
-    }
-
-    if (adSpace.image_url) {
-      const img = document.createElement('img');
-      img.src = adSpace.image_url;
-      img.alt = adSpace.business_name || 'Advertisement';
-      a.appendChild(img);
-    } else {
-      a.textContent = adSpace.business_name ? `Ad — ${adSpace.business_name}` : 'Ad';
-    }
-
-    container.appendChild(a);
-  }
+  container.replaceChildren(...adSpaces.map(renderDisplayAd));
   container.hidden = false;
 }
 
@@ -355,6 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const popular = document.getElementById('popular-week-section');
   if (popular) wireCarouselArrows(popular);
   wireCategoryCards();
-  loadHeroAds();
+  loadAdSlot('homepage-hero-ads', 'homepage-hero');
+  loadAdSlot('homepage-features-ad', 'homepage-features', { max: 1, keepOnEmpty: true });
   wireSearchForms();
 });

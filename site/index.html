@@ -31,42 +31,48 @@
   <section class="hero-section">
     <div class="carousel-hero" id="carousel-hero">
       <div class="slides" id="hero-slides">
-        <a class="slide" href="browse.html?sort=newest" style="background:center/cover url('Images/hero-vintage.jpg')">
+        <a class="slide" href="browse.html?sort=newest">
+          <img class="slide-img" src="Images/hero-vintage.webp" alt="" fetchpriority="high" decoding="async" />
           <span class="slide-caption">
             <span class="slide-title">Latest Vintage Finds</span>
             <span class="slide-sub">Fresh off the rail, straight from the back of someone&rsquo;s wardrobe.</span>
             <span class="slide-cta">Shop now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </span>
         </a>
-        <a class="slide" href="browse.html" style="background:center 70%/cover url('Images/hero-beach.jpg')">
+        <a class="slide" href="browse.html">
+          <img class="slide-img" src="Images/hero-beach-1280.webp" srcset="Images/hero-beach-1280.webp 1280w, Images/hero-beach-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: center 70%" />
           <span class="slide-caption">
             <span class="slide-title">Loud Shirts, Quiet Beaches</span>
             <span class="slide-sub">Holiday prints that have already seen a few sunsets.</span>
             <span class="slide-cta">Shop now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </span>
         </a>
-        <a class="slide" href="browse.html" style="background:center/cover url('Images/hero-shoes.jpg')">
+        <a class="slide" href="browse.html">
+          <img class="slide-img" src="Images/hero-shoes-1280.webp" srcset="Images/hero-shoes-1280.webp 1280w, Images/hero-shoes-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" />
           <span class="slide-caption">
             <span class="slide-title">Already Broken In</span>
             <span class="slide-sub">Boots and shoes with the hard miles done for you.</span>
             <span class="slide-cta">Shop now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </span>
         </a>
-        <a class="slide" href="browse.html" style="background:center 30%/cover url('Images/hero-winter.jpg')">
+        <a class="slide" href="browse.html">
+          <img class="slide-img" src="Images/hero-winter-1280.webp" srcset="Images/hero-winter-1280.webp 1280w, Images/hero-winter-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: center 30%" />
           <span class="slide-caption">
             <span class="slide-title">Knit Happens</span>
             <span class="slide-sub">Scarves, bobbles and big coats for when it does.</span>
             <span class="slide-cta">Shop now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </span>
         </a>
-        <a class="slide" href="browse.html" style="background:center 60%/cover url('Images/hero-summer.jpg')">
+        <a class="slide" href="browse.html">
+          <img class="slide-img" src="Images/hero-summer.webp" alt="" loading="lazy" decoding="async" style="object-position: center 60%" />
           <span class="slide-caption">
             <span class="slide-title">Sun&rsquo;s Out, Thrift&rsquo;s Out</span>
             <span class="slide-sub">Warm-weather finds that cost less than the petrol.</span>
             <span class="slide-cta">Shop now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </span>
         </a>
-        <a class="slide" href="browse.html" style="background:center/cover url('Images/hero-glasses.jpg')">
+        <a class="slide" href="browse.html">
+          <img class="slide-img" src="Images/hero-glasses-1280.webp" srcset="Images/hero-glasses-1280.webp 1280w, Images/hero-glasses-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" />
           <span class="slide-caption">
             <span class="slide-title">Throwing Shade Since &rsquo;74</span>
             <span class="slide-sub">Sunglasses and accessories with a past.</span>
@@ -104,19 +110,19 @@
       <h2>Your Recently Viewed Items</h2>
       <div class="rv-grid">
         <a href="listing.html" class="rv">
-          <img src="Images/Floral%20Midi%20Tea%20Dress.jpg" alt="Floral Midi Tea Dress" />
+          <img src="Images/Floral%20Midi%20Tea%20Dress.jpg" alt="Floral Midi Tea Dress" loading="lazy" decoding="async" />
           <div class="ov">Floral Midi Tea Dress</div>
         </a>
         <a href="listing.html" class="rv">
-          <img src="Images/Silk%20Pussy-Bow%20Blouse.jpg" alt="Silk Pussy-Bow Blouse" />
+          <img src="Images/Silk%20Pussy-Bow%20Blouse.jpg" alt="Silk Pussy-Bow Blouse" loading="lazy" decoding="async" />
           <div class="ov">Silk Pussy-Bow Blouse</div>
         </a>
         <a href="listing.html" class="rv">
-          <img src="Images/Leather%20Chelsea%20Boots.jpg" alt="Leather Chelsea Boots" />
+          <img src="Images/Leather%20Chelsea%20Boots.jpg" alt="Leather Chelsea Boots" loading="lazy" decoding="async" />
           <div class="ov">Leather Chelsea Boots</div>
         </a>
         <a href="listing.html" class="rv">
-          <img src="Images/Structured%20Leather%20Satchel%20Bag.jpg" alt="Structured Leather Satchel Bag" />
+          <img src="Images/Structured%20Leather%20Satchel%20Bag.jpg" alt="Structured Leather Satchel Bag" loading="lazy" decoding="async" />
           <div class="ov">Structured Leather Satchel Bag</div>
         </a>
       </div>
@@ -139,11 +145,19 @@
           <li><a href="browse.html?q=vintage">Vintage</a></li>
         </ul>
       </div>
-      <div class="feature block">
-        <a class="ad" href="contact.html">
-          <span class="ad-brand">Hearth &amp; Mend</span>
-          <span class="ad-tagline">Alterations, repairs &amp; garment care</span>
-          <span class="ad-cta">Book a fitting →</span>
+      <!-- House ad. An active ad space with placement "homepage-features"
+           replaces it -- js/index.js (loadAdSlot) renders it with the same
+           .display-ad markup as below. -->
+      <div class="feature block feature-ad" id="homepage-features-ad">
+        <a class="display-ad" href="contact.html">
+          <img class="display-ad-img" src="Images/ad-hearth-mend.svg" alt="" loading="lazy" decoding="async" />
+          <span class="display-ad-label">Sponsored</span>
+          <span class="display-ad-body">
+            <span class="display-ad-brand">Hearth &amp; Mend</span>
+            <span class="display-ad-headline">Found it second-hand? Make it fit.</span>
+            <span class="display-ad-desc">Alterations, repairs and garment care for your pre-loved finds.</span>
+            <span class="display-ad-cta">Book a fitting</span>
+          </span>
         </a>
       </div>
       <div class="feature block">
@@ -201,18 +215,20 @@
     </section>
    </div>
 
-    <!-- Each panel is one link. Photos: Images/home-buy.jpg and
-         Images/home-sell.jpg (drop-in replaceable). "Sell Now" goes where the
+    <!-- Each panel is one link. Photos: Images/home-buy.webp and
+         Images/home-sell.webp (drop-in replaceable). "Sell Now" goes where the
          header's Sell Now goes: js/masthead.js updates every [data-sell-now]
          link once the visitor's role is known. -->
     <section class="home-split" aria-label="Buy and sell">
-      <a class="split-panel split-buy photo-tile" href="browse.html" style="background-image: url('Images/home-buy.jpg')">
+      <a class="split-panel split-buy photo-tile" href="browse.html">
+        <img class="photo-tile-img" src="Images/home-buy.webp" alt="" loading="lazy" decoding="async" />
         <span class="split-content">
           <span class="split-title"><span class="split-line">Someone&rsquo;s Old,</span> <span class="split-line">Your New</span></span>
           <span class="split-btn">Buy Now</span>
         </span>
       </a>
-      <a class="split-panel split-sell photo-tile" href="login.html?next=sell" data-sell-now style="background-image: url('Images/home-sell.jpg')">
+      <a class="split-panel split-sell photo-tile" href="login.html?next=sell" data-sell-now>
+        <img class="photo-tile-img" src="Images/home-sell.webp" alt="" loading="lazy" decoding="async" />
         <span class="split-content">
           <span class="split-title"><span class="split-line">Your Wardrobe Called.</span> <span class="split-line">It Wants Rent.</span></span>
           <span class="split-btn">Sell Now</span>
@@ -230,16 +246,20 @@
            from the category tree once it loads; until then they go to
            browse.html. -->
       <div class="photo-grid">
-        <a class="photo-card photo-tile" href="browse.html" data-category-slugs="men" style="background-image: url('Images/cat-men.jpg')">
+        <a class="photo-card photo-tile" href="browse.html" data-category-slugs="men">
+          <img class="photo-tile-img" src="Images/cat-men.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">Men</span>
         </a>
-        <a class="photo-card photo-tile" href="browse.html" data-category-slugs="women" style="background-image: url('Images/cat-women.jpg')">
+        <a class="photo-card photo-tile" href="browse.html" data-category-slugs="women">
+          <img class="photo-tile-img" src="Images/cat-women.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">Women</span>
         </a>
-        <a class="photo-card photo-tile" href="browse.html" data-category-slugs="men-accessories men-bags women-accessories women-bags" style="background-image: url('Images/cat-accessories.jpg')">
+        <a class="photo-card photo-tile" href="browse.html" data-category-slugs="men-accessories men-bags women-accessories women-bags">
+          <img class="photo-tile-img" src="Images/cat-accessories.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">Accessories</span>
         </a>
-        <a class="photo-card photo-tile" href="browse.html?sort=newest" style="background-image: url('Images/cat-new-arrivals.jpg')">
+        <a class="photo-card photo-tile" href="browse.html?sort=newest">
+          <img class="photo-tile-img" src="Images/cat-new-arrivals.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">New Arrivals</span>
         </a>
       </div>
@@ -281,16 +301,20 @@
         <h2 id="shop-by-season-heading">Shop by Season</h2>
       </div>
       <div class="photo-grid">
-        <a class="photo-card photo-tile" href="browse.html?season=spring" style="background-image: url('Images/season-spring.jpg')">
+        <a class="photo-card photo-tile" href="browse.html?season=spring">
+          <img class="photo-tile-img" src="Images/season-spring.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">Spring</span>
         </a>
-        <a class="photo-card photo-tile" href="browse.html?season=summer" style="background-image: url('Images/season-summer.jpg')">
+        <a class="photo-card photo-tile" href="browse.html?season=summer">
+          <img class="photo-tile-img" src="Images/season-summer.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">Summer</span>
         </a>
-        <a class="photo-card photo-tile" href="browse.html?season=autumn" style="background-image: url('Images/season-autumn.jpg')">
+        <a class="photo-card photo-tile" href="browse.html?season=autumn">
+          <img class="photo-tile-img" src="Images/season-autumn.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">Autumn</span>
         </a>
-        <a class="photo-card photo-tile" href="browse.html?season=winter" style="background-image: url('Images/season-winter.jpg')">
+        <a class="photo-card photo-tile" href="browse.html?season=winter">
+          <img class="photo-tile-img" src="Images/season-winter.webp" alt="" loading="lazy" decoding="async" />
           <span class="photo-card-label">Winter</span>
         </a>
       </div>
@@ -320,7 +344,17 @@
           heroDots.forEach((d, di) => d.classList.toggle('active', di === i));
         }
         heroDots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
-        setInterval(() => goTo((idx + 1) % heroDots.length), 5000);
+        // Only advance while the hero is on screen and the tab is visible --
+        // no slide changes (and image decodes) behind the visitor's scroll.
+        let heroOnScreen = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            heroOnScreen = entries[entries.length - 1].isIntersecting;
+          }).observe(heroSlides);
+        }
+        setInterval(() => {
+          if (heroOnScreen && !document.hidden) goTo((idx + 1) % heroDots.length);
+        }, 5000);
       }
 
       // Top Sellers (auto-scroll + arrows) is wired by js/index.js once the

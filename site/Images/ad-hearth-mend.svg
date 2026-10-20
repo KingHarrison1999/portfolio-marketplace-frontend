@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+  <!-- House ad artwork for the "Hearth & Mend" display ad (index.html).
+       Tailoring still life on the right; the left stays plain so the ad copy
+       can sit over it. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b2340"/>
+      <stop offset="1" stop-color="#6b2f3a"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9824f"/>
+      <stop offset=".5" stop-color="#e0b07a"/>
+      <stop offset="1" stop-color="#a8723f"/>
+    </linearGradient>
+    <linearGradient id="thread" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a227"/>
+      <stop offset=".45" stop-color="#f4d35e"/>
+      <stop offset="1" stop-color="#b8901c"/>
+    </linearGradient>
+    <pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h14M7 0v14" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#weave)"/>
+
+  <!-- Tape measure sweeping across the top right -->
+  <path d="M250 -10 C 360 70, 470 40, 660 120" fill="none" stroke="#f1e4c8" stroke-width="34"/>
+  <path d="M250 -10 C 360 70, 470 40, 660 120" fill="none" stroke="#3b2340" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 10" transform="translate(0 -9)"/>
+  <path d="M250 -10 C 360 70, 470 40, 660 120" fill="none" stroke="#3b2340" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 4" transform="translate(0 -13)"/>
+
+  <!-- Dashed stitch line -->
+  <path d="M300 330 C 380 270, 430 300, 520 250 S 640 210, 660 230" fill="none" stroke="#f4d35e" stroke-opacity=".55" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+  <!-- Thread spool -->
+  <g transform="translate(470 150)">
+    <rect x="-46" y="-8" width="92" height="16" rx="4" fill="url(#wood)"/>
+    <rect x="-36" y="8" width="72" height="104" fill="url(#thread)"/>
+    <g stroke="#9c7a16" stroke-opacity=".45" stroke-width="2">
+      <path d="M-36 24h72M-36 40h72M-36 56h72M-36 72h72M-36 88h72M-36 104h72"/>
+    </g>
+    <rect x="-46" y="112" width="92" height="16" rx="4" fill="url(#wood)"/>
+    <!-- loose thread running to the needle -->
+    <path d="M36 60 C 80 70, 70 140, 120 150" fill="none" stroke="#f4d35e" stroke-width="2.5"/>
+  </g>
+
+  <!-- Needle -->
+  <g transform="translate(590 300) rotate(-35)">
+    <path d="M0 -70 L3 60 L0 72 L-3 60 Z" fill="#e5e7eb"/>
+    <ellipse cx="0" cy="-58" rx="1.6" ry="7" fill="#6b2f3a"/>
+  </g>
+
+  <!-- Scissors -->
+  <g transform="translate(355 215) rotate(18)" fill="none" stroke="#e5e7eb" stroke-width="7" stroke-linecap="round">
+    <circle cx="-22" cy="58" r="17"/>
+    <circle cx="22" cy="58" r="17"/>
+    <path d="M-12 44 L18 -62"/>
+    <path d="M12 44 L-18 -62"/>
+    <circle cx="0" cy="8" r="3.5" fill="#e5e7eb" stroke="none"/>
+  </g>
+
+  <!-- Buttons -->
+  <g fill="#f1e4c8">
+    <circle cx="560" cy="58" r="15"/>
+    <circle cx="300" cy="300" r="11"/>
+  </g>
+  <g fill="#6b2f3a">
+    <circle cx="555" cy="53" r="2.4"/><circle cx="565" cy="53" r="2.4"/><circle cx="555" cy="63" r="2.4"/><circle cx="565" cy="63" r="2.4"/>
+    <circle cx="296" cy="296" r="1.8"/><circle cx="304" cy="296" r="1.8"/><circle cx="296" cy="304" r="1.8"/><circle cx="304" cy="304" r="1.8"/>
+  </g>
+</svg>

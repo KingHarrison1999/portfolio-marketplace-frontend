@@ -42,9 +42,12 @@
       <label for="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></label>
       <h1>Ad Spaces</h1>
       <p class="form-field-hint">
-        Ads with placement <code>homepage-hero</code> render live in the homepage hero banner via
-        the public <code>GET /api/ad-spaces?placement=X</code> endpoint. Other placement values
-        are stored but have no page wired to display them yet.
+        Ads with placement <code>homepage-hero</code> render live in the homepage hero banner, and
+        the newest ad with placement <code>homepage-features</code> replaces the house ad in the
+        homepage's feature row, both via the public <code>GET /api/ad-spaces?placement=X</code>
+        endpoint. Each shows as a display ad: the image as artwork, the business name as the
+        headline, the link's domain as the description and a "Learn more" button. Other placement
+        values are stored but have no page wired to display them yet.
       </p>
 
       <div id="ad-spaces-signin-required" class="cart-empty-state" hidden>
