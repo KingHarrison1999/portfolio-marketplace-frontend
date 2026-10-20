@@ -18,9 +18,13 @@
 // - the light/dark theme: applies the stored choice as soon as it runs (no
 //   flash of the wrong theme) and wires the toggle (this replaced js/theme.js)
 // - the right-hand controls: "Sell Now" (1024px and wider; in the phone menu
-//   below that), then the theme toggle, cart, log in / account and
-//   hamburger icons, each with a tooltip (.has-tooltip + data-tooltip,
-//   styled in masthead.css)
+//   below that), then the theme toggle (769px and wider; at the bottom of
+//   the hamburger menu at 768px and below), cart (with a count badge,
+//   window.MarketplaceCart.refreshCount), log in / account and hamburger
+//   icons, each with a tooltip (.has-tooltip + data-tooltip, styled in
+//   masthead.css)
+// - the site-wide toast (window.MarketplaceToast.show), e.g. "Added to your
+//   cart" from the product cards' quick-add buttons
 // - the category nav: one link per top-level category from
 //   GET /api/categories (needs js/auth.js on the page), each with a hover /
 //   focus dropdown of its subcategories, plus "Browse All". Below 1024px the
@@ -56,18 +60,9 @@
     // Storage unavailable -- stay on the default light theme.
   }
 
-  const markup = `
-  <header class="masthead">
-    <div class="bar">
-      <a href="${root}index.html" class="logo">Marketplace</a>
-      <nav class="masthead-nav" aria-label="Shop by category">
-        <ul class="masthead-nav-list" id="masthead-nav-list">
-          <li class="masthead-nav-item"><a class="masthead-nav-link" href="${root}browse.html">Browse All</a></li>
-        </ul>
-      </nav>
-      <div class="right">
-        <a href="${root}login.html?next=sell" class="sell-now-btn" data-sell-now>Sell Now</a>
-        <button class="mode-toggle pill-toggle has-tooltip" aria-pressed="false" aria-label="Switch to dark mode" data-tooltip="Switch to dark mode">
+  // The theme toggle's sun / moon knob: the bar has one toggle and, at 768px
+  // and below (where the bar's is hidden), the phone menu has another.
+  const toggleKnob = `
           <span class="toggle-knob">
             <svg class="toggle-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -84,8 +79,22 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </span>
-        </button>
-        <a href="${root}cart.html" class="masthead-icon has-tooltip" aria-label="Cart" data-tooltip="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+`;
+
+  const markup = `
+  <header class="masthead">
+    <div class="bar">
+      <a href="${root}index.html" class="logo">Marketplace</a>
+      <nav class="masthead-nav" aria-label="Shop by category">
+        <ul class="masthead-nav-list" id="masthead-nav-list">
+          <li class="masthead-nav-item"><a class="masthead-nav-link" href="${root}browse.html">Browse All</a></li>
+        </ul>
+      </nav>
+      <div class="right">
+        <a href="${root}login.html?next=sell" class="sell-now-btn" data-sell-now>Sell Now</a>
+        <button class="mode-toggle pill-toggle has-tooltip" aria-pressed="false" aria-label="Switch to dark mode" data-tooltip="Switch to dark mode">
+${toggleKnob}        </button>
+        <a href="${root}cart.html" class="masthead-icon masthead-cart has-tooltip" id="masthead-cart-link" aria-label="Cart" data-tooltip="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="cart-count" id="masthead-cart-count" hidden></span></a>
         <a href="${root}login.html" class="masthead-icon has-tooltip" id="masthead-account-link" aria-label="Log in" data-tooltip="Log in"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
         <button class="hamburger has-tooltip" id="hamburger-1" aria-label="Menu" data-tooltip="Menu" aria-expanded="false" aria-controls="offcanvas">
           <i class="fa-solid fa-bars" aria-hidden="true"></i>
@@ -107,8 +116,14 @@
         <a href="${root}cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart</a>
         <a href="${root}login.html" id="offcanvas-account-link"><i class="fa-solid fa-user" aria-hidden="true"></i> <span>Log in</span></a>
       </div>
+      <div class="offcanvas-theme">
+        <button class="mode-toggle pill-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+${toggleKnob}        </button>
+      </div>
     </div>
-  </div>`;
+  </div>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>`;
 
   const searchMarkup = `
   <button type="button" class="floating-search-btn" id="floating-search-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-panel">
@@ -141,16 +156,19 @@
   script.insertAdjacentHTML('beforebegin', markup);
 
   function wireTheme() {
-    const toggle = document.querySelector('.masthead .mode-toggle');
-    if (!toggle) return;
+    // The bar's toggle and the phone menu's: CSS shows one or the other.
+    const toggles = document.querySelectorAll('.masthead .mode-toggle, .offcanvas .mode-toggle');
+    if (toggles.length === 0) return;
     const sync = () => {
       const isDark = document.body.classList.contains('theme-dark');
       const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-      toggle.setAttribute('aria-pressed', String(isDark));
-      toggle.setAttribute('aria-label', label);
-      toggle.dataset.tooltip = label;
+      toggles.forEach((toggle) => {
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', label);
+        if (toggle.classList.contains('has-tooltip')) toggle.dataset.tooltip = label;
+      });
     };
-    toggle.addEventListener('click', (e) => {
+    const onClick = (e) => {
       e.preventDefault();
       const isDark = document.body.classList.toggle('theme-dark');
       try {
@@ -159,9 +177,71 @@
         // Storage unavailable -- the toggle still works for this page load.
       }
       sync();
-    });
+    };
+    toggles.forEach((toggle) => toggle.addEventListener('click', onClick));
     sync();
   }
+
+  // Cart count on the header's cart icon: the total quantity in the signed-in
+  // visitor's cart (GET /api/cart), hidden when empty or signed out. Other
+  // scripts call window.MarketplaceCart.refreshCount() after changing the
+  // cart (js/shop-card.js, js/listing.js, js/cart.js).
+  async function refreshCartCount() {
+    const badge = document.getElementById('masthead-cart-count');
+    const link = document.getElementById('masthead-cart-link');
+    if (!badge || !window.MarketplaceAuth) return;
+    let count = 0;
+    try {
+      const session = await window.MarketplaceAuth.getSession();
+      if (session) {
+        const res = await window.MarketplaceAuth.fetchWithAuth('/api/cart');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const body = await res.json();
+        count = (body.items || []).reduce((sum, item) => sum + (item.quantity || 0), 0);
+      }
+    } catch (err) {
+      console.warn('masthead: failed to load the cart count.', err);
+      return;
+    }
+    badge.textContent = count > 99 ? '99+' : String(count);
+    badge.hidden = count === 0;
+    const label = count > 0 ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart';
+    link.setAttribute('aria-label', label);
+    link.dataset.tooltip = label;
+  }
+
+  // A short confirmation at the bottom of the screen, e.g. "Added to your
+  // cart". Optional link (text + href). Replaces any toast already showing.
+  let toastTimer = 0;
+  function showToast(message, { type = 'success', link = null, duration = 3500 } = {}) {
+    const toast = document.getElementById('site-toast');
+    if (!toast) return;
+    toast.replaceChildren();
+    const icon = document.createElement('i');
+    icon.className = type === 'error' ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
+    icon.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.textContent = message;
+    toast.append(icon, text);
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link.href;
+      a.textContent = link.text;
+      toast.appendChild(a);
+    }
+    toast.className = `site-toast site-toast-${type}`;
+    toast.hidden = false;
+    // Next frame, so the slide-in transition runs from the hidden state.
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+      toastTimer = setTimeout(() => (toast.hidden = true), 250);
+    }, duration);
+  }
+
+  window.MarketplaceCart = { refreshCount: refreshCartCount, root };
+  window.MarketplaceToast = { show: showToast };
 
   // "Sell Now" (bar and phone menu) is a plain link to log in, so it works
   // before this runs; once the auth state is known it points at the seller
@@ -721,6 +801,7 @@
   function init() {
     wireTheme();
     syncAccountLink();
+    refreshCartCount();
     syncSellNow();
     wireMenu();
     if (floatingSearch) wireFloatingSearch();

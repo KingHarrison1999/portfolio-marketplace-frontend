@@ -1,7 +1,7 @@
 // Whole-card product links. The title's .card-link is the card's one real
 // link; its ::after is stretched over the whole card, so the photo, price
 // and "Shop Now" all open it, and middle-click / keyboard focus behave like
-// any link. Anything that needs its own click (browse's Add to Cart) sits
+// any link. Anything that needs its own click (the quick-add button) sits
 // above it with position: relative + z-index: 2. home.css has the same
 // rule for the homepage.
 .product {
@@ -98,6 +98,18 @@
       color: #1f2937;
       margin: 0 0 8px;
       overflow-wrap: anywhere;
+
+      // One line ending in "..." on phones and small tablets.
+      @media (max-width: 767px) {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      @media (max-width: 639px) {
+        font-size: 0.92rem;
+        margin-bottom: 4px;
+      }
     }
 
     .meta {
@@ -124,5 +136,73 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
     }
+  }
+}
+
+/* Quick-add button (js/shop-card.js): a white circle with a bag icon on the
+   photo's top-right corner. .product-media wraps the photo so the corner
+   doesn't depend on the card's padding; z-index 2 lifts the button above
+   the stretched .card-link::after, so it gets its own click. Same rules in
+   sass/Components/_product-card.scss for the other pages. */
+.product .product-media {
+  position: relative;
+  flex-shrink: 0;
+}
+.product .quick-add {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1f2937;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.product .quick-add:hover,
+.product .quick-add:focus-visible,
+.product .quick-add.is-added {
+  background: #047857;
+  color: #fff;
+}
+.product .quick-add:hover,
+.product .quick-add:focus-visible {
+  transform: scale(1.08);
+}
+.product .quick-add:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+.product .quick-add.is-busy {
+  cursor: progress;
+  opacity: 0.75;
+}
+@media (max-width: 639px) {
+  .product .quick-add {
+    top: 6px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product .quick-add {
+    transition: none;
+  }
+  .product .quick-add:hover,
+  .product .quick-add:focus-visible {
+    transform: none;
   }
 }

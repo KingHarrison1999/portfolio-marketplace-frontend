@@ -96,6 +96,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     const body = await res.json();
     const items = body.items || [];
+    // Keep the header's cart count in step with quantity changes / removals.
+    if (window.MarketplaceCart) window.MarketplaceCart.refreshCount();
 
     if (items.length === 0) {
       showOnly(emptyEl);

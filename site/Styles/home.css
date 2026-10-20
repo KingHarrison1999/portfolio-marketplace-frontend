@@ -61,25 +61,25 @@ body.home.theme-dark .masthead .bar .logo {
   color: #fff;
 }
 
-body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle {
+body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle {
   background: #374151;
   border-color: #4b5563;
 }
 
-body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle:hover {
+body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
   border-color: #059669;
 }
 
-body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle .toggle-knob {
+body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
   background: #1f2937;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle .toggle-knob .sun-icon {
+body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .sun-icon {
   color: #fbbf24;
 }
 
-body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
+body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
   background: #065f46;
   border-color: #059669;
 }
@@ -115,7 +115,7 @@ body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] 
   padding: 0.35rem 0.5rem;
 }
 
-.masthead .bar .mode-toggle.pill-toggle {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle {
   position: relative;
   width: 52px;
   height: 28px;
@@ -131,17 +131,17 @@ body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] 
   flex-shrink: 0;
 }
 
-.masthead .bar .mode-toggle.pill-toggle.is-hidden {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle:hover {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
   border-color: #059669;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
   position: absolute;
   left: 2px;
   width: 20px;
@@ -156,43 +156,43 @@ body.home.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] 
   z-index: 2;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob .toggle-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .toggle-icon {
   width: 0.85rem;
   height: 0.85rem;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob .sun-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .sun-icon {
   display: block;
   color: #f59e0b;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob .moon-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .moon-icon {
   display: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-text {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-text {
   display: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
   background: #065f46;
   border-color: #059669;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob {
   transform: translateX(24px);
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .sun-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .sun-icon {
   display: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .moon-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .moon-icon {
   display: block;
   color: white;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=false] .toggle-knob {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=false] .toggle-knob {
   transform: translateX(0);
 }
 
@@ -1277,6 +1277,117 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
 .product:has(.card-link:focus-visible) {
   outline: 2px solid #10b981;
   outline-offset: 3px;
+}
+
+/* Quick-add button (js/shop-card.js): a white circle with a bag icon on the
+   photo's top-right corner. .product-media wraps the photo so the corner
+   doesn't depend on the card's padding; z-index 2 lifts the button above
+   the stretched .card-link::after, so it gets its own click. Same rules in
+   sass/Components/_product-card.scss for the other pages. */
+.product .product-media {
+  position: relative;
+  flex-shrink: 0;
+}
+.product .quick-add {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1f2937;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.product .quick-add:hover,
+.product .quick-add:focus-visible,
+.product .quick-add.is-added {
+  background: #047857;
+  color: #fff;
+}
+.product .quick-add:hover,
+.product .quick-add:focus-visible {
+  transform: scale(1.08);
+}
+.product .quick-add:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+.product .quick-add.is-busy {
+  cursor: progress;
+  opacity: 0.75;
+}
+@media (max-width: 639px) {
+  .product .quick-add {
+    top: 6px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product .quick-add {
+    transition: none;
+  }
+  .product .quick-add:hover,
+  .product .quick-add:focus-visible {
+    transform: none;
+  }
+}
+
+/* Phones and small tablets: titles stay on one line and end in "...", like
+   a fashion retailer's grid. Phones (below 640px): two cards per view in
+   Recently Added and Popular This Week, with tighter padding and type so
+   photo, title and price still read at 360px. */
+@media (max-width: 767px) {
+  /* min-width: 0 so the one-line title can't hold the card open (a flex
+     item's default minimum is its content's width). */
+  :is(.recently-added, .popular-week) .carousel-track .product {
+    min-width: 0;
+  }
+  :is(.recently-added, .popular-week) .carousel-track .product h3 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 639px) {
+  :is(.recently-added, .popular-week) .carousel-track {
+    gap: 12px;
+  }
+  :is(.recently-added, .popular-week) .carousel-track .product {
+    box-sizing: border-box;
+    flex-basis: calc((100% - 12px) / 2);
+    padding: 10px;
+  }
+  :is(.recently-added, .popular-week) .carousel-track .product img,
+  :is(.recently-added, .popular-week) .carousel-track .product .product-image-placeholder {
+    margin-bottom: 10px;
+  }
+  :is(.recently-added, .popular-week) .carousel-track .product h3 {
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+  }
+  :is(.recently-added, .popular-week) .carousel-track .product .meta {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  :is(.recently-added, .popular-week) .carousel-track .product .btn {
+    padding: 0.55rem 0.5rem;
+    font-size: 0.85rem;
+  }
 }
 
 /* Cart / account icons in the shared masthead (js/masthead.js). Same as

@@ -15,25 +15,25 @@ body.theme-dark .masthead .bar .logo {
   color: #fff;
 }
 
-body.theme-dark .masthead .bar .mode-toggle.pill-toggle {
+body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle {
   background: #374151;
   border-color: #4b5563;
 }
 
-body.theme-dark .masthead .bar .mode-toggle.pill-toggle:hover {
+body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
   border-color: #059669;
 }
 
-body.theme-dark .masthead .bar .mode-toggle.pill-toggle .toggle-knob {
+body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
   background: #1f2937;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-body.theme-dark .masthead .bar .mode-toggle.pill-toggle .toggle-knob .sun-icon {
+body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .sun-icon {
   color: #fbbf24;
 }
 
-body.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
+body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
   background: #065f46;
   border-color: #059669;
 }
@@ -69,7 +69,7 @@ body.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
   padding: 0.35rem 0.5rem;
 }
 
-.masthead .bar .mode-toggle.pill-toggle {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle {
   position: relative;
   width: 52px;
   height: 28px;
@@ -85,17 +85,17 @@ body.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
   flex-shrink: 0;
 }
 
-.masthead .bar .mode-toggle.pill-toggle.is-hidden {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle:hover {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
   border-color: #059669;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
   position: absolute;
   left: 2px;
   width: 20px;
@@ -110,43 +110,43 @@ body.theme-dark .masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
   z-index: 2;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob .toggle-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .toggle-icon {
   width: 0.85rem;
   height: 0.85rem;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob .sun-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .sun-icon {
   display: block;
   color: #f59e0b;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-knob .moon-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob .moon-icon {
   display: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle .toggle-text {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-text {
   display: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
   background: #065f46;
   border-color: #059669;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob {
   transform: translateX(24px);
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .sun-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .sun-icon {
   display: none;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .moon-icon {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob .moon-icon {
   display: block;
   color: white;
 }
 
-.masthead .bar .mode-toggle.pill-toggle[aria-pressed=false] .toggle-knob {
+:is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=false] .toggle-knob {
   transform: translateX(0);
 }
 

@@ -337,6 +337,7 @@ body.theme-dark .masthead .bar .has-tooltip::after {
 /* Focus ring for the bar's own controls (main.compiled.css removes it). */
 .masthead .bar .hamburger:focus-visible,
 .masthead .bar .mode-toggle:focus-visible,
+.offcanvas .panel .mode-toggle:focus-visible,
 .masthead .bar .masthead-icon:focus-visible {
   outline: 2px solid #059669;
   outline-offset: 2px;
@@ -735,5 +736,170 @@ body.theme-dark .search-panel-close:hover {
     top: -1rem;
     margin: -1rem -1rem 0.75rem;
     padding: 1rem 1rem 0.5rem;
+  }
+}
+
+/* ---------- Theme toggle: bar or phone menu ----------
+   769px and wider: in the bar, as always. 768px and below (iPad Mini and
+   smaller) it moves to the bottom of the hamburger menu, centred; the bar
+   keeps the logo, cart, log in and hamburger where they were (the right-hand
+   group is right-aligned, so losing the toggle doesn't move them). The panel
+   becomes a column so margin-top: auto can push the toggle to the bottom;
+   the rules beside it keep every other item exactly where block layout had
+   it (the float, and the category list's collapsed bottom margin). */
+.offcanvas-theme {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Specific enough to beat the toggle's own display rule (home.css /
+     _masthead.scss). */
+  .masthead .bar .mode-toggle.pill-toggle.has-tooltip {
+    display: none;
+  }
+
+  .offcanvas .panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .offcanvas .panel > * {
+    flex-shrink: 0;
+  }
+
+  .offcanvas .panel .close {
+    align-self: flex-end;
+  }
+
+  .offcanvas .panel .offcanvas-logo {
+    align-self: flex-start;
+  }
+
+  .offcanvas .mobile-nav > ul {
+    margin-bottom: 0;
+  }
+
+  .offcanvas-theme {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+}
+
+/* ---------- Cart count badge ---------- */
+
+.masthead .bar .masthead-cart {
+  position: relative;
+}
+
+.masthead .bar .cart-count {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #047857;
+  color: #fff;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.masthead .bar .cart-count[hidden] {
+  display: none;
+}
+
+body.theme-dark .masthead .bar .cart-count {
+  background: #34d399;
+  color: #111;
+}
+
+/* ---------- Toast (window.MarketplaceToast) ----------
+   Top centre, just below the header bar, so it never sits under the
+   floating search button or hides the cart count it has just updated. */
+.site-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  z-index: 3100;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 2rem));
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #1f2937;
+  color: #fff;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translate(-50%, -0.75rem);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+.site-toast[hidden] {
+  display: none;
+}
+
+.site-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.site-toast i {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+
+.site-toast-success i {
+  color: #34d399;
+}
+
+.site-toast-error i {
+  color: #f87171;
+}
+
+.site-toast a {
+  margin-left: 0.25rem;
+  color: #6ee7b7;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+body.theme-dark .site-toast {
+  background: #f9fafb;
+  color: #111;
+}
+
+body.theme-dark .site-toast a {
+  color: #047857;
+}
+
+body.theme-dark .site-toast-success i {
+  color: #047857;
+}
+
+body.theme-dark .site-toast-error i {
+  color: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-toast {
+    transition: none;
   }
 }

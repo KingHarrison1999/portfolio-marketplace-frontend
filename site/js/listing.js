@@ -243,6 +243,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       addToCartLink.classList.remove('is-disabled');
       if (ok) {
         showMessage('Added to your cart.', 'success');
+        if (window.MarketplaceCart) window.MarketplaceCart.refreshCount();
       }
     });
 
@@ -263,45 +264,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    // Same card markup as the homepage shop grid (js/index.js buildCard):
-    // the title link's ::after makes the whole card clickable.
+    // The shared product card (js/shop-card.js), same as the homepage and
+    // browse.html, quick-add button included.
     similarCards.innerHTML = '';
     for (const listing of listings) {
-      const article = document.createElement('article');
-      article.className = 'product';
-
-      if (listing.primary_image_url) {
-        const img = document.createElement('img');
-        img.src = listing.primary_image_url;
-        img.alt = listing.title;
-        article.appendChild(img);
-      } else {
-        const imagePlaceholder = document.createElement('div');
-        imagePlaceholder.className = 'product-image-placeholder';
-        imagePlaceholder.innerHTML = '<i class="fa-solid fa-image"></i>';
-        article.appendChild(imagePlaceholder);
-      }
-
-      const h3 = document.createElement('h3');
-      const link = document.createElement('a');
-      link.href = `listing.html?id=${encodeURIComponent(listing.id)}`;
-      link.className = 'card-link';
-      link.textContent = listing.title;
-      h3.appendChild(link);
-      article.appendChild(h3);
-
-      const meta = document.createElement('p');
-      meta.className = 'meta';
-      meta.textContent = `£${Number(listing.price).toFixed(2)}`;
-      article.appendChild(meta);
-
-      const shopNow = document.createElement('span');
-      shopNow.className = 'btn';
-      shopNow.setAttribute('aria-hidden', 'true');
-      shopNow.textContent = 'Shop Now';
-      article.appendChild(shopNow);
-
-      similarCards.appendChild(article);
+      similarCards.appendChild(window.ShopCard.render(listing, { showCondition: false }));
     }
 
     similarSection.hidden = false;

@@ -1,20 +1,34 @@
 // The one product card used by the homepage (Recently Added, Popular This
-// Week) and browse.html. Styles: Styles/shop.css (.shop-grid) and, for the
-// homepage carousels, home.css.
+// Week), browse.html and listing.html's Similar Items. Styles:
+// Styles/shop.css (.shop-grid), home.css for the homepage carousels, and
+// sass/Components/_product-card.scss.
 //
 // Whole-card link: the title is the card's one real <a>, and CSS stretches
 // its ::after over the entire card (photo, title, price, button), so
 // middle-click, keyboard focus and screen readers all see a single link.
 // "Shop Now" is a styled <span> inside that clickable area, not a second link.
+//
+// Quick add: a round "Add to cart" button on the photo's top-right corner
+// (buy-now listings -- every listing today; there are no auction listings).
+// It sits above the stretched link (z-index 2), so clicking it adds one to
+// the cart (POST /api/cart/items, same as listing.html's Add to Cart),
+// updates the header's cart count and shows a toast, without opening the
+// product page. Signed out, the toast points at log in instead.
 (function () {
   // Labels for listings.condition. The browse filters list these same labels.
   const CONDITION_LABELS = { new: 'New', like_new: 'Like New', used: 'Used', for_parts: 'For Parts' };
 
   const conditionLabel = (condition) => CONDITION_LABELS[condition] || condition;
 
-  function build({ href, title, metaText, imageUrl }) {
+  function build({ href, title, metaText, imageUrl, listingId }) {
     const article = document.createElement('article');
     article.className = 'product';
+
+    // The photo and the quick-add button share a box, so the button sits on
+    // the photo's corner whatever the card's padding.
+    const media = document.createElement('div');
+    media.className = 'product-media';
+    article.appendChild(media);
 
     if (imageUrl) {
       const img = document.createElement('img');
@@ -23,13 +37,15 @@
       // Cards sit in carousels and long grids, mostly off-screen.
       img.loading = 'lazy';
       img.decoding = 'async';
-      article.appendChild(img);
+      media.appendChild(img);
     } else {
       const imagePlaceholder = document.createElement('div');
       imagePlaceholder.className = 'product-image-placeholder';
       imagePlaceholder.innerHTML = '<i class="fa-solid fa-image"></i>';
-      article.appendChild(imagePlaceholder);
+      media.appendChild(imagePlaceholder);
     }
+
+    if (listingId) media.appendChild(quickAddButton(listingId, title));
 
     const h3 = document.createElement('h3');
     const link = document.createElement('a');
@@ -53,6 +69,65 @@
     return article;
   }
 
+  function quickAddButton(listingId, title) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quick-add';
+    button.setAttribute('aria-label', 'Add to cart');
+    button.title = 'Add to cart';
+    button.innerHTML = '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>';
+    button.addEventListener('click', (event) => {
+      // Never the product page: the button isn't inside the link, but stop
+      // anything else on the card reacting too.
+      event.preventDefault();
+      event.stopPropagation();
+      addToCart(listingId, title, button);
+    });
+    return button;
+  }
+
+  async function addToCart(listingId, title, button) {
+    if (button.disabled) return;
+    const toast = (message, options) => window.MarketplaceToast && window.MarketplaceToast.show(message, options);
+    const root = (window.MarketplaceCart && window.MarketplaceCart.root) || '';
+
+    button.disabled = true;
+    button.classList.add('is-busy');
+    try {
+      const session = window.MarketplaceAuth && (await window.MarketplaceAuth.getSession());
+      if (!session) {
+        toast('Log in to add items to your cart.', { type: 'error', link: { text: 'Log in', href: `${root}login.html` } });
+        return;
+      }
+
+      const res = await window.MarketplaceAuth.fetchWithAuth('/api/cart/items', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ listing_id: listingId, quantity: 1 }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast(body.error || "Couldn't add that to your cart.", { type: 'error' });
+        return;
+      }
+
+      toast(`Added ${title} to your cart.`, { link: { text: 'View cart', href: `${root}cart.html` } });
+      if (window.MarketplaceCart) window.MarketplaceCart.refreshCount();
+      button.classList.add('is-added');
+      button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+      setTimeout(() => {
+        button.classList.remove('is-added');
+        button.innerHTML = '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>';
+      }, 1500);
+    } catch (err) {
+      console.warn('shop-card: add to cart failed.', err);
+      toast("Couldn't add that to your cart.", { type: 'error' });
+    } finally {
+      button.disabled = false;
+      button.classList.remove('is-busy');
+    }
+  }
+
   const price = (value) => `£${Number(value).toFixed(2)}`;
 
   // A card for one GET /api/listings row. showCondition: false leaves the
@@ -64,6 +139,10 @@
       title: listing.title,
       metaText: `${conditionPart}${price(listing.price)}`,
       imageUrl: listing.primary_image_url,
+      // Buy-now listings only, and only while in stock. There's no auction
+      // listing type yet; if one arrives as listing_type 'auction', those
+      // cards get no quick-add button.
+      listingId: listing.listing_type === 'auction' || listing.stock === 0 ? null : listing.id,
     });
   }
 
