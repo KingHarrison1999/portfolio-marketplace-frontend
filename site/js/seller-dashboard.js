@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <td>${escapeHtml(title)}</td>
         <td>${item.quantity}</td>
         <td>£${(Number(item.price_at_purchase) * item.quantity).toFixed(2)}</td>
-        <td><span class="status-badge ${badgeClass}">${label}</span></td>
+        <td><span class="status-badge ${badgeClass}">${escapeHtml(label)}</span></td>
         <td>${date}</td>
       `;
       tbody.appendChild(tr);

@@ -26,6 +26,7 @@
 
     const valueSpan = document.createElement('span');
     valueSpan.className = 'custom-select-value';
+    valueSpan.id = `${select.id || 'custom-select'}-value`;
     trigger.appendChild(valueSpan);
 
     const caret = document.createElement('i');
@@ -62,7 +63,9 @@
     const existingLabel = select.id ? document.querySelector(`label[for="${select.id}"]`) : null;
     if (existingLabel) {
       if (!existingLabel.id) existingLabel.id = `${select.id}-label`;
-      trigger.setAttribute('aria-labelledby', existingLabel.id);
+      // Label plus the visible value ("Sort by Newest"), so the button's
+      // name contains the text it shows (WCAG 2.5.3).
+      trigger.setAttribute('aria-labelledby', `${existingLabel.id} ${valueSpan.id}`);
       existingLabel.addEventListener('click', () => trigger.focus());
     }
 

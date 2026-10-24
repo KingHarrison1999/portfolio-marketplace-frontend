@@ -32,7 +32,8 @@ body > * {
    shrink-wrap its content instead of filling the row the way a block does.
    Restore block-like full width; max-width still caps and centers it. */
 body > .container,
-body > main.container {
+body > main.container,
+body > main.site-main {
   width: 100%;
 }
 
@@ -182,7 +183,19 @@ body > main.container {
   margin: 0;
 }
 
+/* The footer's headings are <h3> (under the "Contact us" <h2>) but keep the
+   small bold label look they had as <h4>: size, font and spacing are set
+   here rather than inherited from the page's heading styles. */
+.contact-footer .office-heading,
+.contact-footer .newsletter-heading,
+.contact-footer .social-heading {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: normal;
+}
+
 .contact-footer .footer-dark-band .footer-dark-inner .footer-office .office-heading {
+  margin-top: 1.33em;
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -253,7 +266,8 @@ body > main.container {
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter input:focus {
-  outline: none;
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
   border-color: #10b981;
 }
 
@@ -339,6 +353,19 @@ body > main.container {
   letter-spacing: 0.01em;
   text-align: center;
   margin: 0;
+}
+
+/* "Portfolio demo" line above the copyright: same bar, muted so the
+   copyright stays the main line. */
+.hk-footer .copyright .demo-notice {
+  color: #d1d5db;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.hk-footer .copyright .demo-notice strong {
+  color: #fff;
+  font-weight: 600;
 }
 
 /* Footer Responsive - Mobile (max-width: 639px): the Office/Quick Links

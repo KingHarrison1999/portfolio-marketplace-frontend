@@ -72,7 +72,6 @@ summary {
 button {
   padding: 6px 10px;
   border: none;
-  outline: none;
   color: #fff;
   cursor: pointer;
   border-radius: 40px;
@@ -1289,7 +1288,8 @@ button {
 .form-field select:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: #10b981;
+  border-color: #047857;
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.35);
 }
 .form-field input:disabled,
 .form-field select:disabled,
@@ -4026,9 +4026,19 @@ body.theme-dark .masthead .bar .masthead-icon:hover {
   margin-bottom: 0.5rem;
   color: #0f172a;
 }
-.legal-content section p {
+.legal-content section p,
+.legal-content section li {
   color: #374151;
   line-height: 1.6;
+}
+.legal-content section ul {
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+.legal-content section a {
+  color: #047857;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .listing-container {
@@ -4933,8 +4943,12 @@ body.theme-dark {
 .theme-dark .legal-content section h2 {
   color: var(--dark-ink);
 }
-.theme-dark .legal-content section p {
+.theme-dark .legal-content section p,
+.theme-dark .legal-content section li {
   color: var(--dark-muted);
+}
+.theme-dark .legal-content section a {
+  color: #34d399;
 }
 .theme-dark .product,
 .theme-dark .filters,

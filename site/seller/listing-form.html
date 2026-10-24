@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Shop Manager — Add a New Listing</title>
+  <title>Shop Manager: Listing — Marketplace</title>
+  <!-- SEO -->
+  <meta name="description" content="Create or edit a Marketplace listing." />
+  <meta name="robots" content="noindex" />
+  <!-- /SEO -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32" />
@@ -14,7 +18,7 @@
   <link rel="stylesheet" href="../Styles/site-footer.css" />
   <link rel="stylesheet" href="../Styles/masthead.css" />
   <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/dashboard-tabs.js" defer></script>
   <script src="../js/seller-listing-form.js" defer></script>
@@ -35,7 +39,7 @@
         <li><a href="../index.html" data-sign-out><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></a></li>
       </ul>
     </aside>
-    <main class="dashboard-main">
+    <main id="main-content" class="dashboard-main">
       <h1 id="form-heading">Add a new listing</h1>
 
       <div id="form-signin-required" class="cart-empty-state" hidden>

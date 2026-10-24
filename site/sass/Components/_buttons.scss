@@ -3,7 +3,8 @@
 button {
   padding: 6px 10px;
   border: none;
-  outline: none;
+  // No `outline: none` here: keyboard focus needs a visible ring (the
+  // site-wide :focus-visible rule in Styles/masthead.css).
   color: #fff;
   cursor: pointer;
   border-radius: 40px;

@@ -81,7 +81,10 @@
           </span>
 `;
 
+  // The skip link jumps past the bar to the page's <main id="main-content">
+  // (every page has one).
   const markup = `
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="masthead">
     <div class="bar">
       <a href="${root}index.html" class="logo">Marketplace</a>
@@ -295,6 +298,24 @@ ${toggleKnob}        </button>
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeMenu();
+    });
+    // The menu is a modal dialog: while it's open, Tab and Shift+Tab cycle
+    // through its own controls instead of wandering into the page behind.
+    oc.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !oc.classList.contains('open')) return;
+      const focusable = Array.from(
+        oc.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'),
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
     // The hamburger disappears at desktop width; don't leave the menu open
     // (and the page scroll-locked) behind it.

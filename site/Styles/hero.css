@@ -113,7 +113,11 @@ body.home .carousel-hero {
 body.home .carousel-hero .carousel-dots .dot:focus {
   outline: none;
 }
+/* The ring goes round the visible dot, not the larger tap area. */
 body.home .carousel-hero .carousel-dots .dot:focus-visible {
+  outline: none;
+}
+body.home .carousel-hero .carousel-dots .dot:focus-visible::before {
   outline: 2px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
 }

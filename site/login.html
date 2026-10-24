@@ -2,7 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Log In</title>
+  <title>Log In — Marketplace</title>
+  <!-- SEO -->
+  <meta name="description" content="Log in to your Marketplace account to see your orders, manage your listings and check out." />
+  <link rel="canonical" href="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/login" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marketplace" />
+  <meta property="og:title" content="Log In — Marketplace" />
+  <meta property="og:description" content="Log in to your Marketplace account to see your orders, manage your listings and check out." />
+  <meta property="og:url" content="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/login" />
+  <meta property="og:image" content="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/Images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Marketplace: buy and sell pre-loved fashion" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
@@ -14,7 +28,7 @@
   <link rel="stylesheet" href="Styles/site-footer.css" />
   <link rel="stylesheet" href="Styles/masthead.css" />
   <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous" defer></script>
   <script src="js/auth.js" defer></script>
   <script src="js/login.js" defer></script>
   <script src="js/newsletter.js" defer></script>
@@ -23,6 +37,7 @@
 <body class="theme-light">
   <div id="site-announcement-banner" class="site-announcement-banner" hidden></div>
   <script src="js/masthead.js"></script>
+  <main id="main-content" class="site-main">
 
   <div class="form-shell">
     <div class="form-shell-card">
@@ -49,6 +64,8 @@
       </form>
     </div>
   </div>
+
+  </main>
 
   <script src="js/site-footer.js"></script>
 </body>

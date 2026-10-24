@@ -95,8 +95,43 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // Sets (or adds) a <meta>/<link> in <head>, for the per-listing SEO and
+  // share tags below.
+  function setHeadTag(selector, create, attr, value) {
+    let el = document.head.querySelector(selector);
+    if (!el) {
+      el = create();
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, value);
+  }
+
+  // Title, description, canonical URL and share tags for this listing. The
+  // static listing.html can't carry them: one file serves every listing.
+  function setListingMeta(listing) {
+    const pageUrl = `https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/listing?id=${encodeURIComponent(listing.id)}`;
+    const summary = (listing.description || `${listing.title}, pre-loved, on Marketplace.`).replace(/\s+/g, ' ').trim();
+    const description = summary.length > 155 ? `${summary.slice(0, 152).trimEnd()}...` : summary;
+    const meta = (key, keyAttr) => () => {
+      const el = document.createElement('meta');
+      el.setAttribute(keyAttr, key);
+      return el;
+    };
+    setHeadTag('meta[name="description"]', meta('description', 'name'), 'content', description);
+    setHeadTag('meta[property="og:title"]', meta('og:title', 'property'), 'content', document.title);
+    setHeadTag('meta[property="og:description"]', meta('og:description', 'property'), 'content', description);
+    setHeadTag('meta[property="og:url"]', meta('og:url', 'property'), 'content', pageUrl);
+    setHeadTag('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', pageUrl);
+    const photo = listing.images && listing.images[0] && listing.images[0].url;
+    if (photo) {
+      setHeadTag('meta[property="og:image"]', meta('og:image', 'property'), 'content', new URL(photo, window.location.href).href);
+      document.head.querySelectorAll('meta[property^="og:image:"]').forEach((el) => el.remove());
+    }
+  }
+
   function renderListing(listing) {
     document.title = `${listing.title} — Marketplace`;
+    setListingMeta(listing);
     document.getElementById('breadcrumb-title').textContent = listing.title;
     document.getElementById('listing-breadcrumb').hidden = false;
 

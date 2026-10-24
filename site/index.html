@@ -3,7 +3,21 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Marketplace</title>
+  <title>Marketplace — Buy and Sell Pre-Loved Fashion</title>
+  <!-- SEO -->
+  <meta name="description" content="Shop secondhand and vintage clothing, shoes and accessories from independent sellers, or list your own pre-loved pieces. A portfolio demo marketplace." />
+  <link rel="canonical" href="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marketplace" />
+  <meta property="og:title" content="Marketplace — Buy and Sell Pre-Loved Fashion" />
+  <meta property="og:description" content="Shop secondhand and vintage clothing, shoes and accessories from independent sellers, or list your own pre-loved pieces. A portfolio demo marketplace." />
+  <meta property="og:url" content="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/" />
+  <meta property="og:image" content="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/Images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Marketplace: buy and sell pre-loved fashion" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
@@ -16,7 +30,7 @@
   <link rel="stylesheet" href="Styles/site-footer.css" />
   <link rel="stylesheet" href="Styles/masthead.css" />
   <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous" defer></script>
   <script src="js/auth.js" defer></script>
   <script src="js/shop-card.js" defer></script>
   <script src="js/index.js" defer></script>
@@ -29,6 +43,9 @@
 
   <script src="js/masthead.js"></script>
 
+  <!-- main is full width so the hero and the Buy / Sell split can run edge
+       to edge; the sections between them sit in their own .container. -->
+  <main id="main-content" class="home-main">
   <section class="hero-section">
     <div class="carousel-hero" id="carousel-hero">
       <div class="slides" id="hero-slides">
@@ -103,31 +120,29 @@
     </div>
   </section>
 
-  <!-- main is full width so the Buy / Sell split can run edge to edge; the
-       sections either side of it sit in their own .container. -->
-  <main class="home-main">
    <div class="container">
     <section class="recently-viewed">
       <h2>Your Recently Viewed Items</h2>
-      <!-- Four real listings, photo only (the title shows over it on hover),
+      <!-- Four real listings, photo only (the title shows over it on hover;
+           it also names the link, so the photo's alt is empty),
            in 3:4 boxes that match the photos. js/index.js
            (loadRecentlyViewed) refreshes the titles from GET /api/listings/:id
            and hides any card whose listing is gone. -->
       <div class="rv-grid">
         <a href="listing.html?id=d6c3cb9e-2b5a-475c-b967-21747b4e4c32" class="rv" data-listing-id="d6c3cb9e-2b5a-475c-b967-21747b4e4c32">
-          <img class="rv-img" src="Images/thumbs/Floral%20Midi%20Tea%20Dress.webp" alt="Floral Midi Tea Dress" width="392" height="510" loading="lazy" decoding="async" />
+          <img class="rv-img" src="Images/thumbs/Floral%20Midi%20Tea%20Dress.webp" alt="" width="392" height="510" loading="lazy" decoding="async" />
           <span class="ov">Floral Midi Tea Dress</span>
         </a>
         <a href="listing.html?id=320ba81e-de42-4c4e-ba4a-d56484f96f8c" class="rv" data-listing-id="320ba81e-de42-4c4e-ba4a-d56484f96f8c">
-          <img class="rv-img" src="Images/thumbs/Silk%20Pussy-Bow%20Blouse.webp" alt="Silk Pussy-Bow Blouse" width="392" height="510" loading="lazy" decoding="async" />
+          <img class="rv-img" src="Images/thumbs/Silk%20Pussy-Bow%20Blouse.webp" alt="" width="392" height="510" loading="lazy" decoding="async" />
           <span class="ov">Silk Pussy-Bow Blouse</span>
         </a>
         <a href="listing.html?id=3e795aad-d96a-47e3-9332-75cbe7a5a0f4" class="rv" data-listing-id="3e795aad-d96a-47e3-9332-75cbe7a5a0f4">
-          <img class="rv-img" src="Images/thumbs/Leather%20Chelsea%20Boots.webp" alt="Leather Chelsea Boots" width="387" height="516" loading="lazy" decoding="async" />
+          <img class="rv-img" src="Images/thumbs/Leather%20Chelsea%20Boots.webp" alt="" width="387" height="516" loading="lazy" decoding="async" />
           <span class="ov">Leather Chelsea Boots</span>
         </a>
         <a href="listing.html?id=d0ee24ee-a5e9-4685-bb8f-d5b8d6b2371d" class="rv" data-listing-id="d0ee24ee-a5e9-4685-bb8f-d5b8d6b2371d">
-          <img class="rv-img rv-img-square" src="Images/thumbs/Structured%20Leather%20Satchel%20Bag.webp" alt="Structured Leather Satchel" width="480" height="480" loading="lazy" decoding="async" />
+          <img class="rv-img rv-img-square" src="Images/thumbs/Structured%20Leather%20Satchel%20Bag.webp" alt="" width="480" height="480" loading="lazy" decoding="async" />
           <span class="ov">Structured Leather Satchel</span>
         </a>
       </div>
@@ -189,7 +204,7 @@
              (loadTopSellers). "Top" means sellers with the most active
              listings right now, with real names from profiles_public. The
              section hides itself if there are no active listings. -->
-        <div class="carousel" data-carousel="top-sellers" id="top-sellers-track">
+        <div class="carousel" data-carousel="top-sellers" id="top-sellers-track" tabindex="0" role="region" aria-label="Top sellers (scrolls sideways)">
           <!-- Skeleton until the sellers load (replaced by js/index.js) -->
           <p class="skeleton-label">Loading&hellip;</p>
           <span class="slide slide-skeleton" aria-hidden="true"></span>

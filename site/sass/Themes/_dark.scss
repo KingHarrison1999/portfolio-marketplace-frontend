@@ -691,14 +691,19 @@ body.theme-dark {
     color: var(--dark-muted);
   }
 
-  // --- Terms page ---
+  // --- Terms / Shipping / Privacy pages ---
   .legal-content section {
     h2 {
       color: var(--dark-ink);
     }
 
-    p {
+    p,
+    li {
       color: var(--dark-muted);
+    }
+
+    a {
+      color: #34d399;
     }
   }
 

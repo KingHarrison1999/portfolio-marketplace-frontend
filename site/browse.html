@@ -2,7 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Browse — Marketplace</title>
+  <title>Browse All — Marketplace</title>
+  <!-- SEO -->
+  <meta name="description" content="Browse pre-loved fashion for women and men: filter by category, season, price and condition to find secondhand and vintage pieces." />
+  <link rel="canonical" href="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/browse" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Marketplace" />
+  <meta property="og:title" content="Browse All — Marketplace" />
+  <meta property="og:description" content="Browse pre-loved fashion for women and men: filter by category, season, price and condition to find secondhand and vintage pieces." />
+  <meta property="og:url" content="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/browse" />
+  <meta property="og:image" content="https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/Images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Marketplace: buy and sell pre-loved fashion" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /SEO -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
@@ -16,7 +30,7 @@
   <link rel="stylesheet" href="Styles/shop.css" />
   <link rel="stylesheet" href="Styles/shop-filters.css" />
   <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous" defer></script>
   <script src="js/auth.js" defer></script>
   <script src="js/shop-card.js" defer></script>
   <script src="js/shop-filters.js" defer></script>
@@ -28,6 +42,7 @@
 <body class="theme-light" data-content-pending>
   <div id="site-announcement-banner" class="site-announcement-banner" hidden></div>
   <script src="js/masthead.js"></script>
+  <main id="main-content" class="site-main">
 
   <div class="container">
     <h1 class="browse-title" id="browse-title">Browse All</h1>
@@ -37,11 +52,12 @@
            1024px and wider; below that the same filters are in the floating
            search panel (js/masthead.js). -->
       <aside class="shop-sidebar" aria-label="Filters">
-        <h3>Filters</h3>
+        <h2>Filters</h2>
         <div id="browse-filters"></div>
       </aside>
 
-      <section class="results">
+      <section class="results" aria-labelledby="results-heading">
+        <h2 class="sr-only" id="results-heading">Results</h2>
         <div class="toolbar">
           <div class="sort">
             <label for="sort1">Sort by</label>
@@ -52,7 +68,7 @@
             </select>
           </div>
           <form class="search small" id="browse-search-form">
-            <input type="search" placeholder="Search within results…" id="browse-search-input" />
+            <input type="search" placeholder="Search within results…" id="browse-search-input" aria-label="Search within results" />
             <button type="submit" class="btn-primary">Search</button>
           </form>
         </div>
@@ -63,6 +79,8 @@
       </section>
     </section>
   </div>
+
+  </main>
 
   <script src="js/site-footer.js"></script>
 </body>

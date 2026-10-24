@@ -15,6 +15,26 @@ There is no other build step. Compiled CSS is committed to the repo (not generat
 time by the host), so `build:css` must be run and the result committed before pushing any SCSS
 change.
 
+## Page conventions
+
+- **Every page** has one `<main id="main-content">` (the masthead's "Skip to content" link
+  targets it), a unique `<title>` ending "— Marketplace", and a `<!-- SEO -->` block under the
+  title: meta description, plus canonical + Open Graph/Twitter tags on public pages, or
+  `<meta name="robots" content="noindex">` on account/admin/seller/checkout/auth pages. A new
+  public page also goes in `sitemap.xml` (clean URLs, no `.html`: the Worker redirects those).
+  `listing.html` sets its title, description, canonical and share tags per listing in
+  `js/listing.js`. The share image is `Images/og-image.jpg` (1200x630).
+- **User content is text, not HTML**: set it with `textContent`, or `escapeHtml()` it inside an
+  `innerHTML` template. URLs from the database (e.g. ad links) go through an http(s) check before
+  they become an `href`.
+- **Keyboard focus**: `Styles/masthead.css` (loaded by every page) has the site-wide
+  `:focus-visible` ring; don't add `outline: none` without a visible replacement.
+- **supabase-js is pinned** (`@2.118.0`) with an SRI `integrity` hash on every page. To upgrade,
+  change the version on every page and recompute the hash:
+  `curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A`.
+- The footer (`js/site-footer.js`) carries the "Portfolio demo: not a real shop" notice and the
+  Privacy link; keep both.
+
 ## Git history (reset 2026-10-11)
 
 On 2026-10-11 this repo's entire history was replaced with a single commit, "Initial commit:

@@ -26,11 +26,23 @@
 const SITE_ANNOUNCEMENT_API_URL =
   'https://portfolio-marketplace-backend-production.up.railway.app/api/ad-spaces?placement=site-announcement';
 
+// An ad's link only if it's an absolute http(s) URL -- never javascript: or
+// data:, which would run in this page when clicked. Null otherwise.
+function safeAdUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 function buildAnnouncementSlide(adSpace) {
   const a = document.createElement('a');
   a.className = 'site-announcement-link';
-  a.href = adSpace.click_through_url || '#';
-  if (adSpace.click_through_url) {
+  const clickUrl = safeAdUrl(adSpace.click_through_url);
+  a.href = clickUrl || '#';
+  if (clickUrl) {
     a.target = '_blank';
     a.rel = 'noreferrer noopener';
   }

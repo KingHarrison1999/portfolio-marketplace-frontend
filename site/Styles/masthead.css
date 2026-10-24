@@ -9,6 +9,72 @@
    Everything sets its own colours, borders and focus outlines explicitly:
    main.compiled.css gives every <button> white text and `outline: none`. */
 
+/* ---------- Keyboard focus (site-wide) ----------
+   One visible ring for anything focused from the keyboard, on every page --
+   this file is the one stylesheet every page loads. :focus-visible, so a
+   mouse click doesn't leave a ring behind. Components with their own ring
+   (cards, hero dots, the footer) keep it: theirs are more specific. Colours
+   clear 3:1 against the page background in each theme (WCAG 1.4.11). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+
+body.theme-dark a:focus-visible,
+body.theme-dark button:focus-visible,
+body.theme-dark input:focus-visible,
+body.theme-dark select:focus-visible,
+body.theme-dark textarea:focus-visible,
+body.theme-dark summary:focus-visible,
+body.theme-dark [tabindex]:focus-visible,
+body.theme-dark [role="button"]:focus-visible {
+  outline-color: #34d399;
+}
+
+/* Text for screen readers only (e.g. browse.html's "Results" heading). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Skip to content": the first thing Tab reaches on every page (markup:
+   js/masthead.js). Off-screen until focused. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: #047857;
+  color: #fff;
+  font: 600 0.95rem "Source Sans 3", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.skip-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 /* ---------- Nav bar ---------- */
 
 .masthead .bar {

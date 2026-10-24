@@ -43,28 +43,29 @@
       <div class="footer-dark-inner">
         <div class="footer-contact-row">
           <div class="footer-office">
-            <h4 class="office-heading">Office</h4>
+            <h3 class="office-heading">Office</h3>
             <p class="office-address">Manchester, England</p>
             <p class="office-email"><a href="mailto:kingharrison1999@gmail.com">kingharrison1999@gmail.com</a></p>
           </div>
           <div class="footer-office">
-            <h4 class="office-heading">Quick Links</h4>
+            <h3 class="office-heading">Quick Links</h3>
             <p><a href="${root}browse.html">Browse</a></p>
             <p><a href="${root}terms.html">Terms of Service</a></p>
             <p><a href="${root}shipping-returns.html">Shipping &amp; Returns</a></p>
+            <p><a href="${root}privacy.html">Privacy</a></p>
           </div>
         </div>
         <hr class="footer-divider" />
         <div class="footer-newsletter">
-          <h4 class="newsletter-heading">Newsletter</h4>
-          <form class="newsletter">
-            <input type="email" placeholder="Your email" />
+          <h3 class="newsletter-heading" id="footer-newsletter-heading">Newsletter</h3>
+          <form class="newsletter" aria-labelledby="footer-newsletter-heading">
+            <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" />
             <button type="submit">Subscribe</button>
           </form>
           <div class="newsletter-message" hidden></div>
         </div>
         <div class="footer-follow">
-          <h4 class="social-heading">Follow</h4>
+          <h3 class="social-heading">Follow</h3>
           <div class="footer-social-icons">
             <a href="https://x.com/" target="_blank" rel="noreferrer noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
             <a href="https://instagram.com/" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -73,12 +74,13 @@
         </div>
       </div>
     </div>
-  </footer>
 
-  <footer class="hk-footer">
+  <div class="hk-footer">
     <div class="copyright">
-      <p>${year} <span class="fa-solid fa-copyright"></span> Copyright Marketplace - All Rights Reserved. Built by Harrison King.</p>
+      <p class="demo-notice"><strong>Portfolio demo:</strong> not a real shop, no real orders or payments.</p>
+      <p>${year} <span class="fa-solid fa-copyright" aria-hidden="true"></span> Copyright Marketplace - All Rights Reserved. Built by Harrison King.</p>
     </div>
+  </div>
   </footer>`;
 
   script.insertAdjacentHTML('beforebegin', markup);

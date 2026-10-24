@@ -253,27 +253,42 @@ body.home .carousel-hero .carousel-dots {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
+  gap: 0;
   z-index: 10;
 }
 
+/* Each dot is a 24x24 button (a big enough tap target, WCAG 2.5.8) that
+   draws the visible 10px dot with ::before; 24px apart, close to the old
+   10px dot + 10px gap spacing. */
 body.home .carousel-hero .carousel-dots .dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+body.home .carousel-hero .carousel-dots .dot::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 7px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: none;
   background: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  padding: 0;
   transition: all 200ms ease;
 }
 
-body.home .carousel-hero .carousel-dots .dot.active {
+body.home .carousel-hero .carousel-dots .dot.active::before {
   background: rgb(255, 255, 255);
   transform: scale(1.2);
 }
 
-body.home .carousel-hero .carousel-dots .dot:hover {
+body.home .carousel-hero .carousel-dots .dot:hover::before {
   background: rgba(255, 255, 255, 0.7);
 }
 
@@ -341,7 +356,7 @@ body.home .carousel-hero .overlay .search.wide button {
 
 body.home .hero-section + main.container,
 body.home .hero-section + .container,
-body.home .hero-section + .home-main > .container:first-child {
+body.home .home-main > .hero-section + .container {
   padding-top: 0.5rem;
 }
 
@@ -1460,7 +1475,8 @@ body.home.theme-dark .masthead .bar .hamburger {
 /* ---- Below Recently Added: Buy / Sell, Shop by Category, Popular This
    Week, Shop by Price, Shop by Season ---- */
 
-/* <main> holds a .container, the full-width Buy / Sell split, then another
+/* <main> holds the full-width hero, a .container, the full-width Buy / Sell
+   split, then another
    .container (site-footer.css only widens body > main.container). */
 body.home > main.home-main {
   width: 100%;

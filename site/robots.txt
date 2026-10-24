@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-marketplace-frontend.kingharrison1999.workers.dev/sitemap.xml
