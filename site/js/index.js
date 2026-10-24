@@ -344,10 +344,10 @@ function wireSearchForms() {
   });
 }
 
-// "Your Recently Viewed Items": four real listings whose title and price are
-// already in index.html. Refresh both so they never go stale -- from the
-// shared newest-listings feed, or (for one not in it, e.g. sold) its own
-// GET /api/listings/:id -- and hide a card whose listing no longer exists
+// "Your Recently Viewed Items": four real listings whose titles (the hover
+// overlay) are already in index.html. Refresh them so they never go stale --
+// from the shared newest-listings feed, or (for one not in it, e.g. sold) its
+// own GET /api/listings/:id -- and hide a card whose listing no longer exists
 // (404). Any other failure leaves the card as it is.
 async function loadRecentlyViewed() {
   const cards = document.querySelectorAll('.recently-viewed .rv[data-listing-id]');
@@ -371,8 +371,7 @@ async function loadRecentlyViewed() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         listing = (await res.json()).listing;
       }
-      card.querySelector('.rv-title').textContent = listing.title;
-      card.querySelector('.rv-price').textContent = `£${Number(listing.price).toFixed(2)}`;
+      card.querySelector('.ov').textContent = listing.title;
     } catch (err) {
       console.warn('index: failed to refresh a recently viewed item.', err);
     }

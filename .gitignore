@@ -28,3 +28,6 @@ site/Images/linen shirt.jpg
 site/Images/chino shorts.jpg
 site/Images/knit polo shirt.jpg
 site/Images/suede loafers.jpg
+
+# Claude Code local settings
+.claude/
