@@ -473,34 +473,6 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   border-color: #2e2a24;
 }
 
-.features-grid .feature.block .list {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.features-grid .feature.block .list a {
-  color: #047857;
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 150ms ease;
-}
-
-.features-grid .feature.block .list a:hover {
-  color: #047857;
-  text-decoration: underline;
-}
-
-body.home.theme-dark .features-grid .feature.block .list a,
-body.home.theme-dark .features-grid .feature.block .list a:hover {
-  color: #34d399;
-}
-
-.features-grid .feature.block .list a:focus-visible {
-  outline: 2px solid #059669;
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
 /* ---- Display ad (.display-ad) ----
    Used by the house ad in index.html and by every ad space js/index.js
    renders (renderDisplayAd), in the features grid and in the hero. Artwork

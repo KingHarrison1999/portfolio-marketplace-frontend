@@ -315,20 +315,32 @@ ${toggleKnob}        </button>
   }
 
   // The groups under each top-level category (Men, Women) in this order;
-  // anything else follows alphabetically. Below the groups, everything is
-  // alphabetical with "Other" always last.
+  // anything else follows alphabetically.
   const GROUP_ORDER = ['Clothing', 'Shoes', 'Accessories', 'Bags'];
 
-  function compareCategories(a, b, isGroupLevel) {
-    if (isGroupLevel) {
-      const rank = (cat) => {
-        const i = GROUP_ORDER.indexOf(cat.name);
-        return i === -1 ? GROUP_ORDER.length : i;
-      };
-      if (rank(a) !== rank(b)) return rank(a) - rank(b);
-    }
+  // Each group's subcategories in this order (the database has no ordering
+  // column). Clothing differs by top-level category (women-specific first);
+  // the other groups are the same for both. A subcategory added later that
+  // isn't listed goes after the listed ones, alphabetically, with "Other"
+  // always last.
+  const SUBCATEGORY_ORDER = {
+    'men/Clothing': ['Hoodies & Jumpers', 'Jackets & Coats', 'Jeans & Trousers', 'Knitwear', 'Shirts & T-Shirts', 'Sportswear', 'Underwear'],
+    'women/Clothing': ['Dresses', 'Skirts', 'Blouses & Tops', 'Hoodies & Jumpers', 'Jackets & Coats', 'Jeans & Trousers', 'Knitwear', 'Shirts & T-Shirts', 'Sportswear', 'Underwear'],
+    Shoes: ['Boots', 'Dress Shoes', 'Loafers', 'Sandals & Slippers', 'Sneakers'],
+    Accessories: ['Belts', 'Gloves & Scarves', 'Hats', 'Jewellery', 'Sunglasses'],
+    Bags: ['Backpacks', 'Belt Bags', 'Shoulder Bags', 'Tote Bags'],
+  };
+
+  // order: the names to put first, in that order (GROUP_ORDER, a
+  // SUBCATEGORY_ORDER list, or none). "Other" always goes last.
+  function compareCategories(a, b, order = []) {
     const isOther = (cat) => cat.name === 'Other';
     if (isOther(a) !== isOther(b)) return isOther(a) ? 1 : -1;
+    const rank = (cat) => {
+      const i = order.indexOf(cat.name);
+      return i === -1 ? order.length : i;
+    };
+    if (rank(a) !== rank(b)) return rank(a) - rank(b);
     return a.name.localeCompare(b.name);
   }
 
@@ -351,8 +363,14 @@ ${toggleKnob}        </button>
     }
     for (const [parentId, kids] of childrenByParent) {
       const parent = byId.get(parentId);
-      const isGroupLevel = Boolean(parent && !parent.parent_id);
-      kids.sort((a, b) => compareCategories(a, b, isGroupLevel));
+      let order = [];
+      if (parent && !parent.parent_id) {
+        order = GROUP_ORDER;
+      } else if (parent) {
+        const top = byId.get(parent.parent_id);
+        order = SUBCATEGORY_ORDER[`${top && top.slug}/${parent.name}`] || SUBCATEGORY_ORDER[parent.name] || [];
+      }
+      kids.sort((a, b) => compareCategories(a, b, order));
     }
     const children = (cat) => childrenByParent.get(cat.id) || [];
     // Every id in a category's subtree, the category itself included.

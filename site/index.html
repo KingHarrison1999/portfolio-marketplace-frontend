@@ -155,11 +155,16 @@
       </div>
       <div class="feature block">
         <h3>Popular Searches</h3>
-        <ul class="list">
-          <li><a href="browse.html?q=denim">Denim</a></li>
-          <li><a href="browse.html?q=knitwear">Knitwear</a></li>
-          <li><a href="browse.html?q=vintage">Vintage</a></li>
-        </ul>
+        <!-- Three subcategories that have listings, as pills like Latest
+             Styles. Each links straight to its category id (subcategories
+             have no children, so one id is the whole category): Women >
+             Clothing > Dresses, Women > Clothing > Blouses & Tops,
+             Men > Clothing > Jackets & Coats. -->
+        <div class="carousel snap">
+          <a href="browse.html?category_id=816cc387-d2c8-49a0-836c-af1938796c63">Dresses</a>
+          <a href="browse.html?category_id=cf9aeda3-2c89-4253-b01e-06f436feae01">Blouses &amp; Tops</a>
+          <a href="browse.html?category_id=b513cec7-683c-47a0-add0-58480361324f">Men&rsquo;s Jackets &amp; Coats</a>
+        </div>
       </div>
       <!-- House ad. An active ad space with placement "homepage-features"
            replaces it -- js/index.js (loadAdSlot) renders it with the same
