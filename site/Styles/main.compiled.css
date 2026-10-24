@@ -3043,6 +3043,7 @@ body.theme-dark .masthead .bar .masthead-icon:hover {
 .product-grid.similar .product img,
 .product-grid.similar .product .product-image-placeholder {
   width: 100%;
+  height: auto;
   aspect-ratio: 4/3;
   object-fit: cover;
   display: block;

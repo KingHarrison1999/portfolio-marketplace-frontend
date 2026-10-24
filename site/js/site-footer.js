@@ -9,6 +9,12 @@
 // (which wires the .newsletter form on DOMContentLoaded) keeps working
 // unchanged. Styles live in Styles/site-footer.css.
 //
+// A page whose main content loads after the footer is drawn (browse.html,
+// listing.html) puts data-content-pending on <body>: the footer stays
+// invisible -- but keeps its place -- until the page removes the attribute
+// once that content is in, so the footer isn't seen jumping down the page
+// (a big layout shift). If that never happens, it shows after a few seconds.
+//
 // Links are resolved against this script's own URL rather than the page's,
 // so the same markup works from site root pages and subfolder pages
 // (account/, admin/, checkout/, seller/, shared/) alike.
@@ -76,4 +82,8 @@
   </footer>`;
 
   script.insertAdjacentHTML('beforebegin', markup);
+
+  if (document.body && document.body.hasAttribute('data-content-pending')) {
+    setTimeout(() => document.body.removeAttribute('data-content-pending'), 6000);
+  }
 })();

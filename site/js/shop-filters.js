@@ -103,6 +103,21 @@
     return conditions.length ? listings.filter((l) => conditions.includes(l.condition)) : listings;
   }
 
+  // One page of GET /api/listings for a filter state without a condition
+  // filter (the API can't apply one -- use fetchListings for that), plus the
+  // total number of matches. Rejects on any failure.
+  async function fetchListingsPage(state, { q = '', sort = 'newest', page = 1, limit = 24 } = {}) {
+    const params = toParams({ ...state, conditions: [] });
+    if (q) params.set('q', q);
+    params.set('sort', sort);
+    params.set('page', String(page));
+    params.set('limit', String(limit));
+    const res = await window.MarketplaceAuth.fetchWithAuth(`/api/listings?${params.toString()}`);
+    if (!res.ok) throw new Error(`listings request failed: ${res.status}`);
+    const body = await res.json();
+    return { listings: body.listings || [], total: Number(body.total) || 0 };
+  }
+
   // --- Describing a state in words (browse.html's heading) ---
 
   // Sets of category names that read as one name, e.g. the homepage's
@@ -446,5 +461,5 @@
     return { getState, setState, element: root };
   }
 
-  window.ShopFilters = { mount, fromParams, toParams, isEmpty, describe, fetchListings, categoryTree, SEASONS };
+  window.ShopFilters = { mount, fromParams, toParams, isEmpty, describe, fetchListings, fetchListingsPage, categoryTree, SEASONS };
 })();

@@ -655,15 +655,25 @@ ${toggleKnob}        </button>
 
     // Below 1024px the panel also holds the Category / Price Range /
     // Condition filters (at 1024px and wider they're in the page sidebars,
-    // and the panel is search only).
+    // and the panel is search only). They're loaded the first time the
+    // button is pointed at, focused or opened -- not on every page load,
+    // since mounting them fetches listings to find the conditions in use.
     let filters = null;
-    loadSharedStyles();
-    Promise.all([loadSharedScript('shop-card.js', 'ShopCard'), loadSharedScript('shop-filters.js', 'ShopFilters')])
-      .then(() => {
-        filters = window.ShopFilters.mount(filtersHost, { idPrefix: 'search-panel-filters' });
-        if (isOpen()) prefill();
-      })
-      .catch((err) => console.warn('masthead: search panel filters unavailable.', err));
+    let filtersLoading = null;
+    function ensureFilters() {
+      if (!filtersLoading) {
+        loadSharedStyles();
+        filtersLoading = Promise.all([loadSharedScript('shop-card.js', 'ShopCard'), loadSharedScript('shop-filters.js', 'ShopFilters')])
+          .then(() => {
+            filters = window.ShopFilters.mount(filtersHost, { idPrefix: 'search-panel-filters' });
+            if (isOpen()) prefill();
+          })
+          .catch((err) => console.warn('masthead: search panel filters unavailable.', err));
+      }
+      return filtersLoading;
+    }
+    btn.addEventListener('pointerenter', ensureFilters, { once: true });
+    btn.addEventListener('focus', ensureFilters, { once: true });
 
     // On browse.html the panel opens with the search and filters already
     // applied there, plus a "Clear all" link.
@@ -679,6 +689,7 @@ ${toggleKnob}        </button>
     const isOpen = () => !panel.hidden;
 
     function openPanel() {
+      ensureFilters();
       prefill();
       panel.hidden = false;
       btn.setAttribute('aria-expanded', 'true');

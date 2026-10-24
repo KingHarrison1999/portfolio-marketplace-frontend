@@ -20,6 +20,21 @@
 
 // Cards come from js/shop-card.js (window.ShopCard), shared with browse.html.
 
+// The newest active listings, fetched once and shared: Recently Added shows
+// the first 8, Top Sellers counts sellers across all of them, and Recently
+// Viewed looks its listings up in them. One request instead of six. Rejects
+// on failure (each section handles that as before).
+let newestListingsPromise = null;
+function getNewestListings() {
+  if (!newestListingsPromise) {
+    newestListingsPromise = window.MarketplaceAuth.fetchWithAuth('/api/listings?sort=newest&limit=50').then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return (await res.json()).listings || [];
+    });
+  }
+  return newestListingsPromise;
+}
+
 async function loadRecentlyAdded() {
   const track = document.getElementById('recently-added-track');
   if (!track) return;
@@ -30,10 +45,7 @@ async function loadRecentlyAdded() {
   const recentSection = track.closest('.recently-added');
   let listings;
   try {
-    const res = await window.MarketplaceAuth.fetchWithAuth('/api/listings?sort=newest&limit=8');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.json();
-    listings = body.listings || [];
+    listings = (await getNewestListings()).slice(0, 8);
   } catch (err) {
     console.warn('index: failed to load recently added listings.', err);
     if (recentSection) recentSection.hidden = true;
@@ -282,10 +294,7 @@ function wireTopSellersCarousel(section, track) {
 }
 
 async function renderTopSellers(track) {
-  const res = await window.MarketplaceAuth.fetchWithAuth('/api/listings?sort=newest&limit=50');
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const body = await res.json();
-  const listings = body.listings || [];
+  const listings = await getNewestListings();
 
   const countBySeller = new Map();
   for (const listing of listings) {
@@ -336,20 +345,32 @@ function wireSearchForms() {
 }
 
 // "Your Recently Viewed Items": four real listings whose title and price are
-// already in index.html. Refresh both from the API so they never go stale,
-// and hide a card whose listing no longer exists (404). Any other failure
-// leaves the card as it is.
-function loadRecentlyViewed() {
+// already in index.html. Refresh both so they never go stale -- from the
+// shared newest-listings feed, or (for one not in it, e.g. sold) its own
+// GET /api/listings/:id -- and hide a card whose listing no longer exists
+// (404). Any other failure leaves the card as it is.
+async function loadRecentlyViewed() {
   const cards = document.querySelectorAll('.recently-viewed .rv[data-listing-id]');
+  if (cards.length === 0) return;
+  let newest = [];
+  try {
+    newest = await getNewestListings();
+  } catch (err) {
+    // Fall through to one request per card.
+  }
+  const byId = new Map(newest.map((listing) => [listing.id, listing]));
   cards.forEach(async (card) => {
     try {
-      const res = await window.MarketplaceAuth.fetchWithAuth(`/api/listings/${encodeURIComponent(card.dataset.listingId)}`);
-      if (res.status === 404) {
-        card.hidden = true;
-        return;
+      let listing = byId.get(card.dataset.listingId);
+      if (!listing) {
+        const res = await window.MarketplaceAuth.fetchWithAuth(`/api/listings/${encodeURIComponent(card.dataset.listingId)}`);
+        if (res.status === 404) {
+          card.hidden = true;
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        listing = (await res.json()).listing;
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const { listing } = await res.json();
       card.querySelector('.rv-title').textContent = listing.title;
       card.querySelector('.rv-price').textContent = `£${Number(listing.price).toFixed(2)}`;
     } catch (err) {

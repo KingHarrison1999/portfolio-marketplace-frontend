@@ -357,3 +357,9 @@ body > main.container {
     padding-top: 1.5rem;
   }
 }
+
+/* Hidden (space kept) while the page's main content is still loading --
+   see js/site-footer.js (data-content-pending). */
+body[data-content-pending] .contact-footer {
+  visibility: hidden;
+}

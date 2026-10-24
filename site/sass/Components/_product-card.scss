@@ -73,6 +73,8 @@
     img,
     .product-image-placeholder {
       width: 100%;
+      // auto: the 4:3 ratio sets the height, not the img's height attribute.
+      height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       display: block;

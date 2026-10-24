@@ -20,6 +20,14 @@
 
   const conditionLabel = (condition) => CONDITION_LABELS[condition] || condition;
 
+  // Listing photos the site hosts ("/Images/<name>.jpg") have a small WebP
+  // copy for cards in Images/thumbs/ (up to 480px wide -- the card's photo
+  // at 2x). Anything else (a seller's upload) is used as is.
+  function thumbnailUrl(url) {
+    const m = /^(.*\/Images\/)([^/]+)\.(?:jpe?g|png|webp)$/i.exec(url || '');
+    return m ? `${m[1]}thumbs/${m[2]}.webp` : url;
+  }
+
   function build({ href, title, metaText, imageUrl, listingId }) {
     const article = document.createElement('article');
     article.className = 'product';
@@ -32,8 +40,14 @@
 
     if (imageUrl) {
       const img = document.createElement('img');
-      img.src = imageUrl;
+      const thumb = thumbnailUrl(imageUrl);
+      // No thumbnail after all (e.g. a newly added photo): the original.
+      if (thumb !== imageUrl) img.addEventListener('error', () => (img.src = imageUrl), { once: true });
+      img.src = thumb;
       img.alt = title;
+      // The card's 4:3 photo box, so the browser reserves the space.
+      img.width = 480;
+      img.height = 360;
       // Cards sit in carousels and long grids, mostly off-screen.
       img.loading = 'lazy';
       img.decoding = 'async';
@@ -146,5 +160,24 @@
     });
   }
 
-  window.ShopCard = { render, conditionLabel, CONDITION_LABELS };
+  // Placeholder cards while a grid loads: grey blocks for the photo, title,
+  // price and button, plus a "Loading..." label for screen readers. Styled
+  // by .product-skeleton (Styles/shop.css; home.css for the homepage).
+  function skeletons(count = 8) {
+    const fragment = document.createDocumentFragment();
+    const label = document.createElement('p');
+    label.className = 'skeleton-label';
+    label.textContent = 'Loading listings…';
+    fragment.appendChild(label);
+    for (let i = 0; i < count; i++) {
+      const article = document.createElement('div');
+      article.className = 'product product-skeleton';
+      article.setAttribute('aria-hidden', 'true');
+      article.innerHTML = '<span class="sk sk-img"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk sk-btn"></span>';
+      fragment.appendChild(article);
+    }
+    return fragment;
+  }
+
+  window.ShopCard = { render, skeletons, conditionLabel, CONDITION_LABELS };
 })();

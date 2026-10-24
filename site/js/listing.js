@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     detailEl.hidden = true;
     similarSection.hidden = true;
     notFoundEl.hidden = false;
+    document.body.removeAttribute('data-content-pending'); // the footer can show now
   }
 
   function conditionLabel(condition) {
@@ -47,6 +48,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       mainEl.innerHTML = '';
       if (url) {
         const img = document.createElement('img');
+        // The page's main (largest) image: fetch it ahead of anything else.
+        img.fetchPriority = 'high';
         img.src = url;
         img.alt = title;
         mainEl.appendChild(img);
@@ -127,6 +130,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     loadingEl.hidden = true;
     detailEl.hidden = false;
+    document.body.removeAttribute('data-content-pending'); // the footer can show now
   }
 
   function addDetail(term, value, { first = false } = {}) {

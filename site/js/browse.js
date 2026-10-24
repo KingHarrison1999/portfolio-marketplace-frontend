@@ -15,8 +15,10 @@
 //   client-side against whatever page of results came back rather than
 //   across the full result set (see ShopFilters.fetchListings). Fine for a
 //   small catalog.
-// - There's no pagination UI, so this fetches a single generous page
-//   (limit=50).
+// - Pages of 24, with a "Show more" button under the grid (only shown
+//   when there are more) that appends the next page rather than rebuilding
+//   the grid. Except with a condition filter on: the API can't filter by
+//   condition, so that fetches one generous page (limit=50) and filters it.
 
 document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('listings-grid');
@@ -74,27 +76,74 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const listing of listings) grid.appendChild(window.ShopCard.render(listing));
   }
 
+  const PAGE_SIZE = 24;
   let requestId = 0;
+  let page = 1;
+
+  // "Show more", under the grid; hidden unless there are more results.
+  const more = document.createElement('div');
+  more.className = 'results-more';
+  more.hidden = true;
+  const moreBtn = document.createElement('button');
+  moreBtn.type = 'button';
+  moreBtn.className = 'btn-primary';
+  moreBtn.textContent = 'Show more';
+  more.appendChild(moreBtn);
+  grid.after(more);
+
+  function updateMore(shown, total) {
+    more.hidden = !(total > shown);
+  }
 
   async function loadListings() {
     const thisRequest = ++requestId;
     const state = getState();
+    page = 1;
+    updateMore(0, 0);
     updateHeading(state);
-    grid.innerHTML = '<p class="results-loading">Loading listings&hellip;</p>';
+    grid.replaceChildren(window.ShopCard.skeletons(8));
 
     // Any failure, HTTP or network-level (the Railway backend is suspended
     // between billing cycles), shows an explicit message instead of hanging
     // on "Loading listings...".
     try {
-      const listings = await window.ShopFilters.fetchListings(state.filters, { q: state.q, sort: state.sort });
+      if ((state.filters.conditions || []).length) {
+        const listings = await window.ShopFilters.fetchListings(state.filters, { q: state.q, sort: state.sort });
+        if (thisRequest !== requestId) return; // a newer change won
+        renderListings(listings, state);
+        return;
+      }
+      const { listings, total } = await window.ShopFilters.fetchListingsPage(state.filters, { q: state.q, sort: state.sort, page, limit: PAGE_SIZE });
       if (thisRequest !== requestId) return; // a newer change won
       renderListings(listings, state);
+      updateMore(listings.length, total);
     } catch (err) {
       if (thisRequest !== requestId) return;
       console.warn('loadListings: failed to load listings.', err);
       grid.innerHTML = '<p class="results-empty">Failed to load listings. Please try again.</p>';
+    } finally {
+      // First results (or the error) are in: the footer can show now.
+      if (thisRequest === requestId) document.body.removeAttribute('data-content-pending');
     }
   }
+
+  // The next page, appended to the grid (the cards already there stay).
+  moreBtn.addEventListener('click', async () => {
+    const thisRequest = requestId;
+    const state = getState();
+    moreBtn.disabled = true;
+    try {
+      const { listings, total } = await window.ShopFilters.fetchListingsPage(state.filters, { q: state.q, sort: state.sort, page: page + 1, limit: PAGE_SIZE });
+      if (thisRequest !== requestId) return; // the filters changed meanwhile
+      page += 1;
+      for (const listing of listings) grid.appendChild(window.ShopCard.render(listing));
+      updateMore(grid.querySelectorAll('.product').length, total);
+    } catch (err) {
+      console.warn('browse: failed to load more listings.', err);
+    } finally {
+      moreBtn.disabled = false;
+    }
+  });
 
   // --- Wiring ---
 
