@@ -4,33 +4,6 @@
   background: #f7f7f9;
 }
 
-// CSS-only mobile sidebar toggle (checkbox hack — no JS, consistent with the
-// rest of this codebase's structural-only pages). Markup order matters: the
-// checkbox must be a preceding sibling of .dashboard-sidebar and
-// .sidebar-toggle-backdrop within .dashboard-shell for the ~ selectors below
-// to work.
-.sidebar-toggle-checkbox {
-  display: none;
-}
-
-.sidebar-toggle-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid #d1d5db;
-  border-radius: var(--radius);
-  background: white;
-  color: #374151;
-  cursor: pointer;
-  margin-bottom: 1.5rem;
-}
-
-.sidebar-toggle-backdrop {
-  display: none;
-}
-
 .dashboard-sidebar {
   width: 240px;
   flex-shrink: 0;
@@ -53,39 +26,23 @@
   }
 }
 
+// 768px and below: no sidebar. The same links run as a tab bar across the
+// top of the page, just under the header -- current page highlighted, and
+// the row scrolls sideways when the tabs don't fit (scrollbar hidden; the
+// edge with more tabs beyond it fades, see js/dashboard-tabs.js).
 @media (max-width: 768px) {
+  .dashboard-shell {
+    flex-direction: column;
+  }
+
   .dashboard-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    z-index: 200;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-  }
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid #d1d5db;
 
-  .sidebar-toggle-checkbox:checked ~ .dashboard-sidebar {
-    transform: translateX(0);
-  }
-
-  .sidebar-toggle-btn {
-    display: flex;
-  }
-
-  .sidebar-toggle-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 150;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-  }
-
-  .sidebar-toggle-checkbox:checked ~ .sidebar-toggle-backdrop {
-    display: block;
-    opacity: 1;
-    pointer-events: auto;
+    .sidebar-brand {
+      display: none;
+    }
   }
 }
 
@@ -125,6 +82,66 @@
       color: #047857;
       border-left: 3px solid #10b981;
       padding-left: calc(0.75rem - 3px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    position: relative;
+    flex-direction: row;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // Fade the edge that has more tabs past it.
+    &.has-more-end {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    }
+
+    &.has-more-start {
+      -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    }
+
+    &.has-more-start.has-more-end {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    }
+
+    li {
+      flex-shrink: 0;
+    }
+
+    li a {
+      gap: 0.45rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+
+      i {
+        width: auto;
+        font-size: 0.9rem;
+      }
+
+      &.active {
+        border-left: 0;
+        padding-left: 0.85rem;
+        background: #047857;
+        color: #fff;
+      }
+
+      &.active:hover {
+        background: #065f46;
+        color: #fff;
+      }
     }
   }
 }

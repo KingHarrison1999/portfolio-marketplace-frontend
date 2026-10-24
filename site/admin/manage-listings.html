@@ -13,6 +13,7 @@
   <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="../js/auth.js" defer></script>
+  <script src="../js/dashboard-tabs.js" defer></script>
   <script src="../js/admin-guard.js" defer></script>
   <script src="../js/admin-manage-listings.js" defer></script>
   <script src="../js/newsletter.js" defer></script>
@@ -20,7 +21,6 @@
 <body>
   <script src="../js/masthead.js"></script>
   <div class="dashboard-shell">
-    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-checkbox" />
     <aside class="dashboard-sidebar">
       <a href="../index.html" class="sidebar-brand">
         <i class="fa-solid fa-user-shield"></i>
@@ -37,9 +37,7 @@
         <li><a href="../index.html" data-sign-out><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></a></li>
       </ul>
     </aside>
-    <label for="sidebar-toggle" class="sidebar-toggle-backdrop"></label>
     <main class="dashboard-main">
-      <label for="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></label>
 
       <div id="listings-signin-required" class="cart-empty-state" hidden>
         <p>Log in as an admin to view this page.</p>

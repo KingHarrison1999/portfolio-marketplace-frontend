@@ -108,22 +108,38 @@
    <div class="container">
     <section class="recently-viewed">
       <h2>Your Recently Viewed Items</h2>
+      <!-- Four real listings. Title and price are filled in here so the
+           cards show straight away; js/index.js (loadRecentlyViewed)
+           refreshes them from GET /api/listings/:id and hides any card whose
+           listing is gone. -->
       <div class="rv-grid">
-        <a href="listing.html" class="rv">
+        <a href="listing.html?id=d6c3cb9e-2b5a-475c-b967-21747b4e4c32" class="rv" data-listing-id="d6c3cb9e-2b5a-475c-b967-21747b4e4c32">
           <img src="Images/Floral%20Midi%20Tea%20Dress.jpg" alt="Floral Midi Tea Dress" loading="lazy" decoding="async" />
-          <div class="ov">Floral Midi Tea Dress</div>
+          <span class="rv-body">
+            <span class="rv-title">Floral Midi Tea Dress</span>
+            <span class="rv-price">&pound;28.00</span>
+          </span>
         </a>
-        <a href="listing.html" class="rv">
+        <a href="listing.html?id=320ba81e-de42-4c4e-ba4a-d56484f96f8c" class="rv" data-listing-id="320ba81e-de42-4c4e-ba4a-d56484f96f8c">
           <img src="Images/Silk%20Pussy-Bow%20Blouse.jpg" alt="Silk Pussy-Bow Blouse" loading="lazy" decoding="async" />
-          <div class="ov">Silk Pussy-Bow Blouse</div>
+          <span class="rv-body">
+            <span class="rv-title">Silk Pussy-Bow Blouse</span>
+            <span class="rv-price">&pound;18.00</span>
+          </span>
         </a>
-        <a href="listing.html" class="rv">
+        <a href="listing.html?id=3e795aad-d96a-47e3-9332-75cbe7a5a0f4" class="rv" data-listing-id="3e795aad-d96a-47e3-9332-75cbe7a5a0f4">
           <img src="Images/Leather%20Chelsea%20Boots.jpg" alt="Leather Chelsea Boots" loading="lazy" decoding="async" />
-          <div class="ov">Leather Chelsea Boots</div>
+          <span class="rv-body">
+            <span class="rv-title">Leather Chelsea Boots</span>
+            <span class="rv-price">&pound;38.00</span>
+          </span>
         </a>
-        <a href="listing.html" class="rv">
-          <img src="Images/Structured%20Leather%20Satchel%20Bag.jpg" alt="Structured Leather Satchel Bag" loading="lazy" decoding="async" />
-          <div class="ov">Structured Leather Satchel Bag</div>
+        <a href="listing.html?id=d0ee24ee-a5e9-4685-bb8f-d5b8d6b2371d" class="rv" data-listing-id="d0ee24ee-a5e9-4685-bb8f-d5b8d6b2371d">
+          <img src="Images/Structured%20Leather%20Satchel%20Bag.jpg" alt="Structured Leather Satchel" loading="lazy" decoding="async" />
+          <span class="rv-body">
+            <span class="rv-title">Structured Leather Satchel</span>
+            <span class="rv-price">&pound;45.00</span>
+          </span>
         </a>
       </div>
     </section>

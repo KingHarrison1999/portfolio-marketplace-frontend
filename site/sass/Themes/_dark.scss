@@ -96,12 +96,6 @@ body.theme-dark {
     background: var(--dark-bg);
   }
 
-  .sidebar-toggle-btn {
-    background: var(--dark-elev);
-    border-color: var(--dark-line);
-    color: var(--dark-ink);
-  }
-
   .dashboard-sidebar {
     background: var(--dark-panel);
     border-color: var(--dark-line);
@@ -118,6 +112,15 @@ body.theme-dark {
     &.active {
       background: rgba(16, 185, 129, 0.15);
       color: #10b981;
+    }
+
+    // Tab bar (768px and below): the current tab is a solid pill.
+    @media (max-width: 768px) {
+      &.active,
+      &.active:hover {
+        background: #10b981;
+        color: #0b0f0d;
+      }
     }
   }
 
