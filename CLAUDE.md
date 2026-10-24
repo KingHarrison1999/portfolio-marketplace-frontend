@@ -75,12 +75,14 @@ Windows working copy has CRLF -- compare ignoring line endings.
 replaces the manual version within seconds, so its Version ID isn't the one that ends up live.
 
 ```
-wrangler deploy --name portfolio-marketplace-frontend --assets ./site --compatibility-date 2026-10-06
+wrangler deploy
 ```
 
-The Worker is assets-only — no script, no bindings — and there's no `wrangler.toml` /
-`wrangler.jsonc` in the repo, so every setting is on the command line. The compatibility date
-matches the live version (check with `wrangler versions view <version-id> --name
+The Worker is assets-only — no script, no bindings. Its settings (name, compatibility date,
+`./site` assets directory) live in `wrangler.jsonc`, which Workers Builds also reads: without it
+a bare `npx wrangler versions upload` (the branch-build command) fails with "Missing
+entry-point to Worker script or to assets directory". The compatibility date matches the live
+version (check with `wrangler versions view <version-id> --name
 portfolio-marketplace-frontend`). Add `--dry-run` to validate without uploading. This deploys the
 Worker only; it never touches the old Cloudflare Pages project (that would be
 `wrangler pages deploy`, which must never be run for this site).

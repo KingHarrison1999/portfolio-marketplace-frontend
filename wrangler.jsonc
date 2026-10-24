@@ -1,0 +1,10 @@
+// Read by Cloudflare Workers Builds (production and branch builds) and by any
+// bare `wrangler deploy` / `wrangler versions upload`. Assets-only Worker: no
+// script, no bindings. compatibility_date matches the live version.
+{
+  "name": "portfolio-marketplace-frontend",
+  "compatibility_date": "2026-10-12",
+  "assets": {
+    "directory": "./site"
+  }
+}
