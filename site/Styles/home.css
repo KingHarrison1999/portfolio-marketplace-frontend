@@ -345,19 +345,23 @@ body.home .hero-section + .home-main > .container:first-child {
   padding-top: 0.5rem;
 }
 
+/* Cards capped at 280px: at 3:4 the smallest thumb (the 480x480 bag, cropped
+   to 360x480) is never shown above its natural size, so the photos stay
+   sharp. Columns shrink below 280px on narrower screens and sit flush left
+   under the heading. */
 .recently-viewed .rv-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 280px));
   gap: 0.75rem;
 }
 
-/* Square photo cards, title over the photo on hover. The whole product
-   shows (contain); .rv-fill, a blurred and darkened copy of the same photo,
-   fills the space around it instead of plain bars. */
+/* 3:4 photo cards to match the photos (dress/blouse 392x510, boots 387x516),
+   so cover fills the box while trimming only a few px of background. Title
+   over the photo on hover. */
 .recently-viewed .rv-grid .rv {
   position: relative;
   display: block;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   color: inherit;
   text-decoration: none;
   border: 1px solid #e6e2da;
@@ -382,18 +386,18 @@ body.home .hero-section + .home-main > .container:first-child {
   height: 100%;
 }
 
-.recently-viewed .rv-grid .rv .rv-fill {
+.recently-viewed .rv-grid .rv .rv-img {
   -o-object-fit: cover;
      object-fit: cover;
-  /* Scaled up so the blur's soft edge falls outside the card. */
-  transform: scale(1.2);
-  filter: blur(14px) brightness(0.8);
+  filter: saturate(1.05);
 }
 
-.recently-viewed .rv-grid .rv .rv-img {
-  -o-object-fit: contain;
-     object-fit: contain;
-  filter: saturate(1.05);
+/* The satchel photo is square: 3:4 keeps its middle 75% of width. The bag
+   sits slightly right of centre (x 118-622 of 720), so shift the window to
+   leave a matching margin either side instead of grazing the right edge. */
+.recently-viewed .rv-grid .rv .rv-img-square {
+  -o-object-position: 55% 50%;
+     object-position: 55% 50%;
 }
 
 .recently-viewed .rv-grid .rv .ov {
@@ -923,8 +927,11 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   .features-grid .feature.block.feature-ad {
     grid-column: span 2;
   }
+}
+
+@media (max-width: 639px) {
   .recently-viewed .rv-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 280px));
   }
 }
 /* ---- Additions for the portfolio marketplace homepage ---- */
