@@ -385,6 +385,13 @@ body.home .hero-section + .home-main > .container:first-child {
   -o-object-fit: cover;
      object-fit: cover;
   filter: saturate(1.05);
+  transition: transform var(--hover-slow) var(--hover-ease);
+  will-change: transform;
+}
+
+.recently-viewed .rv-grid .rv:hover .rv-img,
+.recently-viewed .rv-grid .rv:focus-visible .rv-img {
+  transform: scale(1.04);
 }
 
 .recently-viewed .rv-grid .rv .ov {
@@ -398,7 +405,7 @@ body.home .hero-section + .home-main > .container:first-child {
   color: #f3f4f6;
   background: rgba(0, 0, 0, 0.45);
   opacity: 0;
-  transition: 0.2s ease;
+  transition: opacity var(--hover-slow) var(--hover-ease);
   font-weight: 700;
 }
 
@@ -488,7 +495,8 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 400ms ease;
+  transition: transform var(--hover-slow) var(--hover-ease);
+  will-change: transform;
 }
 
 .display-ad::before {
@@ -558,12 +566,12 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   color: #2a1630;
   font-size: 0.85rem;
   font-weight: 700;
-  transition: background-color 200ms ease;
+  transition: background-color var(--hover-fast) var(--hover-ease);
 }
 
 .display-ad-cta::after {
   content: "\2192";
-  transition: transform 200ms ease;
+  transition: transform var(--hover-fast) var(--hover-ease);
 }
 
 .display-ad:hover .display-ad-img,
@@ -811,12 +819,16 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  transition: all 0.3s ease;
+  transition: transform var(--hover-slow) var(--hover-ease), border-color var(--hover-fast) var(--hover-ease);
 }
 
+/* The deeper hover shadow is .product::before (below), faded in. */
 :is(.recently-added, .popular-week) .carousel-track .product:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+:is(.recently-added, .popular-week) .carousel-track .product .product-media {
+  margin-bottom: 12px;
 }
 
 :is(.recently-added, .popular-week) .carousel-track .product img,
@@ -828,7 +840,6 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   object-fit: cover;
   display: block;
   border-radius: 8px;
-  margin-bottom: 12px;
 }
 
 :is(.recently-added, .popular-week) .carousel-track .product .product-image-placeholder {
@@ -865,7 +876,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   padding: 0.7rem 1rem;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: all 0.2s ease;
+  transition: background-color var(--hover-fast) var(--hover-ease), transform var(--hover-fast) var(--hover-ease), box-shadow var(--hover-fast) var(--hover-ease);
 }
 
 :is(.recently-added, .popular-week) .carousel-track .product .btn:hover,
@@ -1272,10 +1283,46 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
   text-decoration: none;
 }
 .product .card-link {
-  transition: color 0.2s ease;
+  transition: color var(--hover-fast) var(--hover-ease);
 }
 .product:hover .card-link {
   color: var(--accent);
+}
+/* Hover shadow as a layer that fades in: animating box-shadow repaints the
+   whole card every frame. */
+.product::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--hover-slow) var(--hover-ease);
+}
+.product:hover::before {
+  opacity: 1;
+}
+/* Hover area just below the card: without it the card lifts out from under
+   a pointer resting on its bottom edge, drops back, and loops. */
+.product::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 6px;
+}
+.product .product-media {
+  overflow: hidden;
+  border-radius: 8px;
+}
+.product .product-media img {
+  transition: transform var(--hover-slow) var(--hover-ease);
+  will-change: transform;
+}
+.product:hover .product-media img {
+  transform: scale(1.04);
 }
 .product .card-link::after {
   content: "";
@@ -1350,11 +1397,16 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .product .quick-add {
+  .product .quick-add,
+  .product::before,
+  .product .product-media img,
+  :is(.recently-added, .popular-week) .carousel-track .product,
+  :is(.recently-added, .popular-week) .carousel-track .product .btn {
     transition: none;
   }
   .product .quick-add:hover,
-  .product .quick-add:focus-visible {
+  .product .quick-add:focus-visible,
+  .product:hover .product-media img {
     transform: none;
   }
 }
@@ -1384,8 +1436,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
     flex-basis: calc((100% - 12px) / 2);
     padding: 10px;
   }
-  :is(.recently-added, .popular-week) .carousel-track .product img,
-  :is(.recently-added, .popular-week) .carousel-track .product .product-image-placeholder {
+  :is(.recently-added, .popular-week) .carousel-track .product .product-media {
     margin-bottom: 10px;
   }
   :is(.recently-added, .popular-week) .carousel-track .product h3 {
@@ -1490,8 +1541,9 @@ body.home > main.home-main {
 /* Photo tiles (Buy / Sell panels, category and season cards). Each photo
    is an inline background-image in index.html (a url() set from this file
    would resolve against Styles/, not the page); the background colour shows
-   if one is missing. ::before is the dark overlay, which deepens on hover
-   and keyboard focus. */
+   if one is missing. ::before is the dark overlay; ::after deepens it on
+   hover and keyboard focus by fading in (opacity animates smoothly both
+   ways, a background-colour swap doesn't). */
 .photo-tile {
   position: relative;
   display: flex;
@@ -1510,12 +1562,32 @@ body.home > main.home-main {
   inset: 0;
   z-index: -1;
   background-color: rgba(0, 0, 0, 0.38);
-  transition: background-color 250ms ease;
 }
 
-.photo-tile:hover::before,
-.photo-tile:focus-visible::before {
-  background-color: rgba(0, 0, 0, 0.62);
+/* 0.39 on top of the 0.38 tint = the old 0.62 hover darkness. */
+.photo-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(0, 0, 0, 0.39);
+  opacity: 0;
+  transition: opacity var(--hover-slow) var(--hover-ease);
+}
+
+.photo-tile:hover::after,
+.photo-tile:focus-visible::after {
+  opacity: 1;
+}
+
+.photo-tile-img {
+  transition: transform var(--hover-slow) var(--hover-ease);
+  will-change: transform;
+}
+
+.photo-tile:hover .photo-tile-img,
+.photo-tile:focus-visible .photo-tile-img {
+  transform: scale(1.04);
 }
 
 .photo-tile:focus-visible {
@@ -1586,7 +1658,7 @@ body.home > main.home-main {
   font-size: 1.05rem;
   flex: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  transition: background-color 250ms ease, transform 250ms ease;
+  transition: background-color var(--hover-fast) var(--hover-ease), transform var(--hover-fast) var(--hover-ease);
 }
 
 .split-panel:hover .split-btn,
@@ -1771,14 +1843,25 @@ body.home.theme-dark .split-panel:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo-tile::before,
+  .photo-tile::after,
+  .photo-tile-img,
   .display-ad-img,
   .display-ad-cta,
   .display-ad-cta::after,
   .split-btn,
   .price-card,
-  .price-card-under {
+  .price-card-under,
+  .recently-viewed .rv-grid .rv .rv-img,
+  .recently-viewed .rv-grid .rv .ov {
     transition: none;
+  }
+  .photo-tile:hover .photo-tile-img,
+  .photo-tile:focus-visible .photo-tile-img,
+  .display-ad:hover .display-ad-img,
+  .display-ad:focus-visible .display-ad-img,
+  .recently-viewed .rv-grid .rv:hover .rv-img,
+  .recently-viewed .rv-grid .rv:focus-visible .rv-img {
+    transform: none;
   }
 }
 

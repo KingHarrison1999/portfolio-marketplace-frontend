@@ -1,4 +1,4 @@
-/* Colour tokens: the accent and success colours for the whole site, in one
+/* Colour and motion tokens: the accent and success colours for the whole site, in one
    place. Linked on every page; main.compiled.css and the hand-written
    stylesheets only ever use these var()s. .theme-dark sits on <body>, so the
    dark values are set there. */
@@ -26,6 +26,13 @@
   --success: var(--blue-700);
   --success-soft: #eff6ff;
   --success-line: #bfdbfe;
+
+  /* Hover motion, shared by every image card. The transition sits on the
+     base selector so hover-off animates too: slow for photo zoom and
+     overlays, fast for text, underlines and buttons. */
+  --hover-slow: 700ms;
+  --hover-fast: 300ms;
+  --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.theme-dark {

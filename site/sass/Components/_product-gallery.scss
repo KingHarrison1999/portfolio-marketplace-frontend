@@ -36,7 +36,7 @@
     overflow: hidden;
     background: #f3f1ec;
     flex-shrink: 0;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color var(--hover-fast) var(--hover-ease), transform var(--hover-fast) var(--hover-ease);
 
     @media (max-width: 767px) {
       width: 60px;

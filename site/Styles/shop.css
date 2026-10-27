@@ -96,13 +96,18 @@ body.theme-dark .shop.shop-page .shop-sidebar {
   border: 1px solid #e6e2da;
   border-radius: 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  transition: transform var(--hover-slow) var(--hover-ease), border-color var(--hover-fast) var(--hover-ease);
 }
 
+/* The deeper hover shadow is .product::before (_product-card.scss), faded in. */
 .shop-grid > .product:hover {
   transform: translateY(-5px);
   border-color: #e6e2da;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* The gap under the photo is on its wrapper, which clips the hover zoom. */
+.shop-grid > .product .product-media {
+  margin-bottom: 12px;
 }
 
 .shop-grid > .product img,
@@ -114,7 +119,7 @@ body.theme-dark .shop.shop-page .shop-sidebar {
   max-width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
-  margin: 0 0 12px;
+  margin: 0;
   border-radius: 8px;
 }
 
@@ -182,7 +187,7 @@ body.theme-dark .shop-grid > .product .product-image-placeholder {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color var(--hover-fast) var(--hover-ease), transform var(--hover-fast) var(--hover-ease), box-shadow var(--hover-fast) var(--hover-ease);
 }
 
 .shop-grid > .product .btn:hover,
@@ -208,8 +213,7 @@ body.theme-dark .shop-grid > .product .product-image-placeholder {
     padding: 10px;
   }
 
-  .shop-grid > .product img,
-  .shop-grid > .product .product-image-placeholder {
+  .shop-grid > .product .product-media {
     margin-bottom: 10px;
   }
 
@@ -345,6 +349,10 @@ body.theme-dark .shop-grid > .results-empty a:hover {
   .product-skeleton .sk,
   .slide-skeleton {
     animation: none;
+  }
+  .shop-grid > .product,
+  .shop-grid > .product .btn {
+    transition: none;
   }
 }
 

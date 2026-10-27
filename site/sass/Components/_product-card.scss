@@ -10,7 +10,7 @@
   .card-link {
     color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--hover-fast) var(--hover-ease);
 
     &::after {
       content: "";
@@ -31,6 +31,48 @@
   &:has(.card-link:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+
+  // Hover shadow as a layer that fades in: animating box-shadow repaints
+  // the whole card every frame.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--hover-slow) var(--hover-ease);
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  // Hover area just below the card: without it the card lifts out from
+  // under a pointer resting on its bottom edge, drops back, and loops.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 6px;
+  }
+
+  .product-media {
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .product-media img {
+    transition: transform var(--hover-slow) var(--hover-ease);
+    will-change: transform;
+  }
+
+  &:hover .product-media img {
+    transform: scale(1.04);
   }
 }
 
@@ -59,15 +101,20 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    transition: all 0.3s ease;
+    transition: transform var(--hover-slow) var(--hover-ease), border-color var(--hover-fast) var(--hover-ease);
 
     @media (max-width: 479px) {
       padding: 12px;
     }
 
+    // The deeper hover shadow is .product::before (above), faded in.
     &:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    // The gap under the photo is on its wrapper, which clips the hover zoom.
+    .product-media {
+      margin-bottom: 12px;
     }
 
     img,
@@ -79,7 +126,6 @@
       object-fit: cover;
       display: block;
       border-radius: 8px;
-      margin-bottom: 12px;
       flex-shrink: 0;
     }
 
@@ -130,7 +176,7 @@
       padding: 0.7rem 1rem;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: all 0.2s ease;
+      transition: background-color var(--hover-fast) var(--hover-ease), transform var(--hover-fast) var(--hover-ease), box-shadow var(--hover-fast) var(--hover-ease);
     }
 
     &:hover .btn {
@@ -200,11 +246,16 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .product .quick-add {
+  .product .quick-add,
+  .product::before,
+  .product .product-media img,
+  .product-grid.similar .product,
+  .product-grid.similar .product .btn {
     transition: none;
   }
   .product .quick-add:hover,
-  .product .quick-add:focus-visible {
+  .product .quick-add:focus-visible,
+  .product:hover .product-media img {
     transform: none;
   }
 }

@@ -16,10 +16,21 @@ body.home .carousel-hero .slides .slide::before {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
-  transition: background 0.3s ease;
+  transition: opacity var(--hover-slow) var(--hover-ease);
 }
-body.home .carousel-hero .slides .slide:hover::before {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4));
+body.home .carousel-hero .slide-img {
+  transition: transform var(--hover-slow) var(--hover-ease);
+  will-change: transform;
+}
+/* Keyed to the whole hero, not the slide, so moving onto the search bar,
+   dots or hero ads (which sit above the slides) doesn't undo the effect. */
+body.home .carousel-hero:hover .slides .slide::before,
+body.home .carousel-hero .slides .slide:focus-visible::before {
+  opacity: 0.75;
+}
+body.home .carousel-hero:hover .slide-img,
+body.home .carousel-hero .slide:focus-visible .slide-img {
+  transform: scale(1.04);
 }
 body.home .carousel-hero .slide-caption {
   position: relative;
@@ -50,7 +61,7 @@ body.home .carousel-hero .slide-cta {
 }
 body.home .carousel-hero .slide-cta i {
   margin-left: 0.25rem;
-  transition: transform 0.2s ease;
+  transition: transform var(--hover-fast) var(--hover-ease);
 }
 body.home .carousel-hero .slide:hover .slide-cta i,
 body.home .carousel-hero .slide:focus-visible .slide-cta i {
@@ -116,4 +127,16 @@ body.home .carousel-hero .carousel-dots .dot:focus {
 body.home .carousel-hero .carousel-dots .dot:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home .carousel-hero .slides .slide::before,
+  body.home .carousel-hero .slide-img,
+  body.home .carousel-hero .slide-cta i {
+    transition: none;
+  }
+  body.home .carousel-hero:hover .slide-img,
+  body.home .carousel-hero .slide:focus-visible .slide-img {
+    transform: none;
+  }
 }
