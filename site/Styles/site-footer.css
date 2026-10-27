@@ -106,15 +106,15 @@ body > main.container {
 }
 
 .contact-footer .footer-cta-band .footer-cta-inner .cta-underline {
-  background: #047857;
+  background: var(--accent);
   height: 3px;
   flex: 1;
   min-width: 60px;
 }
 
 .contact-footer .footer-cta-band .footer-cta-inner .cta-button {
-  background: #047857;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   transition: all 200ms ease;
   width: 48px;
   height: 48px;
@@ -128,12 +128,12 @@ body > main.container {
 }
 
 .contact-footer .footer-cta-band .footer-cta-inner .cta-button:hover {
-  background: #065f46;
+  background: var(--accent-hover);
   transform: scale(1.05);
 }
 
 .contact-footer .footer-cta-band .footer-cta-inner .cta-button:focus {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -199,7 +199,7 @@ body > main.container {
 /* Every link in the footer's "Office" column -- Quick Links (plain <a> in
    a <p>, previously had no matching rule at all and fell through to the
    browser's default blue/underline) and the office email -- share one
-   consistent treatment: no underline at rest, accent green with an
+   consistent treatment: no underline at rest, accent rust with an
    underline on hover/focus, same accent as the Search buttons. */
 .contact-footer .footer-dark-band .footer-dark-inner .footer-office a {
   color: #d1d5db;
@@ -208,13 +208,13 @@ body > main.container {
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-office a:hover {
-  color: #10b981;
+  color: var(--rust-400);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-office a:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--rust-400);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -254,14 +254,14 @@ body > main.container {
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter input:focus {
   outline: none;
-  border-color: #10b981;
+  border-color: var(--rust-400);
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter button {
   border: 0;
   border-radius: 999px;
-  background: #047857;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   padding: 0.65rem 1.1rem;
   font-weight: 600;
   white-space: nowrap;
@@ -270,12 +270,12 @@ body > main.container {
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter button:hover {
-  background: #065f46;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter button:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--rust-400);
   outline-offset: 2px;
 }
 
@@ -294,7 +294,7 @@ body > main.container {
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-cta:hover {
-  color: #10b981;
+  color: var(--rust-400);
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons {
@@ -309,12 +309,12 @@ body > main.container {
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons a:hover {
-  color: #10b981;
+  color: var(--rust-400);
   transform: translateY(-2px);
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons a:focus {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--rust-400);
   outline-offset: 2px;
   border-radius: 4px;
 }

@@ -312,6 +312,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const { listing } = await res.json();
   renderListing(listing);
+  window.RecentlyViewed.add(listing);
   renderDetails(listing);
   loadCategory(listing);
   loadSellerName(listing);

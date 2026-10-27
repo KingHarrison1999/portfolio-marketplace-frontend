@@ -33,8 +33,8 @@
   }
 
   &.active {
-    color: #047857;
-    border-bottom-color: #10b981;
+    color: var(--accent);
+    border-bottom-color: var(--accent);
   }
 }
 
@@ -79,7 +79,7 @@
   }
 
   input[type="checkbox"] {
-    accent-color: #10b981;
+    accent-color: var(--accent);
     width: 16px;
     height: 16px;
     cursor: pointer;

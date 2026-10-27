@@ -51,8 +51,8 @@
       }
 
       &:hover {
-        border-color: #10b981;
-        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.15);
+        border-color: var(--accent);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 15%, transparent);
         transform: translateY(-3px);
 
         img {
@@ -204,8 +204,8 @@
         display: inline-block;
         margin: 0 1rem;
         border: 0;
-        background: #047857;
-        color: white;
+        background: var(--accent);
+        color: var(--on-accent);
         padding: 0.65rem 1rem;
         border-radius: 0.5rem;
         font-weight: 700;
@@ -217,7 +217,7 @@
         &:hover {
           background: vars.$color-accent-hover-alt;
           transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+          box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
         }
       }
 
@@ -234,15 +234,15 @@
 
         .btn-outline {
           background: white;
-          color: #047857;
-          border: 2px solid #10b981;
+          color: var(--accent);
+          border: 2px solid var(--accent);
         }
 
         // "Shop Now" is a span under the card's stretched title link
         // (Components/_product-card.scss), so it can't be hovered itself --
         // it lights up with the card instead.
         .btn-outline:hover {
-          background: #ecfdf5;
+          background: var(--accent-soft);
           box-shadow: none;
         }
 
@@ -267,18 +267,18 @@
         color: #b91c1c;
 
         &.is-success {
-          color: #15803d;
+          color: var(--success);
         }
       }
 
       &:hover .product-actions .btn-outline {
-        background: #ecfdf5;
+        background: var(--accent-soft);
       }
 
       &:hover {
         transform: translateY(-4px);
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-        border-color: #10b981;
+        border-color: var(--accent);
 
         img {
           transform: scale(1.05);

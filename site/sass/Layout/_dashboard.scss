@@ -78,9 +78,9 @@
     }
 
     &.active {
-      background: rgba(16, 185, 129, 0.1);
-      color: #047857;
-      border-left: 3px solid #10b981;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
       padding-left: calc(0.75rem - 3px);
     }
   }
@@ -134,13 +134,13 @@
       &.active {
         border-left: 0;
         padding-left: 0.85rem;
-        background: #047857;
-        color: #fff;
+        background: var(--accent);
+        color: var(--on-accent);
       }
 
       &.active:hover {
-        background: #065f46;
-        color: #fff;
+        background: var(--accent-hover);
+        color: var(--on-accent);
       }
     }
   }

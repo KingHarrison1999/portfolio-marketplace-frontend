@@ -179,5 +179,5 @@
     return fragment;
   }
 
-  window.ShopCard = { render, skeletons, conditionLabel, CONDITION_LABELS };
+  window.ShopCard = { render, skeletons, conditionLabel, thumbnailUrl, CONDITION_LABELS };
 })();

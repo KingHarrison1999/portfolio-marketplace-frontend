@@ -67,7 +67,7 @@ body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-to
 }
 
 body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
-  border-color: #059669;
+  border-color: var(--accent);
 }
 
 body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
@@ -80,8 +80,8 @@ body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-to
 }
 
 body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
-  background: #065f46;
-  border-color: #059669;
+  background: var(--accent-hover);
+  border-color: var(--accent);
 }
 
 .masthead {
@@ -138,7 +138,7 @@ body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-to
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
-  border-color: #059669;
+  border-color: var(--accent);
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
@@ -175,8 +175,8 @@ body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-to
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
-  background: #065f46;
-  border-color: #059669;
+  background: var(--accent-hover);
+  border-color: var(--accent);
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob {
@@ -320,8 +320,8 @@ body.home .carousel-hero .overlay .search.wide input {
 }
 
 body.home .carousel-hero .overlay .search.wide button {
-  background: #065f46;
-  color: #fff;
+  background: var(--accent-hover);
+  color: var(--on-accent);
   border: 0;
   border-radius: 999px;
   padding: 0.75rem 1.1rem;
@@ -345,36 +345,31 @@ body.home .hero-section + .home-main > .container:first-child {
   padding-top: 0.5rem;
 }
 
-/* Cards capped at 280px: at 3:4 the smallest thumb (the 480x480 bag, cropped
-   to 360x480) is never shown above its natural size, so the photos stay
-   sharp. Columns shrink below 280px on narrower screens and sit flush left
-   under the heading. */
+/* Up to four cards, capped at 280px so listing thumbnails aren't blown up
+   past their natural size. Fewer than four sit flush left under the
+   heading; columns shrink below 280px on narrower screens. */
 .recently-viewed .rv-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 280px));
   gap: 0.75rem;
 }
 
-/* 3:4 photo cards to match the photos (dress/blouse 392x510, boots 387x516),
-   so cover fills the box while trimming only a few px of background. Title
-   over the photo on hover. */
+/* 3:4 photo cards (the listing photos are roughly 3:4), cover-cropped.
+   Title and price over the photo on hover. */
 .recently-viewed .rv-grid .rv {
   position: relative;
   display: block;
   aspect-ratio: 3 / 4;
   color: inherit;
   text-decoration: none;
+  background: rgba(128, 128, 128, 0.12);
   border: 1px solid #e6e2da;
   border-radius: 0.5rem;
   overflow: hidden;
 }
 
-.recently-viewed .rv-grid .rv[hidden] {
-  display: none;
-}
-
 .recently-viewed .rv-grid .rv:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -392,21 +387,16 @@ body.home .hero-section + .home-main > .container:first-child {
   filter: saturate(1.05);
 }
 
-/* The satchel photo is square: 3:4 keeps its middle 75% of width. The bag
-   sits slightly right of centre (x 118-622 of 720), so shift the window to
-   leave a matching margin either side instead of grazing the right edge. */
-.recently-viewed .rv-grid .rv .rv-img-square {
-  -o-object-position: 55% 50%;
-     object-position: 55% 50%;
-}
-
 .recently-viewed .rv-grid .rv .ov {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  text-align: center;
   color: #f3f4f6;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.45);
   opacity: 0;
   transition: 0.2s ease;
   font-weight: 700;
@@ -470,7 +460,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
    fills the card, a dark scrim at the bottom carries the copy, and the
    "Sponsored" label, advertiser line and yellow CTA make it read as an ad
    rather than site content. Colours are its own (plum / mustard), not the
-   site's green, on purpose. */
+   site's rust, on purpose. */
 .display-ad {
   position: relative;
   isolation: isolate;
@@ -612,8 +602,8 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 
 .features-grid .feature.block .raffle-row .raffle {
   text-decoration: none;
-  color: white;
-  background: #065f46;
+  color: var(--on-accent);
+  background: var(--accent-hover);
   border-radius: 0.35rem;
   padding: 0.4rem 0.55rem;
 }
@@ -622,7 +612,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
    sass/Components/_carousel.scss (.top-sellers .carousel-shell,
    .recently-added.product-carousel .carousel-track/.carousel-banner), which
    this page doesn't load, restyled with Design 3's tokens: #e6e2da borders,
-   12px cards with soft shadows, Merriweather card titles, green accents.
+   12px cards with soft shadows, Merriweather card titles, rust accents.
    Cards stay light in dark mode, same as browse.html's shop grid. */
 .top-sellers,
 .recently-added.product-carousel {
@@ -643,8 +633,8 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 
 .top-sellers .section-head .cta {
   text-decoration: none;
-  color: #fff;
-  background: #047857;
+  color: var(--on-accent);
+  background: var(--accent);
   padding: 0.5rem 1rem;
   border-radius: 999px;
   font-weight: 700;
@@ -653,9 +643,9 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 }
 
 .top-sellers .section-head .cta:hover {
-  background: #065f46;
+  background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .top-sellers .carousel-shell {
@@ -706,7 +696,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 }
 
 .top-sellers .carousel .slide:hover {
-  border-color: #059669;
+  border-color: var(--accent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -730,13 +720,13 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 
 .top-sellers .carousel-nav:hover,
 :is(.recently-added, .popular-week) .carousel-btn:hover {
-  border-color: #059669;
-  color: #047857;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .top-sellers .carousel-nav:focus-visible,
 :is(.recently-added, .popular-week) .carousel-btn:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -776,8 +766,8 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 .recently-added .carousel-banner .banner-btn {
   display: inline-block;
   align-self: flex-start;
-  background: #047857;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   text-decoration: none;
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
@@ -786,7 +776,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 }
 
 .recently-added .carousel-banner .banner-btn:hover {
-  background: #065f46;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -867,8 +857,8 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 
 :is(.recently-added, .popular-week) .carousel-track .product .btn {
   margin-top: auto;
-  background: #047857;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   text-decoration: none;
   text-align: center;
   border-radius: 0.5rem;
@@ -880,9 +870,9 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 
 :is(.recently-added, .popular-week) .carousel-track .product .btn:hover,
 :is(.recently-added, .popular-week) .carousel-track .product:hover .btn {
-  background: #065f46;
+  background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 :is(.recently-added, .popular-week) .carousel-btn {
@@ -1018,11 +1008,11 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 }
 .offcanvas .mobile-nav ul li a:hover,
 .offcanvas .mobile-nav ul li a:focus-visible {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .offcanvas .mobile-nav ul li a:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 /* Visual break between the category list above and the
@@ -1054,15 +1044,15 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 }
 .offcanvas-links a:hover,
 .offcanvas-links a:focus-visible {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .offcanvas-links a:hover i,
 .offcanvas-links a:focus-visible i {
-  color: #047857;
+  color: var(--accent);
 }
 .offcanvas-links a:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 body.home.theme-dark .offcanvas .panel {
@@ -1085,11 +1075,11 @@ body.home.theme-dark .offcanvas .mobile-nav ul li a:focus-visible,
 body.home.theme-dark .offcanvas-links a:hover,
 body.home.theme-dark .offcanvas-links a:focus-visible {
   background: #111;
-  color: #10b981;
+  color: var(--accent);
 }
 body.home.theme-dark .offcanvas-links a:hover i,
 body.home.theme-dark .offcanvas-links a:focus-visible i {
-  color: #10b981;
+  color: var(--accent);
 }
 body.home.theme-dark .offcanvas .panel .close {
   background: #111;
@@ -1146,8 +1136,8 @@ body.home .carousel-hero .slides .slide {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #065f46;
-  color: #fff;
+  background: var(--accent-hover);
+  color: var(--on-accent);
   text-align: center;
   padding: 1.1rem 3.5rem;
   font-size: 0.9rem;
@@ -1238,7 +1228,7 @@ body.home .carousel-hero .slides .slide {
 .offcanvas .panel .logo:hover,
 body.home.theme-dark .masthead .bar .logo:hover,
 body.home.theme-dark .offcanvas .panel .logo:hover {
-  color: #059669;
+  color: var(--accent);
 }
 
 .masthead .bar .hamburger,
@@ -1248,16 +1238,16 @@ body.home.theme-dark .offcanvas .panel .logo:hover {
 .masthead .bar .hamburger:hover,
 .offcanvas .panel .close:hover,
 body.home.theme-dark .offcanvas .panel .close:hover {
-  border-color: #059669;
-  color: #059669;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 body.home .carousel-hero .overlay .search.wide button {
   transition: all 0.2s ease;
 }
 body.home .carousel-hero .overlay .search.wide button:hover {
-  background: #047857;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  background: var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .features-grid .feature.block .carousel.snap a {
@@ -1265,8 +1255,8 @@ body.home .carousel-hero .overlay .search.wide button:hover {
 }
 .features-grid .feature.block .carousel.snap a:hover,
 body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
-  border-color: #059669;
-  color: #059669;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Whole-card product links (Recently Added + Popular This Week). The title's
@@ -1285,7 +1275,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
   transition: color 0.2s ease;
 }
 .product:hover .card-link {
-  color: #047857;
+  color: var(--accent);
 }
 .product .card-link::after {
   content: "";
@@ -1297,7 +1287,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
   outline: none;
 }
 .product:has(.card-link:focus-visible) {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -1335,15 +1325,15 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
 .product .quick-add:hover,
 .product .quick-add:focus-visible,
 .product .quick-add.is-added {
-  background: #047857;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .product .quick-add:hover,
 .product .quick-add:focus-visible {
   transform: scale(1.08);
 }
 .product .quick-add:focus-visible {
-  outline: 2px solid #047857;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .product .quick-add.is-busy {
@@ -1429,15 +1419,15 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a:hover {
   transition: all 0.2s ease;
 }
 .masthead .bar .masthead-icon:hover {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 body.home.theme-dark .masthead .bar .masthead-icon {
   color: #e8e8e8;
 }
 body.home.theme-dark .masthead .bar .masthead-icon:hover {
   background: #242019;
-  color: #10b981;
+  color: var(--accent);
 }
 
 /* Match the masthead on every other page (main.compiled.css is border-box
@@ -1448,10 +1438,10 @@ body.home.theme-dark .masthead .bar .masthead-icon:hover {
   box-sizing: border-box;
 }
 
-/* Same green keyboard focus ring as main.compiled.css's :focus-visible. */
+/* Same rust keyboard focus ring as main.compiled.css's :focus-visible. */
 .masthead :focus-visible,
 .offcanvas :focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -1529,7 +1519,7 @@ body.home > main.home-main {
 }
 
 .photo-tile:focus-visible {
-  outline: 3px solid #10b981;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -1540,13 +1530,35 @@ body.home > main.home-main {
   margin-top: 1.5rem;
 }
 
-/* A size container, so the title can be sized from the panel's own width. */
+/* A size container, so the title can be sized from the panel's own width.
+   Buy's headline sits at the top of its photo, Sell's at the bottom. Sell
+   keeps at least 6rem below its button: the floating search button (52px,
+   1.25rem off the viewport bottom) then clears it when the panel's bottom
+   edge is at the bottom of the screen. */
 .split-panel {
   height: clamp(520px, 80vh, 860px);
   padding: clamp(1.5rem, 4vw, 3.5rem);
   box-sizing: border-box;
-  align-items: center;
   container-type: inline-size;
+}
+
+.split-buy {
+  align-items: flex-start;
+}
+
+.split-sell {
+  align-items: flex-end;
+  padding-bottom: max(6rem, clamp(1.5rem, 4vw, 3.5rem));
+}
+
+/* The overlay darkens towards the text: down from the top on Buy, up from
+   the bottom on Sell, on top of the even .photo-tile tint. */
+.split-buy::before {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 60%);
+}
+
+.split-sell::before {
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 60%);
 }
 
 /* Edge to edge, so the focus ring sits inside the panel. */
@@ -1555,40 +1567,25 @@ body.home > main.home-main {
   outline-offset: -8px;
 }
 
-/* One row, vertically centred, so both buttons sit on the same line
-   halfway up. Mirror image: Buy has the button on the outer (left) edge and
-   the title against the centre line; Sell has the title against the centre
-   line and the button on the outer (right) edge. */
+/* Headline with its button directly underneath, left-aligned. */
 .split-content {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
   width: 100%;
 }
 
-.split-buy .split-content {
-  flex-direction: row-reverse;
-}
-
-.split-buy .split-title {
-  text-align: right;
-}
-
-.split-sell .split-title {
-  text-align: left;
-}
-
 /* Always exactly two lines (.split-line each). The size fits the longer line
-   ("Your Wardrobe Called.", about 11em wide) beside the button and gap, in
-   both panels, so the two stay the same size. */
+   ("Your Wardrobe Called.", about 11em wide) across the panel, in both
+   panels, so the two stay the same size. */
 .split-title {
   min-width: 0;
   font-family: "Merriweather", serif;
   font-weight: 900;
-  font-size: min(3.25rem, (100cqi - 9.9rem) / 11.3);
+  font-size: min(3.25rem, 100cqi / 11.3);
   line-height: 1.12;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 
 .split-line {
@@ -1599,8 +1596,8 @@ body.home > main.home-main {
 /* Looks like a button; the whole panel is the link. */
 .split-btn {
   display: inline-block;
-  background: #047857;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   padding: 0.85rem 1.9rem;
   border-radius: 999px;
   font-weight: 700;
@@ -1612,7 +1609,7 @@ body.home > main.home-main {
 
 .split-panel:hover .split-btn,
 .split-panel:focus-visible .split-btn {
-  background: #065f46;
+  background: var(--accent-hover);
   transform: translateY(-2px);
 }
 
@@ -1624,16 +1621,10 @@ body.home > main.home-main {
     height: 45vh;
     min-height: 300px;
   }
-  /* Stacked: everything centred, the title's two lines above the button. */
-  .split-content,
-  .split-buy .split-content {
-    flex-direction: column;
-    justify-content: center;
+  .split-content {
     gap: 1.25rem;
   }
-  .split-buy .split-title,
-  .split-sell .split-title {
-    text-align: center;
+  .split-title {
     font-size: min(1.9rem, 100cqi / 11.3);
   }
 }
@@ -1673,7 +1664,7 @@ body.home > main.home-main {
   }
 }
 
-/* Shop by Price: five text cards, brand green accent; the card fills with
+/* Shop by Price: five text cards, brand rust accent; the card fills with
    the accent on hover and keyboard focus. */
 .price-grid {
   display: grid;
@@ -1691,7 +1682,7 @@ body.home > main.home-main {
   min-height: 140px;
   padding: 1.25rem 0.75rem;
   border: 1px solid #e6e2da;
-  border-top: 4px solid #10b981;
+  border-top: 4px solid var(--accent);
   border-radius: 12px;
   background: #fff;
   color: #1f2937;
@@ -1705,7 +1696,7 @@ body.home > main.home-main {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #047857;
+  color: var(--accent);
   transition: color 250ms ease;
 }
 
@@ -1718,48 +1709,48 @@ body.home > main.home-main {
 
 .price-card:hover,
 .price-card:focus-visible {
-  background-color: #047857;
-  border-color: #10b981;
-  color: #fff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .price-card:hover .price-card-under,
 .price-card:focus-visible .price-card-under {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .price-card:focus-visible {
-  outline: 3px solid #059669;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
 body.home.theme-dark .price-card {
   background: #1c1a17;
   border-color: #2e2a24;
-  border-top-color: #10b981;
+  border-top-color: var(--accent);
   color: #e8e8e8;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 body.home.theme-dark .price-card-under {
-  color: #34d399;
+  color: var(--accent);
 }
 
 body.home.theme-dark .price-card:hover,
 body.home.theme-dark .price-card:focus-visible {
-  background-color: #047857;
-  border-color: #10b981;
-  color: #fff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 body.home.theme-dark .price-card:hover .price-card-under,
 body.home.theme-dark .price-card:focus-visible .price-card-under {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 body.home.theme-dark .photo-tile:focus-visible,
 body.home.theme-dark .price-card:focus-visible {
-  outline-color: #34d399;
+  outline-color: var(--accent);
 }
 
 body.home.theme-dark .split-panel:focus-visible {

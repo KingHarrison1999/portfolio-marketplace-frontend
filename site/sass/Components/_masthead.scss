@@ -21,7 +21,7 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle 
 }
 
 body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
-  border-color: #059669;
+  border-color: var(--accent);
 }
 
 body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
@@ -34,8 +34,8 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle 
 }
 
 body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
-  background: #065f46;
-  border-color: #059669;
+  background: var(--accent-hover);
+  border-color: var(--accent);
 }
 
 .masthead {
@@ -92,7 +92,7 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle:hover {
-  border-color: #059669;
+  border-color: var(--accent);
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle .toggle-knob {
@@ -129,8 +129,8 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] {
-  background: #065f46;
-  border-color: #059669;
+  background: var(--accent-hover);
+  border-color: var(--accent);
 }
 
 :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[aria-pressed=true] .toggle-knob {
@@ -229,12 +229,12 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[
 
 .offcanvas .mobile-nav ul li a:hover,
 .offcanvas .mobile-nav ul li a:focus-visible {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .offcanvas .mobile-nav ul li a:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
@@ -267,17 +267,17 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[
 
 .offcanvas-links a:hover,
 .offcanvas-links a:focus-visible {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .offcanvas-links a:hover i,
 .offcanvas-links a:focus-visible i {
-  color: #047857;
+  color: var(--accent);
 }
 
 .offcanvas-links a:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
@@ -305,12 +305,12 @@ body.theme-dark .offcanvas .mobile-nav ul li a:focus-visible,
 body.theme-dark .offcanvas-links a:hover,
 body.theme-dark .offcanvas-links a:focus-visible {
   background: #111;
-  color: #10b981;
+  color: var(--accent);
 }
 
 body.theme-dark .offcanvas-links a:hover i,
 body.theme-dark .offcanvas-links a:focus-visible i {
-  color: #10b981;
+  color: var(--accent);
 }
 
 body.theme-dark .offcanvas .panel .close {
@@ -328,7 +328,7 @@ body.theme-dark .offcanvas .panel .close {
 .offcanvas .panel .logo:hover,
 body.theme-dark .masthead .bar .logo:hover,
 body.theme-dark .offcanvas .panel .logo:hover {
-  color: #059669;
+  color: var(--accent);
 }
 
 .masthead .bar .hamburger,
@@ -339,8 +339,8 @@ body.theme-dark .offcanvas .panel .logo:hover {
 .masthead .bar .hamburger:hover,
 .offcanvas .panel .close:hover,
 body.theme-dark .offcanvas .panel .close:hover {
-  border-color: #059669;
-  color: #059669;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .carousel-hero .overlay .search.wide button {
@@ -348,8 +348,8 @@ body.theme-dark .offcanvas .panel .close:hover {
 }
 
 .carousel-hero .overlay .search.wide button:hover {
-  background: #047857;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  background: var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 // --- Differences from home.css's context ---
@@ -393,8 +393,8 @@ body.theme-dark .masthead .bar .hamburger {
   transition: all 0.2s ease;
 
   &:hover {
-    background: #ecfdf5;
-    color: #047857;
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 }
 
@@ -403,7 +403,7 @@ body.theme-dark .masthead .bar .masthead-icon {
 
   &:hover {
     background: #242019;
-    color: #10b981;
+    color: var(--accent);
   }
 }
 

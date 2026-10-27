@@ -4,15 +4,13 @@
 // category tree, plus the hero search box (real navigation to
 // browse.html?q=..., not a data fetch of its own). The header and its menu
 // are js/masthead.js. The Buy / Sell, Shop by Price and Shop by Season
-// sections are plain links in index.html.
+// sections are plain links in index.html. "Your Recently Viewed Items" is
+// this browser's own view history (js/recently-viewed.js).
 //
-// NOT wired, and flagged rather than faked: "Your Recently Viewed Items"
-// (would need per-visitor view-history tracking, which doesn't exist
-// anywhere -- nothing currently records that a listing was viewed) and
-// "Reputable Sellers" (the fabricated "1,500+ verified sales" / "4.9/5
-// average rating" stats have no real backing data -- no reviews or sales-
-// ranking concept exists in the schema). Those two sections still show
-// their original placeholder markup untouched.
+// NOT wired, and flagged rather than faked: "Reputable Sellers" (the
+// fabricated "1,500+ verified sales" / "4.9/5 average rating" stats have no
+// real backing data -- no reviews or sales-ranking concept exists in the
+// schema).
 //
 // "Top Sellers" below is DIFFERENT from "Reputable Sellers" -- it doesn't
 // claim any rating or sales count, just a seller name, so it's wired to a
@@ -344,38 +342,93 @@ function wireSearchForms() {
   });
 }
 
-// "Your Recently Viewed Items": four real listings whose titles (the hover
-// overlay) are already in index.html. Refresh them so they never go stale --
-// from the shared newest-listings feed, or (for one not in it, e.g. sold) its
-// own GET /api/listings/:id -- and hide a card whose listing no longer exists
-// (404). Any other failure leaves the card as it is.
+// "Your Recently Viewed Items": the listings this browser last opened
+// (js/recently-viewed.js), oldest on the left. Cards are drawn at once from
+// the saved snapshot, then refreshed with the current title, price and photo
+// -- from the shared newest-listings feed, or the listing's own GET
+// /api/listings/:id. A listing that's gone (404: sold, withdrawn) is dropped
+// from the history; any other failure keeps the snapshot. No items, no
+// section.
+function renderRecentlyViewedCard(item) {
+  const card = document.createElement('a');
+  card.className = 'rv';
+  card.href = item.url || `listing.html?id=${encodeURIComponent(item.id)}`;
+
+  const img = document.createElement('img');
+  img.className = 'rv-img';
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+
+  const overlay = document.createElement('span');
+  overlay.className = 'ov';
+  const title = document.createElement('span');
+  const price = document.createElement('span');
+  overlay.append(title, price);
+  card.append(img, overlay);
+
+  card.update = (data) => {
+    title.textContent = data.title || '';
+    price.textContent = data.price != null ? `£${Number(data.price).toFixed(2)}` : '';
+    card.setAttribute('aria-label', [title.textContent, price.textContent].filter(Boolean).join(', '));
+    const url = data.image || data.primary_image_url || (data.images && data.images[0] && data.images[0].url);
+    if (!url) {
+      img.removeAttribute('src');
+      return;
+    }
+    const thumb = window.ShopCard.thumbnailUrl(url);
+    if (img.src === new URL(thumb, document.baseURI).href) return; // unchanged
+    if (thumb !== url) img.addEventListener('error', () => (img.src = url), { once: true });
+    img.src = thumb;
+  };
+  card.update(item);
+  return card;
+}
+
 async function loadRecentlyViewed() {
-  const cards = document.querySelectorAll('.recently-viewed .rv[data-listing-id]');
-  if (cards.length === 0) return;
+  const section = document.getElementById('recently-viewed-section');
+  const grid = document.getElementById('recently-viewed-grid');
+  if (!section || !grid || !window.RecentlyViewed) return;
+
+  const items = window.RecentlyViewed.list();
+  if (items.length === 0) return; // section stays hidden
+
+  const cards = items.map((item) => {
+    const card = renderRecentlyViewedCard(item);
+    grid.appendChild(card);
+    return card;
+  });
+  section.hidden = false;
+
   let newest = [];
   try {
     newest = await getNewestListings();
   } catch (err) {
-    // Fall through to one request per card.
+    // Fall through to one request per item.
   }
   const byId = new Map(newest.map((listing) => [listing.id, listing]));
-  cards.forEach(async (card) => {
-    try {
-      let listing = byId.get(card.dataset.listingId);
-      if (!listing) {
-        const res = await window.MarketplaceAuth.fetchWithAuth(`/api/listings/${encodeURIComponent(card.dataset.listingId)}`);
-        if (res.status === 404) {
-          card.hidden = true;
-          return;
+
+  await Promise.all(
+    items.map(async (item, i) => {
+      try {
+        let listing = byId.get(item.id);
+        if (!listing) {
+          const res = await window.MarketplaceAuth.fetchWithAuth(`/api/listings/${encodeURIComponent(item.id)}`);
+          if (res.status === 404) {
+            window.RecentlyViewed.remove(item.id);
+            cards[i].remove();
+            return;
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          listing = (await res.json()).listing;
         }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        listing = (await res.json()).listing;
+        cards[i].update(listing);
+      } catch (err) {
+        console.warn('index: failed to refresh a recently viewed item.', err);
       }
-      card.querySelector('.ov').textContent = listing.title;
-    } catch (err) {
-      console.warn('index: failed to refresh a recently viewed item.', err);
-    }
-  });
+    })
+  );
+  if (!grid.children.length) section.hidden = true;
 }
 
 // One display ad: artwork, a "Sponsored" label, advertiser, headline, a

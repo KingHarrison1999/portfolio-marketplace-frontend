@@ -6,12 +6,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #047857;
+  background: var(--accent);
   padding: 1.1rem 3.5rem;
   text-align: center;
 
   // display: flex above would otherwise override the hidden attribute and
-  // leave an empty green bar on the page when there are no announcements.
+  // leave an empty rust bar on the page when there are no announcements.
   &[hidden] {
     display: none;
   }
@@ -29,7 +29,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    color: white;
+    color: var(--on-accent);
     font-weight: 700;
     font-size: 0.9rem;
     text-transform: uppercase;
@@ -66,7 +66,7 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: white;
+    color: var(--on-accent);
     font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.2s ease;
@@ -76,7 +76,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid white;
+      outline: 2px solid var(--on-accent);
       outline-offset: 2px;
     }
   }

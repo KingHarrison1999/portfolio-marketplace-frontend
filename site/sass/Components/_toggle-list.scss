@@ -19,7 +19,7 @@
     margin-top: 0.2rem;
     width: 18px;
     height: 18px;
-    accent-color: #10b981;
+    accent-color: var(--accent);
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -33,7 +33,7 @@
 
     // A row whose label is a link (account dashboard's "Other Areas").
     a {
-      color: #047857;
+      color: var(--accent);
       text-decoration: none;
 
       &:hover {

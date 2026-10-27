@@ -14,9 +14,9 @@
   justify-content: center;
   gap: 0.5rem;
   background: white;
-  border: 2px dashed #10b981;
+  border: 2px dashed var(--accent);
   border-radius: var(--radius);
-  color: #047857;
+  color: var(--accent);
   font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
@@ -27,7 +27,7 @@
   }
 
   &:hover {
-    background: #ecfdf5;
+    background: var(--accent-soft);
     border-color: vars.$color-accent-hover;
   }
 }
@@ -71,7 +71,7 @@
   }
 
   &.photo-upload-slot-staged {
-    border-color: #10b981;
+    border-color: var(--accent);
   }
 }
 

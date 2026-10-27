@@ -16,8 +16,8 @@ button {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
-  background: #047857;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   border-radius: 999px;
   font-weight: 700;
@@ -29,7 +29,7 @@ button {
   &:hover {
     background: vars.$color-accent-hover;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 
   &:active {
@@ -109,8 +109,8 @@ button {
   bottom: 1.25rem;
   right: 1.25rem;
   z-index: 50;
-  background: #047857;
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+  background: var(--accent);
+  box-shadow: 0 10px 25px color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: 50%;
   padding: 1rem;
   border: none;
@@ -124,17 +124,17 @@ button {
 
   i {
     font-size: 1.25rem;
-    color: white;
+    color: var(--on-accent);
   }
 
   &:hover {
     background: vars.$color-accent-hover;
-    box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+    box-shadow: 0 15px 35px color-mix(in srgb, var(--accent) 40%, transparent);
     transform: translateY(-2px);
   }
 
   &:active {
     transform: translateY(0);
-    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 }

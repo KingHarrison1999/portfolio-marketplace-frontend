@@ -18,7 +18,7 @@
   flex-shrink: 0;
 
   &:hover {
-    border-color: #059669;
+    border-color: var(--accent);
   }
 
   .toggle-knob {
@@ -51,8 +51,8 @@
   }
 
   &[aria-pressed='true'] {
-    background: #065f46;
-    border-color: #059669;
+    background: var(--accent-hover);
+    border-color: var(--accent);
 
     .toggle-knob {
       transform: translateX(24px);

@@ -50,12 +50,12 @@
     }
 
     &:hover {
-      border-color: #059669;
+      border-color: var(--accent);
       transform: translateY(-1px);
     }
 
     &.active {
-      border-color: #10b981;
+      border-color: var(--accent);
     }
   }
 

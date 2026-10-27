@@ -1,0 +1,41 @@
+/* Colour tokens: the accent and success colours for the whole site, in one
+   place. Linked on every page; main.compiled.css and the hand-written
+   stylesheets only ever use these var()s. .theme-dark sits on <body>, so the
+   dark values are set there. */
+
+:root {
+  /* Raw palette. Most rules use the theme tokens below; the raw values are
+     for surfaces that are dark in both themes (site footer band, hero photos)
+     or inverted (toasts). */
+  --rust-700: #b23a1c;   /* light-mode accent: white text 6.0:1 */
+  --rust-800: #8f2e16;   /* light-mode hover */
+  --rust-400: #e8734f;   /* dark-mode accent: needs dark text (white is 3.0:1) */
+  --rust-300: #f08a6a;   /* dark-mode hover */
+  --ink-on-rust-400: #141210;
+  --blue-700: #1d4ed8;   /* success on light surfaces */
+  --blue-300: #93c5fd;   /* success on dark surfaces */
+
+  --accent: var(--rust-700);
+  --accent-hover: var(--rust-800);
+  --on-accent: #fff;
+  --accent-soft: #fbede8;
+  --accent-soft-strong: #f6d5c9;
+
+  /* Success (order confirmed, saved, active/delivered badges): blue rather
+     than the rust accent, which sits too close to the error red. */
+  --success: var(--blue-700);
+  --success-soft: #eff6ff;
+  --success-line: #bfdbfe;
+}
+
+body.theme-dark {
+  --accent: var(--rust-400);
+  --accent-hover: var(--rust-300);
+  --on-accent: var(--ink-on-rust-400);
+  --accent-soft: rgba(232, 115, 79, 0.15);
+  --accent-soft-strong: rgba(232, 115, 79, 0.25);
+
+  --success: var(--blue-300);
+  --success-soft: rgba(147, 197, 253, 0.15);
+  --success-line: rgba(147, 197, 253, 0.4);
+}

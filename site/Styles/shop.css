@@ -170,8 +170,8 @@ body.theme-dark .shop-grid > .product .product-image-placeholder {
   width: 100%;
   margin-top: auto;
   padding: 0.75rem 1.25rem;
-  background: #047857;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   border: 0;
   border-radius: 0.5rem;
   font-family: "Source Sans 3", sans-serif;
@@ -187,9 +187,9 @@ body.theme-dark .shop-grid > .product .product-image-placeholder {
 
 .shop-grid > .product .btn:hover,
 .shop-grid > .product:hover .btn {
-  background: #065f46;
+  background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 /* Phones and small tablets: one-line titles ending in "...", like a
@@ -249,10 +249,10 @@ body.theme-dark .shop-grid > .carousel-loading {
 }
 
 /* Text links in those messages ("Browse all listings", "Browse All"):
-   the site's green, dark enough to read on the light page and lighter on
+   the site's rust, dark enough to read on the light page and lighter on
    the dark one. */
 .shop-grid > .results-empty a {
-  color: #047857;
+  color: var(--accent);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -260,21 +260,21 @@ body.theme-dark .shop-grid > .carousel-loading {
 }
 
 .shop-grid > .results-empty a:hover {
-  color: #047857;
+  color: var(--accent);
 }
 
 .shop-grid > .results-empty a:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
 body.theme-dark .shop-grid > .results-empty a {
-  color: #34d399;
+  color: var(--accent);
 }
 
 body.theme-dark .shop-grid > .results-empty a:hover {
-  color: #6ee7b7;
+  color: var(--accent-hover);
 }
 
 /* ---------- Loading skeletons ----------

@@ -33,7 +33,7 @@ body.theme-dark {
         color: var(--dark-muted);
 
         &:hover {
-          color: #10b981;
+          color: var(--accent);
         }
       }
     }
@@ -69,7 +69,7 @@ body.theme-dark {
     border-color: #4b5563;
 
     &:hover {
-      border-color: #059669;
+      border-color: var(--accent);
     }
 
     .toggle-knob {
@@ -82,8 +82,8 @@ body.theme-dark {
     }
 
     &[aria-pressed='true'] {
-      background: #065f46;
-      border-color: #059669;
+      background: var(--accent-hover);
+      border-color: var(--accent);
 
       .moon-icon {
         color: white;
@@ -110,16 +110,16 @@ body.theme-dark {
     }
 
     &.active {
-      background: rgba(16, 185, 129, 0.15);
-      color: #10b981;
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
     }
 
     // Tab bar (768px and below): the current tab is a solid pill.
     @media (max-width: 768px) {
       &.active,
       &.active:hover {
-        background: #10b981;
-        color: #0b0f0d;
+        background: var(--accent);
+        color: var(--on-accent);
       }
     }
   }
@@ -175,7 +175,7 @@ body.theme-dark {
       color: var(--dark-ink);
 
       &:focus {
-        border-color: #10b981;
+        border-color: var(--accent);
       }
 
       &:disabled {
@@ -205,9 +205,9 @@ body.theme-dark {
   }
 
   .form-message-success {
-    background: rgba(34, 197, 94, 0.15);
-    border-color: rgba(34, 197, 94, 0.4);
-    color: #4ade80;
+    background: var(--success-soft);
+    border-color: var(--success-line);
+    color: var(--success);
   }
 
   .form-divider {
@@ -243,7 +243,7 @@ body.theme-dark {
     }
 
     &.active {
-      color: #10b981;
+      color: var(--accent);
     }
   }
 
@@ -277,8 +277,8 @@ body.theme-dark {
 
   // --- Status badges ---
   .status-badge-active {
-    background: rgba(34, 197, 94, 0.2);
-    color: #4ade80;
+    background: var(--success-soft);
+    color: var(--success);
   }
 
   .status-badge-draft {
@@ -297,13 +297,13 @@ body.theme-dark {
   }
 
   .status-badge-shipped {
-    background: rgba(16, 185, 129, 0.2);
-    color: #34d399;
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+    color: var(--accent);
   }
 
   .status-badge-delivered {
-    background: rgba(34, 197, 94, 0.2);
-    color: #4ade80;
+    background: var(--success-soft);
+    color: var(--success);
   }
 
   .status-badge-cancelled {
@@ -348,7 +348,7 @@ body.theme-dark {
       }
 
       &.active {
-        border-color: #10b981;
+        border-color: var(--accent);
       }
     }
 
@@ -418,7 +418,7 @@ body.theme-dark {
       color: var(--dark-ink);
 
       &:focus {
-        border-color: #10b981;
+        border-color: var(--accent);
       }
     }
   }
@@ -489,9 +489,9 @@ body.theme-dark {
   }
 
   .checkout-payment-notice {
-    background: rgba(16, 185, 129, 0.12);
-    border-color: rgba(16, 185, 129, 0.4);
-    color: #6ee7b7;
+    background: var(--success-soft);
+    border-color: var(--success-line);
+    color: var(--success);
   }
 
   // --- Addresses (checkout picker + account settings address book) ---
@@ -506,7 +506,7 @@ body.theme-dark {
   }
 
   .address-card:has(input:checked) {
-    border-color: #10b981;
+    border-color: var(--accent);
   }
 
   .address-card-lines {
@@ -569,7 +569,7 @@ body.theme-dark {
     color: var(--dark-muted);
 
     &:hover {
-      color: #10b981;
+      color: var(--accent);
     }
   }
 
@@ -610,8 +610,8 @@ body.theme-dark {
   // --- Photo upload ---
   .photo-upload-add {
     background: var(--dark-elev);
-    border-color: #10b981;
-    color: #34d399;
+    border-color: var(--accent);
+    color: var(--accent);
 
     &:hover {
       background: var(--dark-line);
@@ -644,7 +644,7 @@ body.theme-dark {
       color: var(--dark-ink);
 
       a {
-        color: #34d399;
+        color: var(--accent);
       }
     }
 
@@ -722,12 +722,12 @@ body.theme-dark {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 
     &:hover {
-      border-color: #10b981;
+      border-color: var(--accent);
     }
   }
 
   .cat:hover {
-    border-color: #10b981;
+    border-color: var(--accent);
   }
 
   // Higher-specificity override — browse-by-category cards stay light in dark mode.
@@ -762,11 +762,11 @@ body.theme-dark {
     &:hover,
     &.is-highlighted {
       background: var(--dark-line);
-      color: #34d399;
+      color: var(--accent);
     }
 
     &[aria-selected='true'] {
-      color: #34d399;
+      color: var(--accent);
     }
   }
 
@@ -829,11 +829,11 @@ body.theme-dark {
 
     .product-actions .btn-outline {
       background: transparent;
-      color: #34d399;
-      border-color: #34d399;
+      color: var(--accent);
+      border-color: var(--accent);
 
       &:hover {
-        background: rgba(16, 185, 129, 0.15);
+        background: color-mix(in srgb, var(--accent) 15%, transparent);
       }
     }
 
@@ -841,7 +841,7 @@ body.theme-dark {
       color: #f87171;
 
       &.is-success {
-        color: #4ade80;
+        color: var(--success);
       }
     }
   }
@@ -854,16 +854,16 @@ body.theme-dark {
 
   // --- Buttons ---
   .floating-filter-btn {
-    background: #047857;
-    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+    background: var(--accent);
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--accent) 40%, transparent);
 
     i {
-      color: white;
+      color: var(--on-accent);
     }
 
     &:hover {
       background: vars.$color-accent-hover;
-      box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5);
+      box-shadow: 0 15px 35px color-mix(in srgb, var(--accent) 50%, transparent);
     }
   }
 
@@ -921,7 +921,7 @@ body.theme-dark {
 
         &:hover {
           background: var(--dark-elev);
-          border-color: #10b981;
+          border-color: var(--accent);
         }
       }
     }
@@ -952,7 +952,7 @@ body.theme-dark {
 
     &:hover {
       background: var(--dark-elev);
-      color: #10b981;
+      color: var(--accent);
     }
   }
 
@@ -963,7 +963,7 @@ body.theme-dark {
 
 // Plain text links under a form (e.g. "Forgot your password?").
 .theme-dark .form-shell-fields p a {
-  color: #34d399;
+  color: var(--accent);
 }
 
 // "(optional)" field hints: the light theme's grey is too dark on the dark panels.

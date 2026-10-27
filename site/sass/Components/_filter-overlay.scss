@@ -121,7 +121,7 @@
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        background: #047857;
+        background: var(--accent);
         cursor: pointer;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
         transition: all 0.2s ease;
@@ -136,7 +136,7 @@
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        background: #047857;
+        background: var(--accent);
         cursor: pointer;
         border: none;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
@@ -146,7 +146,7 @@
     .price-display {
       text-align: center;
       font-weight: 700;
-      color: #047857;
+      color: var(--accent);
       font-size: 1.1rem;
       padding: 0.75rem 1.5rem 1.5rem;
       background: linear-gradient(to bottom, transparent, #f0f7ff);
@@ -187,19 +187,19 @@
           width: 20px;
           height: 20px;
           cursor: pointer;
-          accent-color: #10b981;
+          accent-color: var(--accent);
           flex-shrink: 0;
         }
 
         &:hover {
           background: #f0f7ff;
-          border-color: #10b981;
+          border-color: var(--accent);
           transform: translateX(4px);
         }
 
         &.checked {
-          background: #ecfdf5;
-          border-color: #10b981;
+          background: var(--accent-soft);
+          border-color: var(--accent);
           font-weight: 600;
         }
       }
@@ -243,14 +243,14 @@
       }
 
       .btn-apply {
-        background: #047857;
-        color: white;
+        background: var(--accent);
+        color: var(--on-accent);
         font-size: 1rem;
 
         &:hover {
           background: vars.$color-accent-hover;
           transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+          box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 40%, transparent);
         }
 
         &:active {

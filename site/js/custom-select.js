@@ -1,7 +1,7 @@
 // Progressively enhances <select class="js-custom-select"> into an
 // accessible custom listbox. Why this exists: a native <select>'s option
 // hover/highlight color is controlled entirely by the OS/browser and can't
-// be styled with CSS in any browser -- there's no way to make it green to
+// be styled with CSS in any browser -- there's no way to make it rust to
 // match the rest of the site without replacing the control itself.
 //
 // The original <select> stays in the DOM (hidden, not removed), so any

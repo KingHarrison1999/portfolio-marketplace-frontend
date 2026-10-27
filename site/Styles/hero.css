@@ -45,7 +45,7 @@ body.home .carousel-hero .slide-sub {
 body.home .carousel-hero .slide-cta {
   margin-top: 0.35rem;
   font-weight: 700;
-  border-bottom: 2px solid #10b981;
+  border-bottom: 2px solid var(--rust-400);
   padding-bottom: 2px;
 }
 body.home .carousel-hero .slide-cta i {
@@ -63,7 +63,7 @@ body.home .carousel-hero .slide:focus-visible .slide-title {
   text-underline-offset: 6px;
 }
 body.home .carousel-hero .slide:focus-visible {
-  outline: 3px solid #10b981;
+  outline: 3px solid var(--rust-400);
   outline-offset: -3px;
 }
 body.home .carousel-hero .overlay {
