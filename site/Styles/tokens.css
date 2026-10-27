@@ -32,6 +32,11 @@
   --on-photo: #f2f2f0;                  /* text over photos, both modes */
   --hero-fade: rgba(0, 0, 0, 0.45);
   --overlay-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+  /* One heading font for every page title, section title and label;
+     Merriweather only for brand/display type (logo, hero and Buy/Sell
+     headlines, price figures, ad headline). */
+  --font-heading: "Source Sans 3", system-ui, sans-serif;
+  --font-display: "Merriweather", serif;
   --r-ctl: 6px;                         /* buttons, inputs, chips */
   --r-card: 12px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

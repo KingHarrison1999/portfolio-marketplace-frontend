@@ -188,7 +188,7 @@ html:root body:not(.design-off) {
   & .features-grid .feature.block.feature-ad { padding: 0; overflow: hidden; }
   /* Tile titles become eyebrow labels. */
   & .features-grid .feature.block h3 {
-    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-family: var(--font-heading);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -332,7 +332,7 @@ html:root body:not(.design-off) {
   & .product:hover .product-media img { transform: scale(1.05); }
   & .product .product-image-placeholder { background: var(--raised); color: var(--t3); }
   & .product h3 {
-    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-family: var(--font-heading);
     font-size: 0.98rem;
     font-weight: 600;
     line-height: 1.35;

@@ -102,7 +102,7 @@ body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-to
 }
 
 .masthead .bar .logo {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   text-decoration: none;
   color: var(--t1);
   font-weight: 700;
@@ -293,7 +293,7 @@ body.home .carousel-hero .overlay {
 }
 
 body.home .carousel-hero .overlay h1 {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.8rem, 3vw, 3rem);
   margin: 0 0 0.35rem;
 }
@@ -434,7 +434,7 @@ body.home .hero-section + .home-main > .container:first-child {
 
 .features-grid .feature.block h3 {
   margin: 0;
-  font-family: "Merriweather", serif;
+  font-family: var(--font-heading);
 }
 
 /* Wraps instead of scrolling sideways, so every link shows without a
@@ -539,7 +539,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 }
 
 .display-ad-headline {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.25;
@@ -695,7 +695,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   border-radius: 0.5rem;
   padding: 0.85rem 1.25rem;
   color: var(--t1);
-  font-family: "Merriweather", serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.95rem;
   white-space: nowrap;
@@ -759,7 +759,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 
 .recently-added .carousel-banner h3 {
   margin: 0 0 0.5rem;
-  font-family: "Merriweather", serif;
+  font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 900;
   line-height: 1.1;
@@ -852,7 +852,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
 }
 
 :is(.recently-added, .popular-week) .carousel-track .product h3 {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.3;
@@ -984,7 +984,7 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   cursor: pointer;
 }
 .offcanvas .panel .logo {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   text-decoration: none;
   color: var(--t1);
   font-weight: 700;
@@ -1635,7 +1635,7 @@ body.home > main.home-main {
    panels, so the two stay the same size. */
 .split-title {
   min-width: 0;
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: min(1.9rem, 100cqi / 11.3);
   line-height: 1.12;
@@ -1804,7 +1804,7 @@ body.home > main.home-main {
 }
 
 .price-card-amount {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(2rem, 3vw, 2.6rem);
   line-height: 1.1;

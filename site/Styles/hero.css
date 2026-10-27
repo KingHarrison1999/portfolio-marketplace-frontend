@@ -43,7 +43,7 @@ body.home .carousel-hero .slide-caption {
   max-width: 900px;
 }
 body.home .carousel-hero .slide-title {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(1.8rem, 4vw, 3.25rem);
   line-height: 1.15;

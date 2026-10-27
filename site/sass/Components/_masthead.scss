@@ -56,7 +56,7 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[
 }
 
 .masthead .bar .logo {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   text-decoration: none;
   color: var(--t1);
   font-weight: 700;
@@ -189,7 +189,7 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[
 }
 
 .offcanvas .panel .logo {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-display);
   text-decoration: none;
   color: var(--t1);
   font-weight: 700;

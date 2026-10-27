@@ -9,14 +9,14 @@
 // they're genuinely used, not just declared.
 body {
   font-family: "Source Sans 3", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  background: #fbfaf7;
+  background: var(--page);
   color: var(--t1);
 }
 
 h1,
 h2,
 h3 {
-  font-family: "Merriweather", serif;
+  font-family: var(--font-heading);
 }
 
 h1 {
