@@ -761,11 +761,12 @@ ${toggleKnob}        </button>
     // Step aside (fade out) while something clickable scrolls underneath the
     // button: the footer's "READY TO START?" heading and newsletter form on
     // every page, listing.html's Buy / Add to Cart buttons on phones, and the
-    // homepage's Buy Now / Sell Now buttons, Popular This Week arrows and
-    // photo card labels ("New Arrivals", "Winter"...).
+    // homepage's Buy Now / Sell Now buttons, the Sell panel's headline (it
+    // sits near the panel's bottom edge), Popular This Week arrows and photo
+    // card labels ("New Arrivals", "Winter"...).
     const obstacles = Array.from(
       document.querySelectorAll(
-        '.footer-cta-band .cta-text, .newsletter, .purchase-panel-actions, .home-split .split-btn, .popular-week .carousel-btn, .photo-card-label',
+        '.footer-cta-band .cta-text, .newsletter, .purchase-panel-actions, .home-split .split-btn, .split-sell .split-title, .popular-week .carousel-btn, .photo-card-label',
       ),
     );
     // No scroll listener: an IntersectionObserver whose root is shrunk (by

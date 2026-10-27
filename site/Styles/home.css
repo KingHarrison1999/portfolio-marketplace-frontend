@@ -1667,24 +1667,24 @@ body.home > main.home-main {
   transform: translateY(-2px);
 }
 
-/* Sell keeps at least 6rem below its button: the floating search button
-   (52px, 1.25rem off the viewport bottom) then clears it when the panel's
-   bottom edge is at the bottom of the screen. The overlay darkens towards
-   the text, on top of the even .photo-tile tint. */
+/* From 1024px: side by side. --hero-inset is both the gap above Buy's
+   headline and the gap below Sell's, so the two mirror each other. The
+   overlay darkens towards the text, on top of the even .photo-tile tint. */
 @media (min-width: 1024px) {
   .home-split {
     grid-template-columns: 1fr 1fr;
+    --hero-inset: clamp(1.5rem, 4vw, 3.5rem);
   }
   .split-panel {
     height: clamp(520px, 80vh, 860px);
     min-height: 0;
+    padding-block: var(--hero-inset);
   }
   .split-buy {
     align-items: flex-start;
   }
   .split-sell {
     align-items: flex-end;
-    padding-bottom: max(6rem, clamp(1.5rem, 4vw, 3.5rem));
   }
   .split-buy::before {
     background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 60%);
@@ -1699,6 +1699,36 @@ body.home > main.home-main {
   }
   .split-title {
     font-size: min(3.25rem, 100cqi / 11.3);
+  }
+
+  /* Buy: "Someone's Old," and a 1fr area share the first row, "Your New"
+     sits under it. The button is centred on that first line, its centre 75%
+     of the way across the area (margin-left 75% of the area, then back by
+     half its own width). The negative block margin keeps the button from
+     making the first row taller than the line. */
+  .split-buy .split-content {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+  }
+  .split-buy .split-title {
+    display: contents;
+  }
+  .split-buy .split-line {
+    grid-column: 1;
+  }
+  .split-buy .split-btn {
+    grid-area: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin: -2rem 0 -2rem 75%;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+
+  /* Sell: button on top, headline underneath, flush with --hero-inset. */
+  .split-sell .split-content {
+    flex-direction: column-reverse;
   }
 }
 
