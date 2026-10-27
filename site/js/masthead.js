@@ -415,6 +415,12 @@ ${toggleKnob}        </button>
 
     tree.topLevel.forEach((top, i) => {
       const li = document.createElement('li');
+      if (tree.children(top).length === 0) {
+        li.className = 'masthead-nav-item';
+        li.appendChild(link(categoryUrl(tree.subtreeIds(top)), top.name, 'masthead-nav-link'));
+        list.insertBefore(li, browseAll);
+        return;
+      }
       li.className = 'masthead-nav-item has-dropdown';
 
       const panelId = `masthead-dropdown-${i}`;
@@ -583,6 +589,12 @@ ${toggleKnob}        </button>
     const menu = document.getElementById('mobile-nav-menu');
     menu.innerHTML = '';
     for (const top of tree.topLevel) {
+      if (tree.children(top).length === 0) {
+        const li = document.createElement('li');
+        li.appendChild(link(categoryUrl(tree.subtreeIds(top)), top.name));
+        menu.appendChild(li);
+        continue;
+      }
       const groups = tree.children(top).map((group) => {
         const leaves = tree.children(group);
         const groupHref = categoryUrl(tree.subtreeIds(group));
@@ -814,14 +826,29 @@ ${toggleKnob}        </button>
     }
   }
 
+  // Shown when GET /api/categories fails (backend down, or a local dev
+  // origin the production CORS allow-list rejects), so the nav never
+  // collapses to just "Browse All". Ids are the live top-level rows.
+  // shortcut: top level only, no dropdowns; update if top-level categories change.
+  const FALLBACK_TREE = {
+    topLevel: [
+      { id: 'e32f0f79-47b0-4d94-a8fa-d532f3ac7190', name: 'Men', slug: 'men', parent_id: null },
+      { id: '860eb4d2-a873-4ec4-8c40-a05705170e2d', name: 'Women', slug: 'women', parent_id: null },
+    ],
+    children: () => [],
+    subtreeIds: (cat) => [cat.id],
+  };
+
   async function loadCategories() {
     let tree;
     try {
       tree = await fetchCategoryTree();
     } catch (err) {
-      // Nav keeps just "Browse All"; the search panel keeps "All categories".
-      console.warn('masthead: failed to load categories.', err);
+      console.warn('masthead: failed to load categories; using fallback list.', err);
+      // Other scripts still see the failure rather than a partial tree.
       settleCategories.reject(err);
+      buildNav(FALLBACK_TREE);
+      buildMobileNav(FALLBACK_TREE);
       return;
     }
     settleCategories.resolve(tree);
