@@ -77,7 +77,7 @@
 
   <footer class="hk-footer">
     <div class="copyright">
-      <p>${year} <span class="fa-solid fa-copyright"></span> Copyright Marketplace - All Rights Reserved. Built by Harrison King.</p>
+      <p>${year} <span class="fa-solid fa-copyright"></span> Copyright InSeason - All Rights Reserved. Built by Harrison King.</p>
     </div>
   </footer>`;
 

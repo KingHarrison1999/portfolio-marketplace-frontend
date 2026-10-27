@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tree = await window.ShopFilters.categoryTree().catch(() => null);
     const text = window.ShopFilters.describe(state.filters, state.q, tree);
     heading.textContent = text;
-    document.title = `${text} — Marketplace`;
+    document.title = `${text} — InSeason`;
   }
 
   function renderListings(listings, state) {

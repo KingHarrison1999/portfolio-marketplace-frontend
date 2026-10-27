@@ -52,7 +52,10 @@
   if (!script) return;
 
   const root = script.src.replace(/js\/masthead\.js(\?.*)?$/, '');
-  const floatingSearch = !script.hasAttribute('data-no-floating-search');
+  // Header logo, used in the bar and the phone menu. To use a logo file, swap
+  // this for e.g. `<img src="${root}Images/logo.svg" alt="InSeason" />`.
+  const LOGO = 'InSeason';
+  const floatingSearch =!script.hasAttribute('data-no-floating-search');
 
   try {
     if (localStorage.getItem(THEME_KEY) === 'dark') document.body.classList.add('theme-dark');
@@ -84,7 +87,7 @@
   const markup = `
   <header class="masthead">
     <div class="bar">
-      <a href="${root}index.html" class="logo">Marketplace</a>
+      <a href="${root}index.html" class="logo">${LOGO}</a>
       <nav class="masthead-nav" aria-label="Shop by category">
         <ul class="masthead-nav-list" id="masthead-nav-list">
           <li class="masthead-nav-item"><a class="masthead-nav-link" href="${root}browse.html">Browse All</a></li>
@@ -106,7 +109,7 @@ ${toggleKnob}        </button>
   <div class="offcanvas" id="offcanvas">
     <div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
       <button class="close" aria-label="Close menu">✕</button>
-      <a href="${root}index.html" class="logo offcanvas-logo">Marketplace</a>
+      <a href="${root}index.html" class="logo offcanvas-logo">${LOGO}</a>
       <a href="${root}login.html?next=sell" class="sell-now-btn offcanvas-sell-now" data-sell-now>Sell Now</a>
       <nav class="mobile-nav" aria-label="Shop by category">
         <ul id="mobile-nav-menu"></ul>

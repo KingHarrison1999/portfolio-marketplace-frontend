@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function renderListing(listing) {
-    document.title = `${listing.title} — Marketplace`;
+    document.title = `${listing.title} — InSeason`;
     document.getElementById('breadcrumb-title').textContent = listing.title;
     document.getElementById('listing-breadcrumb').hidden = false;
 
