@@ -1523,42 +1523,23 @@ body.home > main.home-main {
   outline-offset: 3px;
 }
 
-/* Buy / Sell: two full-bleed 50/50 panels, no gap. */
+/* Buy / Sell: two full-bleed panels, no gap. Mobile first: stacked, each
+   headline and its button centred in the panel. From 1024px: side by side,
+   Buy's headline at the top of its photo, Sell's at the bottom. */
 .home-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   margin-top: 1.5rem;
 }
 
-/* A size container, so the title can be sized from the panel's own width.
-   Buy's headline sits at the top of its photo, Sell's at the bottom. Sell
-   keeps at least 6rem below its button: the floating search button (52px,
-   1.25rem off the viewport bottom) then clears it when the panel's bottom
-   edge is at the bottom of the screen. */
+/* A size container, so the title can be sized from the panel's own width. */
 .split-panel {
-  height: clamp(520px, 80vh, 860px);
+  height: 45vh;
+  min-height: 300px;
   padding: clamp(1.5rem, 4vw, 3.5rem);
   box-sizing: border-box;
+  align-items: center;
   container-type: inline-size;
-}
-
-.split-buy {
-  align-items: flex-start;
-}
-
-.split-sell {
-  align-items: flex-end;
-  padding-bottom: max(6rem, clamp(1.5rem, 4vw, 3.5rem));
-}
-
-/* The overlay darkens towards the text: down from the top on Buy, up from
-   the bottom on Sell, on top of the even .photo-tile tint. */
-.split-buy::before {
-  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 60%);
-}
-
-.split-sell::before {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 60%);
 }
 
 /* Edge to edge, so the focus ring sits inside the panel. */
@@ -1567,13 +1548,14 @@ body.home > main.home-main {
   outline-offset: -8px;
 }
 
-/* Headline with its button directly underneath, left-aligned. */
+/* Headline with its button directly underneath. */
 .split-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 1.25rem;
   width: 100%;
+  text-align: center;
 }
 
 /* Always exactly two lines (.split-line each). The size fits the longer line
@@ -1583,7 +1565,7 @@ body.home > main.home-main {
   min-width: 0;
   font-family: "Merriweather", serif;
   font-weight: 900;
-  font-size: min(3.25rem, 100cqi / 11.3);
+  font-size: min(1.9rem, 100cqi / 11.3);
   line-height: 1.12;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
@@ -1613,19 +1595,38 @@ body.home > main.home-main {
   transform: translateY(-2px);
 }
 
-@media (max-width: 1023px) {
+/* Sell keeps at least 6rem below its button: the floating search button
+   (52px, 1.25rem off the viewport bottom) then clears it when the panel's
+   bottom edge is at the bottom of the screen. The overlay darkens towards
+   the text, on top of the even .photo-tile tint. */
+@media (min-width: 1024px) {
   .home-split {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
   .split-panel {
-    height: 45vh;
-    min-height: 300px;
+    height: clamp(520px, 80vh, 860px);
+    min-height: 0;
+  }
+  .split-buy {
+    align-items: flex-start;
+  }
+  .split-sell {
+    align-items: flex-end;
+    padding-bottom: max(6rem, clamp(1.5rem, 4vw, 3.5rem));
+  }
+  .split-buy::before {
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 60%);
+  }
+  .split-sell::before {
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 60%);
   }
   .split-content {
-    gap: 1.25rem;
+    align-items: flex-start;
+    gap: 1.5rem;
+    text-align: left;
   }
   .split-title {
-    font-size: min(1.9rem, 100cqi / 11.3);
+    font-size: min(3.25rem, 100cqi / 11.3);
   }
 }
 
