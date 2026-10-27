@@ -5,8 +5,8 @@
 }
 
 .wishlist-item {
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   overflow: hidden;
   display: grid;
@@ -24,13 +24,13 @@
     padding: 0 0.75rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--t1);
   }
 
   .wishlist-item-price {
     margin: 0;
     padding: 0 0.75rem;
-    color: #6b7280;
+    color: var(--t3);
     font-size: 0.85rem;
   }
 
@@ -40,7 +40,7 @@
     background: none;
     border: none;
     padding: 0;
-    color: #6b7280;
+    color: var(--t3);
     font-size: 0.8rem;
     text-decoration: underline;
     cursor: pointer;

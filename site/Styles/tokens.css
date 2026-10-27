@@ -11,9 +11,30 @@
   --rust-800: #8f2e16;   /* light-mode hover */
   --rust-400: #e8734f;   /* dark-mode accent: needs dark text (white is 3.0:1) */
   --rust-300: #f08a6a;   /* dark-mode hover */
-  --ink-on-rust-400: #141210;
   --blue-700: #1d4ed8;   /* success on light surfaces */
   --blue-300: #93c5fd;   /* success on dark surfaces */
+
+  /* Design system: one set of names, light values here and dark values
+     (option C, pure black) on body.theme-dark, so the two modes differ only
+     in colour. Every text level passes WCAG AA on page, surface, raised and
+     footer in its mode. */
+  --page: #fafaf8; --page-rgb: 250, 250, 248;
+  --surface: #ffffff;
+  --raised: #f3f3f1;
+  --footer: #f0f0ee;
+  --t0: #000000;
+  --t1: #111111;
+  --t2: #4a4a48;
+  --t3: #6b6b68;
+  --field: #8c8c88;                     /* input borders: 3:1 on surface */
+  --line: rgba(0, 0, 0, 0.08);          /* hairlines */
+  --line-strong: rgba(0, 0, 0, 0.12);
+  --on-photo: #f2f2f0;                  /* text over photos, both modes */
+  --hero-fade: rgba(0, 0, 0, 0.45);
+  --overlay-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+  --r-ctl: 6px;                         /* buttons, inputs, chips */
+  --r-card: 12px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --accent: var(--rust-700);
   --accent-hover: var(--rust-800);
@@ -36,9 +57,32 @@
 }
 
 body.theme-dark {
+  color-scheme: dark;                   /* native checkboxes, scrollbars */
+  --page: #0a0a0a; --page-rgb: 10, 10, 10;
+  --surface: #131313;
+  --raised: #1a1a1a;
+  --footer: #050505;
+  --t0: #ffffff;
+  --t1: #f2f2f0;
+  --t2: #a3a3a0;
+  --t3: #8c8c88;
+  --field: #6a6a67;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --hero-fade: rgba(10, 10, 10, 0.85);
+  --overlay-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+
+  /* The older dark-only names the compiled CSS still reads. */
+  --dark-bg: var(--page);
+  --dark-panel: var(--surface);
+  --dark-elev: var(--raised);
+  --dark-line: var(--line-strong);
+  --dark-ink: var(--t1);
+  --dark-muted: var(--t2);
+
   --accent: var(--rust-400);
   --accent-hover: var(--rust-300);
-  --on-accent: var(--ink-on-rust-400);
+  --on-accent: #0a0a0a;
   --accent-soft: rgba(232, 115, 79, 0.15);
   --accent-soft-strong: rgba(232, 115, 79, 0.25);
 

@@ -19,7 +19,7 @@
 
 #cart-loading {
   text-align: center;
-  color: #6b7280;
+  color: var(--t3);
   padding: 4rem 1rem;
 }
 
@@ -28,7 +28,7 @@
   padding: 4rem 1rem;
 
   p {
-    color: #6b7280;
+    color: var(--t3);
     margin: 0 0 1.5rem;
   }
 }

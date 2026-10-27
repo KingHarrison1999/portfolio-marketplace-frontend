@@ -6,7 +6,7 @@ button {
   outline: none;
   color: #fff;
   cursor: pointer;
-  border-radius: 40px;
+  border-radius: var(--r-ctl);
   font-weight: 550;
   font-size: 0.85rem;
 }
@@ -19,7 +19,7 @@ button {
   background: var(--accent);
   color: var(--on-accent);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   font-weight: 700;
   font-size: 1rem;
   cursor: pointer;
@@ -54,10 +54,10 @@ button {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
-  background: white;
-  color: #0f172a;
-  border: 1px solid #d1d5db;
-  border-radius: 999px;
+  background: var(--surface);
+  color: var(--t1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
@@ -65,7 +65,7 @@ button {
   transition: all 0.2s ease;
 
   &:hover {
-    background: #f3f4f6;
+    background: var(--raised);
     border-color: #9ca3af;
   }
 
@@ -86,7 +86,7 @@ button {
   background: #dc2626;
   color: white;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   font-weight: 700;
   font-size: 1rem;
   cursor: pointer;

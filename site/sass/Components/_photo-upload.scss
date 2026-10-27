@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: white;
+  background: var(--surface);
   border: 2px dashed var(--accent);
   border-radius: var(--radius);
   color: var(--accent);
@@ -39,10 +39,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #f9fafb;
-  border: 1px dashed #d1d5db;
+  background: var(--raised);
+  border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
-  color: #9ca3af;
+  color: var(--t3);
   padding: 0.5rem;
   text-align: center;
 

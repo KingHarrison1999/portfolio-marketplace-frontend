@@ -41,7 +41,7 @@
   gap: 0.4rem;
   padding: 0.5rem 0.8rem;
   border-radius: 0.4rem;
-  color: #1f2937;
+  color: var(--t1);
   font-family: "Source Sans 3", system-ui, sans-serif;
   font-size: 0.98rem;
   font-weight: 600;
@@ -80,8 +80,8 @@
   right: 1rem;
   z-index: 200;
   padding: 1.5rem 1.75rem 1.25rem;
-  background: #fff;
-  border: 1px solid #e6e2da;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(17, 24, 39, 0.14);
   font-family: "Source Sans 3", system-ui, sans-serif;
@@ -100,7 +100,7 @@
 .masthead-dropdown-heading {
   display: inline-block;
   margin-bottom: 0.5rem;
-  color: #1f2937;
+  color: var(--t1);
   font-family: "Merriweather", serif;
   font-size: 0.95rem;
   font-weight: 700;
@@ -116,7 +116,7 @@
 .masthead-dropdown ul a {
   display: block;
   padding: 0.25rem 0;
-  color: #4b5563;
+  color: var(--t2);
   font-size: 0.92rem;
   text-decoration: none;
 }
@@ -133,7 +133,7 @@
   display: inline-block;
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid #e6e2da;
+  border-top: 1px solid var(--line-strong);
   width: 100%;
   color: var(--accent);
   font-weight: 700;
@@ -389,7 +389,7 @@ body.theme-dark .masthead-dropdown-all {
   border: 0;
   border-radius: 0.35rem;
   background: none;
-  color: #1f2937;
+  color: var(--t1);
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -402,7 +402,7 @@ body.theme-dark .masthead-dropdown-all {
 
 .offcanvas .mobile-nav .accordion-toggle i {
   font-size: 0.7rem;
-  color: #9ca3af;
+  color: var(--t3);
   transition: transform 150ms ease;
 }
 
@@ -424,7 +424,7 @@ body.theme-dark .masthead-dropdown-all {
 .offcanvas .mobile-nav ul.accordion-body {
   margin: 0 0 0.25rem 0.25rem;
   padding-left: 0.75rem;
-  border-left: 2px solid #e6e2da;
+  border-left: 2px solid var(--line-strong);
 }
 
 .offcanvas .mobile-nav ul.accordion-body[hidden] {
@@ -468,7 +468,7 @@ body.theme-dark .offcanvas .mobile-nav ul li a.accordion-all {
   height: 52px;
   padding: 0 1.4rem 0 1.15rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   background: var(--accent);
   color: var(--on-accent);
   font-family: "Source Sans 3", system-ui, sans-serif;
@@ -519,10 +519,10 @@ body.theme-dark .floating-search-btn:focus-visible {
   z-index: 950;
   width: min(380px, calc(100vw - 2.5rem));
   padding: 1.1rem 1.25rem 1.25rem;
-  background: #fff;
-  color: #1f2937;
-  border: 1px solid #e6e2da;
-  border-radius: 14px;
+  background: var(--surface);
+  color: var(--t1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
   box-shadow: 0 20px 50px rgba(17, 24, 39, 0.22);
   font-family: "Source Sans 3", system-ui, sans-serif;
 }
@@ -607,10 +607,10 @@ body.theme-dark .search-panel-clear {
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid #e6e2da;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: #fff;
-  color: #1f2937;
+  background: var(--surface);
+  color: var(--t1);
   font-size: 1rem;
   cursor: pointer;
   transition: border-color 150ms ease, color 150ms ease;
@@ -640,10 +640,10 @@ body.theme-dark .search-panel-clear {
   width: 100%;
   box-sizing: border-box;
   padding: 0.65rem 0.9rem;
-  border: 1px solid #d6d1c7;
-  border-radius: 999px;
-  background: #fff;
-  color: #1f2937;
+  border: 1px solid var(--field);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--t1);
   font: inherit;
   font-weight: 400;
   font-size: 1rem;
@@ -658,7 +658,7 @@ body.theme-dark .search-panel-clear {
 .search-panel-submit {
   height: 46px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   background: var(--accent);
   color: var(--on-accent);
   font-family: inherit;

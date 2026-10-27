@@ -11,7 +11,7 @@
 .breadcrumb {
   margin-bottom: 1.25rem;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--t3);
 
   &[hidden] {
     display: none;
@@ -40,7 +40,7 @@
 
   li + li::before {
     content: "›";
-    color: #9ca3af;
+    color: var(--t3);
   }
 
   a {
@@ -54,7 +54,7 @@
   }
 
   [aria-current="page"] {
-    color: #1f2937;
+    color: var(--t1);
     overflow-wrap: anywhere;
   }
 }
@@ -102,17 +102,17 @@
 .product-description {
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #e6e2da;
+  border-top: 1px solid var(--line-strong);
 
   h2 {
     margin: 0 0 0.75rem;
     font-size: 1.3rem;
-    color: #1f2937;
+    color: var(--t1);
   }
 
   p {
     margin: 0;
-    color: #374151;
+    color: var(--t2);
     font-size: 1.05rem;
     line-height: 1.65;
     overflow-wrap: anywhere;
@@ -125,8 +125,8 @@
   gap: 0.6rem 1.5rem;
   margin: 1.5rem 0 0;
   padding: 1rem 1.25rem;
-  background: #fff;
-  border: 1px solid #e6e2da;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
 
   &[hidden] {
@@ -135,12 +135,12 @@
 
   dt {
     font-weight: 700;
-    color: #1f2937;
+    color: var(--t1);
   }
 
   dd {
     margin: 0;
-    color: #374151;
+    color: var(--t2);
 
     a {
       color: var(--accent);
@@ -164,13 +164,13 @@
   h2 {
     margin: 0 0 1rem;
     font-size: 1.4rem;
-    color: #1f2937;
+    color: var(--t1);
   }
 }
 
 #listing-loading {
   text-align: center;
-  color: #6b7280;
+  color: var(--t3);
   padding: 4rem 1rem;
 }
 
@@ -183,7 +183,7 @@
   }
 
   p {
-    color: #6b7280;
+    color: var(--t3);
     margin-bottom: 1.5rem;
   }
 }

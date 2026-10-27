@@ -5,8 +5,8 @@
 }
 
 .cart-item {
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   padding: 1.25rem;
 }
@@ -17,7 +17,7 @@
   gap: 0.6rem;
   padding-bottom: 1rem;
   margin-bottom: 1rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--line-strong);
 
   .cart-item-seller-avatar {
     width: 32px;
@@ -30,12 +30,12 @@
   .cart-item-seller-name {
     font-weight: 600;
     font-size: 0.9rem;
-    color: #0f172a;
+    color: var(--t1);
   }
 
   .cart-item-seller-meta {
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--t3);
   }
 }
 
@@ -56,7 +56,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #9ca3af;
+    color: var(--t3);
     font-size: 1.75rem;
   }
 }
@@ -70,13 +70,13 @@
   margin: 0 0 0.4rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--t1);
 }
 
 .cart-item-price {
   margin: 0 0 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--t1);
 }
 
 .cart-item-controls {
@@ -89,8 +89,8 @@
 .cart-item-qty {
   display: flex;
   align-items: center;
-  border: 1px solid #d1d5db;
-  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
   overflow: hidden;
 
   .cart-item-qty-btn {
@@ -101,15 +101,15 @@
     align-items: center;
     justify-content: center;
     border: none;
-    background: white;
-    color: #0f172a;
+    background: var(--surface);
+    color: var(--t1);
     font-size: 1rem;
     line-height: 1;
     cursor: pointer;
     transition: background 0.2s ease;
 
     &:hover {
-      background: #f3f4f6;
+      background: var(--raised);
     }
   }
 
@@ -118,7 +118,7 @@
     text-align: center;
     font-weight: 600;
     font-size: 0.9rem;
-    color: #0f172a;
+    color: var(--t1);
   }
 }
 
@@ -127,7 +127,7 @@
   border: none;
   padding: 0;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--t3);
   text-decoration: underline;
   cursor: pointer;
 

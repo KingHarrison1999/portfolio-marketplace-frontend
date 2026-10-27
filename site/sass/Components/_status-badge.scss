@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -19,7 +19,7 @@
 
 .status-badge-archived {
   background: #e5e7eb;
-  color: #4b5563;
+  color: var(--t2);
 }
 
 .status-badge-sold {
@@ -29,7 +29,7 @@
 
 .status-badge-removed {
   background: #e5e7eb;
-  color: #4b5563;
+  color: var(--t2);
 }
 
 // Order-status variants (buyer order history) — a different status vocabulary

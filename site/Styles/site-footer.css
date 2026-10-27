@@ -240,7 +240,7 @@ body > main.container {
   flex: 1;
   min-width: 0;
   border: 1px solid #333;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   padding: 0.65rem 1rem;
   background: #1a1a1a;
   color: #fff;
@@ -259,7 +259,7 @@ body > main.container {
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter button {
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   background: var(--accent);
   color: var(--on-accent);
   padding: 0.65rem 1.1rem;

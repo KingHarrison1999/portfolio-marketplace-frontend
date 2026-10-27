@@ -35,10 +35,10 @@
     overscroll-behavior: contain;
     box-sizing: border-box;
     padding: 0.75rem;
-    background: #fff;
-    border: 1px solid #e6e2da;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
     border-radius: 0.5rem;
-    color: #1f2937;
+    color: var(--t1);
   }
 }
 
@@ -49,12 +49,6 @@
   font-size: 1.17em;
   font-weight: 700;
   line-height: 1.3;
-}
-
-body.theme-dark .shop.shop-page .shop-sidebar {
-  background: #1c1a17;
-  border-color: #2e2a24;
-  color: #e8e8e8;
 }
 
 /* ---------- Grid columns ---------- */
@@ -91,9 +85,9 @@ body.theme-dark .shop.shop-page .shop-sidebar {
   min-width: 0;
   margin: 0;
   padding: 16px;
-  background: #fff;
-  color: #1f2937;
-  border: 1px solid #e6e2da;
+  background: var(--surface);
+  color: var(--t1);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   transition: transform var(--hover-slow) var(--hover-ease), border-color var(--hover-fast) var(--hover-ease);
@@ -102,7 +96,7 @@ body.theme-dark .shop.shop-page .shop-sidebar {
 /* The deeper hover shadow is .product::before (_product-card.scss), faded in. */
 .shop-grid > .product:hover {
   transform: translateY(-5px);
-  border-color: #e6e2da;
+  border-color: var(--line-strong);
 }
 
 /* The gap under the photo is on its wrapper, which clips the hover zoom. */
@@ -131,14 +125,9 @@ body.theme-dark .shop.shop-page .shop-sidebar {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f3f4f6;
-  color: #9ca3af;
+  background: var(--raised);
+  color: var(--t3);
   font-size: 2rem;
-}
-
-body.theme-dark .shop-grid > .product .product-image-placeholder {
-  background: #242019;
-  color: #a8a29b;
 }
 
 .shop-grid > .product h3 {
@@ -146,7 +135,7 @@ body.theme-dark .shop-grid > .product .product-image-placeholder {
   width: 100%;
   margin: 0 0 8px;
   padding: 0;
-  color: #1f2937;
+  color: var(--t1);
   font-family: "Merriweather", serif;
   font-size: 1.15rem;
   font-weight: 700;
@@ -160,7 +149,7 @@ body.theme-dark .shop-grid > .product .product-image-placeholder {
   width: 100%;
   margin: 0 0 16px;
   padding: 0;
-  color: #6b7280;
+  color: var(--t3);
   font-family: "Source Sans 3", sans-serif;
   font-size: 0.9rem;
   line-height: normal;
@@ -241,15 +230,9 @@ body.theme-dark .shop-grid > .product .product-image-placeholder {
   grid-column: 1 / -1;
   margin: 0;
   padding: 3rem 1rem;
-  color: #6b7280;
+  color: var(--t3);
   font-size: 1rem;
   text-align: center;
-}
-
-body.theme-dark .shop-grid > .results-empty,
-body.theme-dark .shop-grid > .results-loading,
-body.theme-dark .shop-grid > .carousel-loading {
-  color: #a8a29b;
 }
 
 /* Text links in those messages ("Browse all listings", "Browse All"):
@@ -264,21 +247,13 @@ body.theme-dark .shop-grid > .carousel-loading {
 }
 
 .shop-grid > .results-empty a:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .shop-grid > .results-empty a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 2px;
-}
-
-body.theme-dark .shop-grid > .results-empty a {
-  color: var(--accent);
-}
-
-body.theme-dark .shop-grid > .results-empty a:hover {
-  color: var(--accent-hover);
 }
 
 /* ---------- Loading skeletons ----------
@@ -307,7 +282,7 @@ body.theme-dark .shop-grid > .results-empty a:hover {
 .slide-skeleton {
   display: block;
   border-radius: 6px;
-  background: #ece8e1;
+  background: var(--raised);
   animation: skeleton-pulse 1.1s ease-in-out infinite alternate;
 }
 

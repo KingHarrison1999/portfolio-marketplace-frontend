@@ -10,8 +10,8 @@
 .form-shell-card {
   width: 100%;
   max-width: 420px;
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   box-shadow: none;
   padding: 2rem;
@@ -22,8 +22,8 @@
 // stacked fields living inline in a normal page layout (e.g. create/edit
 // listing) rather than as a standalone centered card.
 .form-section {
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   box-shadow: none;
   padding: 2rem;
@@ -31,12 +31,12 @@
 
   h2 {
     margin: 0 0 0.35rem;
-    color: #0f172a;
+    color: var(--t1);
   }
 
   > p {
     margin: 0 0 1.25rem;
-    color: #6b7280;
+    color: var(--t3);
     font-size: 0.9rem;
   }
 }
@@ -66,12 +66,12 @@
     margin: 0 0 0.5rem;
     font-size: 1.5rem;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--t1);
   }
 
   p {
     margin: 0;
-    color: #6b7280;
+    color: var(--t3);
     font-size: 0.9rem;
   }
 }
@@ -81,20 +81,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background: #f3f4f6;
+  background: var(--raised);
   border-radius: var(--radius);
   padding: 0.85rem 1rem;
   margin-bottom: 1.5rem;
   font-weight: 600;
   font-size: 0.9rem;
-  color: #0f172a;
+  color: var(--t1);
 }
 
 .form-divider {
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: #9ca3af;
+  color: var(--t3);
   font-size: 0.85rem;
 
   &::before,
@@ -163,7 +163,7 @@
   label {
     font-weight: 600;
     font-size: 0.85rem;
-    color: #0f172a;
+    color: var(--t1);
   }
 
   .form-field-required {
@@ -172,18 +172,18 @@
 
   .form-field-optional {
     font-weight: 400;
-    color: #6b7280;
+    color: var(--t3);
   }
 
   input,
   select,
   textarea {
     padding: 0.75rem;
-    border: 2px solid #d1d5db;
+    border: 2px solid var(--line-strong);
     border-radius: 0.5rem;
     font-size: 0.95rem;
     font-family: inherit;
-    background: white;
+    background: var(--surface);
     transition: border-color 0.2s ease;
 
     &:focus {
@@ -192,8 +192,8 @@
     }
 
     &:disabled {
-      background: #f3f4f6;
-      color: #6b7280;
+      background: var(--raised);
+      color: var(--t3);
       cursor: not-allowed;
     }
   }
@@ -206,7 +206,7 @@
   .form-field-hint {
     margin: 0;
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--t3);
   }
 }
 
@@ -224,7 +224,7 @@
     margin-bottom: 0.4rem;
     font-weight: 600;
     font-size: 0.85rem;
-    color: #0f172a;
+    color: var(--t1);
   }
 
   .form-field-check-options {
@@ -263,11 +263,11 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 2px solid #d1d5db;
+  border: 2px solid var(--line-strong);
   border-radius: 0.5rem;
   max-height: 220px;
   overflow-y: auto;
-  background: white;
+  background: var(--surface);
 
   &[hidden] {
     display: none;
@@ -284,7 +284,7 @@
   .owner-search-empty {
     padding: 0.6rem 0.75rem;
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--t3);
   }
 
   button {
@@ -297,7 +297,7 @@
     cursor: pointer;
 
     &:hover {
-      background: #f3f4f6;
+      background: var(--raised);
     }
   }
 }

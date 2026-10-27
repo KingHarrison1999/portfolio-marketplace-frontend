@@ -13,13 +13,13 @@
 .results-loading {
   grid-column: 1 / -1;
   text-align: center;
-  color: #6b7280;
+  color: var(--t3);
   padding: 3rem 1rem;
 }
 
 .filter-empty-note {
   margin: 0;
   padding: 0.5rem 1.5rem;
-  color: #6b7280;
+  color: var(--t3);
   font-size: 0.85rem;
 }

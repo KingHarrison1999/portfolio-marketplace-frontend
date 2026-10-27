@@ -40,8 +40,8 @@
   }
 
   .filters {
-    background: white;
-    border-radius: 1rem;
+    background: var(--surface);
+    border-radius: var(--r-card);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     width: 100%;
     max-width: 440px;
@@ -49,7 +49,7 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--line-strong);
     padding: 0;
     animation: slideIn 0.3s ease-out;
 
@@ -58,14 +58,14 @@
       justify-content: space-between;
       align-items: center;
       padding: 1.75rem 1.5rem;
-      border-bottom: 2px solid #e5e7eb;
+      border-bottom: 2px solid var(--line-strong);
       background: linear-gradient(to bottom, #f9fafb, white);
 
       h3 {
         margin: 0;
         font-size: 1.35rem;
         font-weight: 700;
-        color: #0f172a;
+        color: var(--t1);
         letter-spacing: -0.02em;
       }
 
@@ -79,7 +79,7 @@
         justify-content: center;
         border-radius: 50%;
         cursor: pointer;
-        color: #6b7280;
+        color: var(--t3);
         transition: all 0.2s ease;
 
         i {
@@ -87,8 +87,8 @@
         }
 
         &:hover {
-          background: #f3f4f6;
-          color: #0f172a;
+          background: var(--raised);
+          color: var(--t1);
           transform: rotate(90deg);
         }
       }
@@ -98,7 +98,7 @@
       padding: 1.5rem 1.5rem 0.75rem;
       font-weight: 700;
       font-size: 0.95rem;
-      color: #0f172a;
+      color: var(--t1);
       display: block;
       margin-bottom: 0.75rem;
       text-transform: uppercase;
@@ -165,7 +165,7 @@
         font-weight: 700;
         font-size: 0.95rem;
         margin-bottom: 0.75rem;
-        color: #0f172a;
+        color: var(--t1);
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
@@ -180,8 +180,8 @@
         padding: 0.75rem 1rem;
         border-radius: 0.5rem;
         transition: all 0.2s ease;
-        border: 1px solid #e5e7eb;
-        background: white;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
 
         input[type="checkbox"] {
           width: 20px;
@@ -213,7 +213,7 @@
         display: grid;
         gap: 0.5rem;
         padding-left: 1.25rem;
-        border-left: 2px solid #e5e7eb;
+        border-left: 2px solid var(--line-strong);
         margin-left: 0.5rem;
 
         label {
@@ -228,14 +228,14 @@
       gap: 0.75rem;
       margin-top: 1.5rem;
       padding: 1.5rem;
-      border-top: 2px solid #e5e7eb;
-      background: #f9fafb;
+      border-top: 2px solid var(--line-strong);
+      background: var(--raised);
 
       .btn-apply,
       .btn-reset {
         flex: 1;
         padding: 0.75rem 1rem;
-        border-radius: 999px;
+        border-radius: var(--r-ctl);
         font-weight: 600;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -259,15 +259,15 @@
       }
 
       .btn-reset {
-        background: white;
-        color: #0f172a;
-        border: 2px solid #d1d5db;
+        background: var(--surface);
+        color: var(--t1);
+        border: 2px solid var(--line-strong);
         font-size: 1rem;
 
         &:hover {
-          background: white;
+          background: var(--surface);
           border-color: #9ca3af;
-          color: #374151;
+          color: var(--t2);
         }
       }
     }

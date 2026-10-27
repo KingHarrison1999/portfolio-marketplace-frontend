@@ -1,7 +1,7 @@
 .toolbar {
   select,
   input {
-    border-radius: 999px;
+    border-radius: var(--r-ctl);
     border: 1px solid #cbd5f5;
     padding: 0.45rem 0.75rem;
   }
@@ -12,8 +12,8 @@
   gap: 1rem;
   align-items: center;
   justify-content: space-between;
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 0.75rem;
   padding: 0.5rem 0.75rem;
   margin-bottom: 0.75rem;
@@ -30,7 +30,7 @@
     align-items: center;
 
     input {
-      border: 1px solid #d1d5db;
+      border: 1px solid var(--line-strong);
       border-radius: 0.5rem;
       padding: 0.5rem 0.6rem;
       box-sizing: border-box;

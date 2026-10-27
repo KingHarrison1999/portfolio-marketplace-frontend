@@ -2,8 +2,8 @@
   position: relative;
   top: 0;
   z-index: 30;
-  background: white;
-  border-bottom: 1px solid #d1d5db;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
   overflow: visible;
 
   .brand-row {
@@ -32,9 +32,9 @@
 
     .hamburger {
       display: none;
-      background: white;
-      color: #374151;
-      border: 1px solid #d1d5db;
+      background: var(--surface);
+      color: var(--t2);
+      border: 1px solid var(--line-strong);
       border-radius: 0.5rem;
       padding: 0.4rem 0.55rem;
       flex-direction: column;
@@ -79,7 +79,7 @@
       gap: 1rem;
 
       .header-link {
-        color: #374151;
+        color: var(--t2);
         text-decoration: none;
         font-weight: 600;
         font-size: 0.85rem;
@@ -92,7 +92,7 @@
 
       .header-icon-link {
         display: inline-flex;
-        color: #374151;
+        color: var(--t2);
         font-size: 1.1rem;
         text-decoration: none;
 
@@ -102,10 +102,10 @@
       }
 
       .mode-toggle {
-        border: 1px solid #d1d5db;
-        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r-ctl);
         padding: 0.4rem 0.6rem;
-        background: white;
+        background: var(--surface);
         cursor: pointer;
         position: relative;
         width: 60px;
@@ -179,7 +179,7 @@
       padding: 2rem 1rem;
       text-align: center;
       background: rgba(255, 255, 255, 0.9);
-      border-radius: 1.25rem;
+      border-radius: var(--r-card);
       box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
       backdrop-filter: blur(8px);
 
@@ -190,17 +190,17 @@
 
       p {
         margin: 0 0 1.25rem;
-        color: #6b7280;
+        color: var(--t3);
       }
 
       .search.large {
         display: inline-flex;
         gap: 0.5rem;
         width: min(780px, 95%);
-        background: white;
+        background: var(--surface);
         padding: 0.5rem;
-        border: 1px solid #d1d5db;
-        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--r-ctl);
         box-sizing: border-box;
 
         input {
@@ -218,7 +218,7 @@
           color: var(--on-accent);
           border: 0;
           padding: 0.75rem 1.25rem;
-          border-radius: 999px;
+          border-radius: var(--r-ctl);
           font-weight: 700;
           flex-shrink: 0;
           white-space: nowrap;
@@ -272,11 +272,11 @@
 
         .ad {
           font-size: 0.9rem;
-          background: white;
-          border: 1px dashed #d1d5db;
+          background: var(--surface);
+          border: 1px dashed var(--line-strong);
           padding: 0.5rem 0.75rem;
           border-radius: 0.5rem;
-          color: #6b7280;
+          color: var(--t3);
           display: inline-flex;
 
           img {

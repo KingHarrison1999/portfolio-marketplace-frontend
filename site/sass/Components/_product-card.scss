@@ -93,8 +93,8 @@
   }
 
   .product {
-    background: #fff;
-    border: 1px solid #e6e2da;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
     border-radius: 12px;
     padding: 16px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
@@ -133,8 +133,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f3f4f6;
-      color: #9ca3af;
+      background: var(--raised);
+      color: var(--t3);
       font-size: 2rem;
     }
 
@@ -143,7 +143,7 @@
       font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.3;
-      color: #1f2937;
+      color: var(--t1);
       margin: 0 0 8px;
       overflow-wrap: anywhere;
 
@@ -161,7 +161,7 @@
     }
 
     .meta {
-      color: #6b7280;
+      color: var(--t3);
       font-size: 0.9rem;
       margin: 0 0 16px;
     }
@@ -210,8 +210,8 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #1f2937;
+  background: var(--surface);
+  color: var(--t1);
   font-size: 15px;
   line-height: 1;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);

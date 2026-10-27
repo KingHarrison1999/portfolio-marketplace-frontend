@@ -9,7 +9,7 @@
 
 .shop-filters {
   font-family: "Source Sans 3", system-ui, sans-serif;
-  color: #1f2937;
+  color: var(--t1);
 }
 
 .shop-filters .sf-group {
@@ -17,7 +17,7 @@
   margin: 1rem 0 0;
   padding: 1rem 0 0;
   border: 0;
-  border-top: 1px solid #e6e2da;
+  border-top: 1px solid var(--line-strong);
 }
 
 .shop-filters .sf-group:first-child {
@@ -41,7 +41,7 @@
 
 .shop-filters .sf-note {
   margin: 0;
-  color: #6b7280;
+  color: var(--t3);
   font-size: 0.85rem;
 }
 
@@ -57,7 +57,7 @@
 .shop-filters .sf-branch {
   margin: 0 0 0.15rem 0.6rem;
   padding-left: 0.6rem;
-  border-left: 2px solid #e6e2da;
+  border-left: 2px solid var(--line-strong);
 }
 
 .shop-filters .sf-branch[hidden] {
@@ -127,7 +127,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: #6b7280;
+  color: var(--t3);
   font-size: 0.7rem;
   cursor: pointer;
   transition: background 150ms ease, color 150ms ease;
@@ -167,7 +167,7 @@
   margin: 0;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--t3);
   cursor: default;
 }
 
@@ -176,9 +176,9 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0 0.6rem;
-  border: 1px solid #d6d1c7;
-  border-radius: 999px;
-  background: #fff;
+  border: 1px solid var(--field);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
   transition: border-color 150ms ease;
 }
 
@@ -193,7 +193,7 @@
 }
 
 .shop-filters .sf-currency {
-  color: #6b7280;
+  color: var(--t3);
   font-weight: 600;
 }
 
@@ -203,7 +203,7 @@
   padding: 0.5rem 0;
   border: 0;
   background: transparent;
-  color: #1f2937;
+  color: var(--t1);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 400;
@@ -213,7 +213,7 @@
 
 .shop-filters .sf-price-sep {
   padding-bottom: 0.55rem;
-  color: #6b7280;
+  color: var(--t3);
   font-size: 0.85rem;
 }
 
@@ -232,9 +232,9 @@
   justify-content: center;
   margin: 0;
   padding: 0.4rem 0.9rem;
-  border: 1px solid #e6e2da;
-  border-radius: 999px;
-  color: #1f2937;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
+  color: var(--t1);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -265,69 +265,14 @@
   outline-offset: 2px;
 }
 
-/* ---- Dark ---- */
-
-body.theme-dark .shop-filters {
-  color: #e8e8e8;
-}
-
-body.theme-dark .shop-filters .sf-group {
-  border-top-color: #2e2a24;
-}
-
-body.theme-dark .shop-filters .sf-note,
-body.theme-dark .shop-filters .sf-price-field,
-body.theme-dark .shop-filters .sf-currency,
-body.theme-dark .shop-filters .sf-price-sep,
-body.theme-dark .shop-filters .sf-expand {
-  color: #a8a29b;
-}
-
-body.theme-dark .shop-filters .sf-branch {
-  border-left-color: #2e2a24;
-}
-
-body.theme-dark .shop-filters .sf-check:hover,
-body.theme-dark .shop-filters .sf-expand:hover {
-  background: #242019;
-  color: var(--accent);
-}
-
-body.theme-dark .shop-filters .sf-price-input {
-  background: #141210;
-  border-color: #3a352d;
-}
-
-body.theme-dark .shop-filters .sf-price-input input {
-  color: #e8e8e8;
-}
-
-body.theme-dark .shop-filters .sf-chip {
-  border-color: #3a352d;
-  color: #e8e8e8;
-}
-
-body.theme-dark .shop-filters .sf-chip:hover {
-  border-color: var(--accent);
-}
-
-body.theme-dark .shop-filters .sf-chip:has(input:checked) {
-  background: var(--accent-hover);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
 /* Inside the search panel: a divider between the search fields and the
    filters. */
 .search-panel-filters .shop-filters {
   padding-top: 0.25rem;
-  border-top: 1px solid #e6e2da;
+  border-top: 1px solid var(--line-strong);
 }
 
 .search-panel-filters .shop-filters .sf-group:first-child {
   padding-top: 0.75rem;
 }
 
-body.theme-dark .search-panel-filters .shop-filters {
-  border-top-color: #2e2a24;
-}

@@ -24,32 +24,32 @@
   }
 
   p {
-    color: #6b7280;
+    color: var(--t3);
     margin: 0 0 0.5rem;
   }
 
   .order-confirmation-number {
     font-weight: 700;
-    color: #0f172a;
+    color: var(--t1);
   }
 }
 
 .order-confirmation-delivery,
 .order-confirmation-address {
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   padding: 1.25rem 1.5rem;
 
   h2 {
     margin: 0 0 0.5rem;
     font-size: 1rem;
-    color: #0f172a;
+    color: var(--t1);
   }
 
   p {
     margin: 0;
-    color: #6b7280;
+    color: var(--t3);
   }
 }
 
@@ -60,7 +60,7 @@
 
 #confirmation-loading {
   text-align: center;
-  color: #6b7280;
+  color: var(--t3);
   padding: 4rem 1rem;
 }
 
@@ -79,6 +79,6 @@
   .order-confirmation-id {
     font-weight: 400;
     font-size: 0.9rem;
-    color: #6b7280;
+    color: var(--t3);
   }
 }

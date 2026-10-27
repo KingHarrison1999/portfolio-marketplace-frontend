@@ -35,8 +35,8 @@ article,
 // (recently-added carousel, reputable-sellers) in a card-like surface.
 .band {
   margin-top: 1.25rem;
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 0.75rem;
   padding: 0.75rem;
 }

@@ -17,10 +17,10 @@
   gap: 0.5rem;
   min-width: 170px;
   border: 1px solid #cbd5f5;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   padding: 0.45rem 0.75rem;
-  background: white;
-  color: #1f2937;
+  background: var(--surface);
+  color: var(--t1);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -37,7 +37,7 @@
 
 .custom-select-caret {
   font-size: 0.7rem;
-  color: #6b7280;
+  color: var(--t3);
   transition: transform 150ms ease;
 }
 
@@ -54,8 +54,8 @@
   margin: 0;
   padding: 0.25rem;
   list-style: none;
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: 0.5rem;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
@@ -64,7 +64,7 @@
   padding: 0.45rem 0.6rem;
   border-radius: 0.35rem;
   font-size: 0.95rem;
-  color: #1f2937;
+  color: var(--t1);
   cursor: pointer;
 
   &:hover,
