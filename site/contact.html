@@ -33,15 +33,15 @@
       <form class="form-shell-fields" id="contact-form">
         <div class="form-field">
           <label for="name">Name</label>
-          <input type="text" id="name" placeholder="Enter your name" />
+          <input type="text" id="name" placeholder="Enter your name" autocomplete="name" maxlength="100" required />
         </div>
         <div class="form-field">
           <label for="email">Email</label>
-          <input type="email" id="email" placeholder="Enter your email address" />
+          <input type="email" id="email" placeholder="Enter your email address" autocomplete="email" maxlength="254" required />
         </div>
         <div class="form-field">
           <label for="message">Message</label>
-          <textarea id="message" placeholder="How can we help?"></textarea>
+          <textarea id="message" placeholder="How can we help?" maxlength="5000" required></textarea>
         </div>
         <button type="submit" class="btn-primary" id="contact-submit-btn">Send message</button>
         <div id="contact-form-message" class="form-message" role="status"></div>
