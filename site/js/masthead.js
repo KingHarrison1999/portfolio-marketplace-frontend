@@ -347,16 +347,19 @@ ${toggleKnob}        </button>
     return a.name.localeCompare(b.name);
   }
 
-  // GET /api/categories as a tree: top-level categories in API order, and
-  // each category's children in display order. Rejects if the request fails
-  // or is empty.
+  // GET /api/categories as a tree. Rejects if the request fails or is empty.
   async function fetchCategoryTree() {
     if (!window.MarketplaceAuth) throw new Error('js/auth.js not loaded');
     const res = await window.MarketplaceAuth.fetchWithAuth('/api/categories');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const categories = (await res.json()).categories || [];
     if (categories.length === 0) throw new Error('no categories');
+    return buildCategoryTree(categories);
+  }
 
+  // Category rows as a tree: top-level categories in the given order, and
+  // each category's children in display order.
+  function buildCategoryTree(categories) {
     const byId = new Map(categories.map((cat) => [cat.id, cat]));
     const childrenByParent = new Map();
     for (const cat of categories) {
@@ -827,17 +830,74 @@ ${toggleKnob}        </button>
   }
 
   // Shown when GET /api/categories fails (backend down, or a local dev
-  // origin the production CORS allow-list rejects), so the nav never
-  // collapses to just "Browse All". Ids are the live top-level rows.
-  // shortcut: top level only, no dropdowns; update if top-level categories change.
-  const FALLBACK_TREE = {
-    topLevel: [
-      { id: 'e32f0f79-47b0-4d94-a8fa-d532f3ac7190', name: 'Men', slug: 'men', parent_id: null },
-      { id: '860eb4d2-a873-4ec4-8c40-a05705170e2d', name: 'Women', slug: 'women', parent_id: null },
-    ],
-    children: () => [],
-    subtreeIds: (cat) => [cat.id],
-  };
+  // origin the production CORS allow-list rejects), so the nav keeps its
+  // dropdowns. A snapshot of the live rows as [id, name, slug, parent_id].
+  // shortcut: snapshot taken 2026-10-28; refresh it when categories change.
+  const FALLBACK_CATEGORIES = [
+    ['2afba1fe-9efd-4834-b8df-e24052b761d3', 'Accessories', 'women-accessories', '860eb4d2-a873-4ec4-8c40-a05705170e2d'],
+    ['f07d7da3-5113-40dc-a418-73bc0ff11e10', 'Accessories', 'men-accessories', 'e32f0f79-47b0-4d94-a8fa-d532f3ac7190'],
+    ['bdcb78be-022f-4464-a6bf-02fb7cdef93c', 'Backpacks', 'men-bags-backpacks', 'a537d48b-7e1a-421b-8023-2c8f09903193'],
+    ['e151dc39-0148-448e-829b-737b6580ccf6', 'Backpacks', 'women-bags-backpacks', 'a94ece36-dddf-4fc6-87ae-1fb6095cbb6e'],
+    ['a537d48b-7e1a-421b-8023-2c8f09903193', 'Bags', 'men-bags', 'e32f0f79-47b0-4d94-a8fa-d532f3ac7190'],
+    ['a94ece36-dddf-4fc6-87ae-1fb6095cbb6e', 'Bags', 'women-bags', '860eb4d2-a873-4ec4-8c40-a05705170e2d'],
+    ['ef05a100-6cd0-4940-9600-82cc4e716402', 'Belt Bags', 'men-bags-belt-bags', 'a537d48b-7e1a-421b-8023-2c8f09903193'],
+    ['a9a99650-726c-49d9-bc3b-8f3aa41582a4', 'Belt Bags', 'women-bags-belt-bags', 'a94ece36-dddf-4fc6-87ae-1fb6095cbb6e'],
+    ['0054b8cf-3a75-491f-b4c3-ca3e9e45cd0f', 'Belts', 'men-accessories-belts', 'f07d7da3-5113-40dc-a418-73bc0ff11e10'],
+    ['0a6e6362-33fb-4f9e-8c57-e7fc7de79e3a', 'Belts', 'women-accessories-belts', '2afba1fe-9efd-4834-b8df-e24052b761d3'],
+    ['cf9aeda3-2c89-4253-b01e-06f436feae01', 'Blouses & Tops', 'women-clothing-blouses-and-tops', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['b4ca7cdb-d48c-4f95-8c2b-2950a9c6d7be', 'Boots', 'men-shoes-boots', '3849f53d-8a21-4646-8099-de48bb6d9540'],
+    ['fd6cd2f6-b71f-444b-87e8-b7713eee4220', 'Boots', 'women-shoes-boots', '92ef3f52-fa83-479f-9ebc-fe2357cc9fe8'],
+    ['3b8b2ff8-3659-49fd-84b8-ea6875af7830', 'Clothing', 'women-clothing', '860eb4d2-a873-4ec4-8c40-a05705170e2d'],
+    ['9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4', 'Clothing', 'men-clothing', 'e32f0f79-47b0-4d94-a8fa-d532f3ac7190'],
+    ['8b40f266-e2b4-4127-90ad-0e71fa7edc97', 'Dress Shoes', 'men-shoes-dress-shoes', '3849f53d-8a21-4646-8099-de48bb6d9540'],
+    ['94109411-6634-4523-a210-4a8d12cf4808', 'Dress Shoes', 'women-shoes-dress-shoes', '92ef3f52-fa83-479f-9ebc-fe2357cc9fe8'],
+    ['816cc387-d2c8-49a0-836c-af1938796c63', 'Dresses', 'women-clothing-dresses', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['0dc59340-ac3b-49bc-9363-3547fb65b01e', 'Gloves & Scarves', 'men-accessories-gloves-and-scarves', 'f07d7da3-5113-40dc-a418-73bc0ff11e10'],
+    ['cc1eda20-6a90-433e-b391-9089a301427f', 'Gloves & Scarves', 'women-accessories-gloves-and-scarves', '2afba1fe-9efd-4834-b8df-e24052b761d3'],
+    ['be7e65ee-46e6-4762-85e8-7251fc62ebe6', 'Hats', 'women-accessories-hats', '2afba1fe-9efd-4834-b8df-e24052b761d3'],
+    ['3f30b89b-79dc-4eb9-8178-0772a7f21716', 'Hats', 'men-accessories-hats', 'f07d7da3-5113-40dc-a418-73bc0ff11e10'],
+    ['f2148f15-3b04-40e6-803d-4e995baed56a', 'Hoodies & Jumpers', 'men-clothing-hoodies-and-jumpers', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['2fd6690f-a934-4e1e-a559-bb9b40b9e1d6', 'Hoodies & Jumpers', 'women-clothing-hoodies-and-jumpers', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['8eb33b3a-35ab-4785-bfbe-6b15df65eb1a', 'Jackets & Coats', 'women-clothing-jackets-and-coats', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['b513cec7-683c-47a0-add0-58480361324f', 'Jackets & Coats', 'men-clothing-jackets-and-coats', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['415392db-7d17-4cb1-8daf-7470b1e927a8', 'Jeans & Trousers', 'men-clothing-jeans-and-trousers', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['c5411a24-a26b-407b-a443-60ecf8e361c6', 'Jeans & Trousers', 'women-clothing-jeans-and-trousers', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['b96a71b5-ec44-4765-a29b-e11963713b31', 'Jewellery', 'women-accessories-jewellery', '2afba1fe-9efd-4834-b8df-e24052b761d3'],
+    ['3328bc1a-859e-4ad0-bff0-18661e33aec0', 'Jewellery', 'men-accessories-jewellery', 'f07d7da3-5113-40dc-a418-73bc0ff11e10'],
+    ['f1d24c72-bd3f-4350-84d9-1540ca45db04', 'Knitwear', 'women-clothing-knitwear', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['d014412c-bced-4f3e-8194-2cc2bb8ac9fa', 'Knitwear', 'men-clothing-knitwear', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['1668e33c-7bfc-465e-950e-40dcc1f45eeb', 'Loafers', 'women-shoes-loafers', '92ef3f52-fa83-479f-9ebc-fe2357cc9fe8'],
+    ['6ae9928f-ea68-4256-bc2c-b815bd38601c', 'Loafers', 'men-shoes-loafers', '3849f53d-8a21-4646-8099-de48bb6d9540'],
+    ['e32f0f79-47b0-4d94-a8fa-d532f3ac7190', 'Men', 'men', null],
+    ['97c28f9b-96c5-4ab2-b162-8fcc975db59f', 'Other', 'men-clothing-other', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['05068fbc-ee61-4c95-9ed7-731318bf79ca', 'Other', 'men-accessories-other', 'f07d7da3-5113-40dc-a418-73bc0ff11e10'],
+    ['7c3aae42-a8a3-48dc-ae01-6508f66a43f5', 'Other', 'men-bags-other', 'a537d48b-7e1a-421b-8023-2c8f09903193'],
+    ['9e5c75fc-4264-495a-aa74-100b1925cd0b', 'Other', 'women-shoes-other', '92ef3f52-fa83-479f-9ebc-fe2357cc9fe8'],
+    ['520a416a-15f2-4c3b-9415-a58336811789', 'Other', 'women-accessories-other', '2afba1fe-9efd-4834-b8df-e24052b761d3'],
+    ['19b7609e-32ea-43de-a7ae-e8b12635ade3', 'Other', 'men-shoes-other', '3849f53d-8a21-4646-8099-de48bb6d9540'],
+    ['f251b69f-0719-4359-9cf8-f22628d62330', 'Other', 'women-clothing-other', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['ff927f6a-a315-484b-9a06-3c6437a55456', 'Other', 'women-bags-other', 'a94ece36-dddf-4fc6-87ae-1fb6095cbb6e'],
+    ['7b703c7b-ae98-476f-a9c7-1cc4b92c39c7', 'Sandals & Slippers', 'men-shoes-sandals-and-slippers', '3849f53d-8a21-4646-8099-de48bb6d9540'],
+    ['ea18aeeb-4b1e-457c-bd24-9f1f05c07855', 'Sandals & Slippers', 'women-shoes-sandals-and-slippers', '92ef3f52-fa83-479f-9ebc-fe2357cc9fe8'],
+    ['45c7f5d5-cb45-4909-892b-559524fb1542', 'Shirts & T-Shirts', 'men-clothing-shirts-and-t-shirts', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['2f64eb08-bd68-4b7f-9a80-5789ef00422a', 'Shirts & T-Shirts', 'women-clothing-shirts-and-t-shirts', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['92ef3f52-fa83-479f-9ebc-fe2357cc9fe8', 'Shoes', 'women-shoes', '860eb4d2-a873-4ec4-8c40-a05705170e2d'],
+    ['3849f53d-8a21-4646-8099-de48bb6d9540', 'Shoes', 'men-shoes', 'e32f0f79-47b0-4d94-a8fa-d532f3ac7190'],
+    ['070de3f2-53fc-4fc2-a7e5-a1539a7c2ae6', 'Shoulder Bags', 'women-bags-shoulder-bags', 'a94ece36-dddf-4fc6-87ae-1fb6095cbb6e'],
+    ['33c0d41e-13ea-42f7-9662-f1fbe546497e', 'Shoulder Bags', 'men-bags-shoulder-bags', 'a537d48b-7e1a-421b-8023-2c8f09903193'],
+    ['b33c19c4-409f-43a0-9ed5-8c104b2ce744', 'Skirts', 'women-clothing-skirts', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['dd0b5c9b-d16f-4ecb-b8c5-9522c7245979', 'Sneakers', 'men-shoes-sneakers', '3849f53d-8a21-4646-8099-de48bb6d9540'],
+    ['ec8f1122-d546-480c-85b9-abb12d84b854', 'Sneakers', 'women-shoes-sneakers', '92ef3f52-fa83-479f-9ebc-fe2357cc9fe8'],
+    ['68096f0b-17c9-4350-8ccd-aefe14702632', 'Sportswear', 'women-clothing-sportswear', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['266d587a-382e-4cfa-9f21-b20ba5c815e7', 'Sportswear', 'men-clothing-sportswear', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['607ff86e-8e7f-4fc4-9448-bc725889aeea', 'Sunglasses', 'women-accessories-sunglasses', '2afba1fe-9efd-4834-b8df-e24052b761d3'],
+    ['9eeb7ed6-b6f2-48a6-96d7-b6ffc85feb59', 'Sunglasses', 'men-accessories-sunglasses', 'f07d7da3-5113-40dc-a418-73bc0ff11e10'],
+    ['c9df2996-228c-4eba-9419-5d32f2cddea8', 'Tote Bags', 'women-bags-tote-bags', 'a94ece36-dddf-4fc6-87ae-1fb6095cbb6e'],
+    ['9d271de9-28e7-49f1-8387-b3cb25d33be0', 'Tote Bags', 'men-bags-tote-bags', 'a537d48b-7e1a-421b-8023-2c8f09903193'],
+    ['0ced71d6-03ba-4c0c-9857-efb5a35ed98a', 'Underwear', 'men-clothing-underwear', '9cd6e77e-5a48-47ea-b1c0-02d969ed8ef4'],
+    ['57a56c02-2e7b-428f-969b-5fcf0d0b985b', 'Underwear', 'women-clothing-underwear', '3b8b2ff8-3659-49fd-84b8-ea6875af7830'],
+    ['860eb4d2-a873-4ec4-8c40-a05705170e2d', 'Women', 'women', null],
+  ].map(([id, name, slug, parent_id]) => ({ id, name, slug, parent_id }));
 
   async function loadCategories() {
     let tree;
@@ -847,8 +907,10 @@ ${toggleKnob}        </button>
       console.warn('masthead: failed to load categories; using fallback list.', err);
       // Other scripts still see the failure rather than a partial tree.
       settleCategories.reject(err);
-      buildNav(FALLBACK_TREE);
-      buildMobileNav(FALLBACK_TREE);
+      const fallback = buildCategoryTree(FALLBACK_CATEGORIES);
+      buildNav(fallback);
+      buildMobileNav(fallback);
+      fillSearchCategories(fallback);
       return;
     }
     settleCategories.resolve(tree);

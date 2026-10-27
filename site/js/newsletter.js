@@ -4,11 +4,9 @@
 // than a per-page file -- selects by class, not id, since the form has no
 // id and appears once per page.
 //
-// Doesn't use window.MarketplaceAuth.fetchWithAuth -- this needs to work
-// even on pages that don't load auth.js (e.g. contact.html), and the
-// endpoint is public anyway, so a plain fetch against the same backend
-// origin auth.js itself points at is simpler and has no real downside.
-const NEWSLETTER_API_URL = 'https://portfolio-marketplace-backend-production.up.railway.app/api/newsletter/subscribe';
+// Doesn't use window.MarketplaceAuth.fetchWithAuth -- the endpoint is
+// public, so a plain fetch against BACKEND_API_URL (from auth.js, which every
+// page loads) is enough.
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('.newsletter');
@@ -30,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!email) return;
 
     button.disabled = true;
-    const res = await fetch(NEWSLETTER_API_URL, {
+    const res = await fetch(`${BACKEND_API_URL}/api/newsletter/subscribe`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email }),

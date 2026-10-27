@@ -4,7 +4,11 @@
 
 const SUPABASE_URL = 'https://wtjhtsjvbmkanjvgnxvs.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind0amh0c2p2Ym1rYW5qdmdueHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg5MTcxMTQsImV4cCI6MjEwNDQ5MzExNH0.Ad7BmtDgXzM22bY63qQYX0C6adDksZj0iHMd-CXIapQ';
-const BACKEND_API_URL = 'https://portfolio-marketplace-backend-production.up.railway.app';
+// The one backend URL for every script: local backend when the site is opened
+// on localhost/127.0.0.1, Railway everywhere else.
+const BACKEND_API_URL = ['localhost', '127.0.0.1'].includes(location.hostname)
+  ? 'http://localhost:4000'
+  : 'https://portfolio-marketplace-backend-production.up.railway.app';
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 

@@ -23,8 +23,6 @@
 // at a time; the chevron buttons on either end step backwards/forwards,
 // wrapping around at each end.
 
-const SITE_ANNOUNCEMENT_API_URL =
-  'https://portfolio-marketplace-backend-production.up.railway.app/api/ad-spaces?placement=site-announcement';
 
 function buildAnnouncementSlide(adSpace) {
   const a = document.createElement('a');
@@ -66,7 +64,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // container starts hidden, so on any failure it just stays that way.
   let body;
   try {
-    const res = await fetch(SITE_ANNOUNCEMENT_API_URL);
+    const res = await fetch(`${BACKEND_API_URL}/api/ad-spaces?placement=site-announcement`);
     if (!res.ok) return;
     body = await res.json();
   } catch (err) {

@@ -1,7 +1,6 @@
 // Wires contact.html to the real POST /api/contact endpoint (sends a real
 // email to the business inbox). The endpoint is public, so a plain fetch
 // against the same backend origin auth.js points at is enough.
-const CONTACT_API_URL = 'https://portfolio-marketplace-backend-production.up.railway.app/api/contact';
 const NOT_SENT_MESSAGE = "Sorry, messages can't be sent right now. Please try again later.";
 // The backend's 400 texts are API-style ("name, email, and message are
 // required"); the inputs' own required/maxlength/type checks catch most cases
@@ -31,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let res;
     let body = {};
     try {
-      res = await fetch(CONTACT_API_URL, {
+      res = await fetch(`${BACKEND_API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
