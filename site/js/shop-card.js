@@ -28,7 +28,18 @@
     return m ? `${m[1]}thumbs/${m[2]}.webp` : url;
   }
 
-  function build({ href, title, metaText, imageUrl, listingId }) {
+  // Blur-up (.img-blur / .img-sharpen, Styles/design.css): blurred until the
+  // photo loads, then it sharpens. Already-cached photos (complete) just
+  // appear; a failed one loses the blur and keeps its box and alt text.
+  function fadeIn(img) {
+    if (img.complete && img.naturalWidth) return img;
+    img.classList.add('img-blur');
+    img.addEventListener('load', () => img.classList.replace('img-blur', 'img-sharpen'), { once: true });
+    img.addEventListener('error', () => img.classList.remove('img-blur'), { once: true });
+    return img;
+  }
+
+  function build({ href, title, metaText, imageUrl, listingId, eager }) {
     const article = document.createElement('article');
     article.className = 'product';
 
@@ -48,9 +59,11 @@
       // The card's 4:3 photo box, so the browser reserves the space.
       img.width = 480;
       img.height = 360;
-      // Cards sit in carousels and long grids, mostly off-screen.
-      img.loading = 'lazy';
+      // Cards sit in carousels and long grids, mostly off-screen; the first
+      // few (render's eager option) are in view and load straight away.
+      img.loading = eager ? 'eager' : 'lazy';
       img.decoding = 'async';
+      fadeIn(img);
       media.appendChild(img);
     } else {
       const imagePlaceholder = document.createElement('div');
@@ -146,13 +159,14 @@
 
   // A card for one GET /api/listings row. showCondition: false leaves the
   // condition out of the price line (Recently Added).
-  function render(listing, { root = '', showCondition = true } = {}) {
+  function render(listing, { root = '', showCondition = true, eager = false } = {}) {
     const conditionPart = showCondition && listing.condition ? `${conditionLabel(listing.condition)} • ` : '';
     return build({
       href: `${root}listing.html?id=${encodeURIComponent(listing.id)}`,
       title: listing.title,
       metaText: `${conditionPart}${price(listing.price)}`,
       imageUrl: listing.primary_image_url,
+      eager,
       // Buy-now listings only, and only while in stock. There's no auction
       // listing type yet; if one arrives as listing_type 'auction', those
       // cards get no quick-add button.
@@ -179,5 +193,5 @@
     return fragment;
   }
 
-  window.ShopCard = { render, skeletons, conditionLabel, thumbnailUrl, CONDITION_LABELS };
+  window.ShopCard = { fadeIn, render, skeletons, conditionLabel, thumbnailUrl, CONDITION_LABELS };
 })();

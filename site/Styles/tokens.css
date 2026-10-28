@@ -21,7 +21,22 @@
   --page: #fafaf8; --page-rgb: 250, 250, 248;
   --surface: #ffffff;
   --raised: #f3f3f1;
-  --footer: #f0f0ee;
+  /* Footer tokens: the whole footer (CTA band, Office, Quick Links, Newsletter,
+     Follow, bottom bar) reads only these. Light mode = black band, dark mode
+     = cool light grey, so the footer always contrasts with the page. */
+  --footer: #000000;
+  --footer-t1: #ffffff;                 /* headings, brand text */
+  --footer-t2: #d1d5db;                 /* body text, links */
+  --footer-t3: #9ca3af;                 /* quiet text, placeholder */
+  --footer-line: rgba(255, 255, 255, 0.22);
+  --footer-line-strong: rgba(255, 255, 255, 0.4);
+  --footer-accent: #e8734f;             /* link hover/focus */
+  --footer-btn-bg: #ffffff;             /* Subscribe: inverted on the band */
+  --footer-btn-fg: #000000;
+  --footer-btn-hover: #e5e7eb;
+  --footer-input-bg: #1a1a1a;
+  --footer-input-fg: #ffffff;
+  --footer-input-border: #8c8c88;
   --t0: #000000;
   --t1: #111111;
   --t2: #4a4a48;
@@ -29,6 +44,15 @@
   --field: #8c8c88;                     /* input borders: 3:1 on surface */
   --line: rgba(0, 0, 0, 0.08);          /* hairlines */
   --line-strong: rgba(0, 0, 0, 0.12);
+  /* Category / season title label (home photo cards, nav dropdown headings). */
+  --label-size: 0.8rem;
+  --label-weight: 700;
+  --label-tracking: 0.16em;
+  /* Blur-up for product photos (Styles/design.css). */
+  --img-placeholder: #ececea;
+  --img-blur: 12px;
+  --img-blur-scale: 1.04;
+  --img-sharpen-time: 300ms;
   --on-photo: #f2f2f0;                  /* text over photos, both modes */
   --hero-fade: rgba(0, 0, 0, 0.45);
   --overlay-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
@@ -37,6 +61,10 @@
      headlines, price figures, ad headline). */
   --font-heading: "Source Sans 3", system-ui, sans-serif;
   --font-display: "Merriweather", serif;
+  /* Page width for header, sections and footer: 1200px as before up to a
+     ~1300px screen, then 92% of the viewport so wide screens and zoomed-out
+     views are filled. */
+  --container-max: max(1200px, 92vw);
   --r-ctl: 6px;                         /* buttons, inputs, chips */
   --r-card: 12px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -66,7 +94,20 @@ body.theme-dark {
   --page: #0a0a0a; --page-rgb: 10, 10, 10;
   --surface: #131313;
   --raised: #1a1a1a;
-  --footer: #050505;
+  --img-placeholder: #222222;
+  --footer: #e6e9ee;
+  --footer-t1: #0b0d12;
+  --footer-t2: #3a4150;
+  --footer-t3: #4b5362;
+  --footer-line: rgba(15, 23, 42, 0.22);
+  --footer-line-strong: rgba(15, 23, 42, 0.4);
+  --footer-accent: #b23a1c;
+  --footer-btn-bg: #111827;
+  --footer-btn-fg: #ffffff;
+  --footer-btn-hover: #000000;
+  --footer-input-bg: #ffffff;
+  --footer-input-fg: #0b0d12;
+  --footer-input-border: #5b6370;
   --t0: #ffffff;
   --t1: #f2f2f0;
   --t2: #a3a3a0;

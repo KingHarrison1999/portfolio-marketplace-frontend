@@ -62,7 +62,9 @@
     const existingLabel = select.id ? document.querySelector(`label[for="${select.id}"]`) : null;
     if (existingLabel) {
       if (!existingLabel.id) existingLabel.id = `${select.id}-label`;
-      trigger.setAttribute('aria-labelledby', existingLabel.id);
+      // Label + current value, so the name contains the button's visible text.
+      valueSpan.id = `${select.id}-value`;
+      trigger.setAttribute('aria-labelledby', `${existingLabel.id} ${valueSpan.id}`);
       existingLabel.addEventListener('click', () => trigger.focus());
     }
 

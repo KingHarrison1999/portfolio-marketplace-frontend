@@ -52,6 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         img.fetchPriority = 'high';
         img.src = url;
         img.alt = title;
+        window.ShopCard.fadeIn(img);
         mainEl.appendChild(img);
       } else {
         const placeholder = document.createElement('div');
@@ -85,6 +86,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const img = document.createElement('img');
       img.src = image.url;
       img.alt = `${title} — image ${index + 1}`;
+      window.ShopCard.fadeIn(img);
       btn.appendChild(img);
       btn.addEventListener('click', () => {
         showImage(image.url);

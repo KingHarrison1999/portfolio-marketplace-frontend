@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    for (const listing of listings) grid.appendChild(window.ShopCard.render(listing));
+    listings.forEach((listing, i) => grid.appendChild(window.ShopCard.render(listing, { eager: i < 4 })));
   }
 
   const PAGE_SIZE = 24;

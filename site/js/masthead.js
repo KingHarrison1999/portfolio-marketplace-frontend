@@ -158,6 +158,11 @@ ${toggleKnob}        </button>
 
   script.insertAdjacentHTML('beforebegin', markup);
 
+  // First focusable element on the page (before the announcement banner), so
+  // keyboard users can jump past the header to <main id="main">. Styled in
+  // masthead.css: off-screen until focused.
+  document.body.insertAdjacentHTML('afterbegin', '<a class="skip-link" href="#main">Skip to main content</a>');
+
   function wireTheme() {
     // The bar's toggle and the phone menu's: CSS shows one or the other.
     const toggles = document.querySelectorAll('.masthead .mode-toggle, .offcanvas .mode-toggle');
@@ -436,7 +441,6 @@ ${toggleKnob}        </button>
       const dropdown = document.createElement('div');
       dropdown.className = 'masthead-dropdown';
       dropdown.id = panelId;
-      dropdown.hidden = true;
 
       const grid = document.createElement('div');
       grid.className = 'masthead-dropdown-grid';
@@ -480,20 +484,25 @@ ${toggleKnob}        </button>
 
     function open(li) {
       clearTimeout(closeTimer);
-      items.forEach((other) => other !== li && close(other));
+      items.forEach((other) => other !== li && close(other, true));
       li.classList.add('open');
-      dropdownOf(li).hidden = false;
       topLinkOf(li).setAttribute('aria-expanded', 'true');
     }
 
-    function close(li) {
+    // instant: switching Men -> Women swaps panels without a cross-fade.
+    function close(li, instant) {
       if (!isOpen(li)) return;
+      const panel = dropdownOf(li);
+      if (instant) panel.style.transition = 'none';
       li.classList.remove('open');
-      dropdownOf(li).hidden = true;
+      if (instant) {
+        panel.offsetWidth; // flush styles so the change lands un-animated
+        panel.style.transition = '';
+      }
       topLinkOf(li).setAttribute('aria-expanded', 'false');
     }
 
-    const closeAll = () => items.forEach(close);
+    const closeAll = () => items.forEach((li) => close(li));
 
     for (const li of items) {
       const topLink = topLinkOf(li);

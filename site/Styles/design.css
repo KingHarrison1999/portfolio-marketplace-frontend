@@ -65,9 +65,10 @@ html:root body:not(.design-off) {
   }
   & .masthead-dropdown-heading {
     color: var(--t1);
-    font-size: 0.75rem;
+    font-size: var(--label-size);
+    font-weight: var(--label-weight);
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: var(--label-tracking);
   }
   & .masthead-dropdown ul a { color: var(--t2); }
   & :is(.masthead-dropdown-heading, .masthead-dropdown ul a, .masthead-dropdown-all):hover {
@@ -187,11 +188,11 @@ html:root body:not(.design-off) {
   }
   & .features-grid .feature.block.feature-ad { padding: 0; overflow: hidden; }
   /* Tile titles become eyebrow labels. */
-  & .features-grid .feature.block h3 {
+  & .features-grid .feature.block h2 {
     font-family: var(--font-heading);
     font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-weight: var(--label-weight);
+    letter-spacing: var(--label-tracking);
     text-transform: uppercase;
     color: var(--t3);
   }
@@ -382,9 +383,9 @@ html:root body:not(.design-off) {
   & .photo-tile::before { background-color: rgba(0, 0, 0, 0.32); }
   & .photo-tile:is(:hover, :focus-visible)::before { background-color: rgba(0, 0, 0, 0.45); }
   & .photo-card-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-size: var(--label-size);
+    font-weight: var(--label-weight);
+    letter-spacing: var(--label-tracking);
     text-transform: uppercase;
     color: var(--on-photo);
   }
@@ -444,81 +445,123 @@ html:root body:not(.design-off) {
   & :is(.breadcrumb, .breadcrumb a, .muted, small, .small) { color: var(--t3); }
   & :is(.cart-item-title, .cart-item-title a, .order-summary-item-name) { color: var(--t1); }
 
-  /* ---------- Footer: same layout both modes, light or near-black band ---------- */
+  /* ---------- Footer: same layout both modes; black band in light, cool grey in
+     dark. Every colour is a --footer-* token from tokens.css. ---------- */
   & .contact-footer {
     margin-top: clamp(4rem, 8vw, 6rem);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--footer-line);
+    color: var(--footer-t2);
   }
-  & .contact-footer .footer-cta-band { background: var(--footer); border-bottom: 1px solid var(--line); }
+  & .contact-footer .footer-cta-band { background: var(--footer); border-bottom: 1px solid var(--footer-line); }
   & .contact-footer .footer-cta-band .footer-cta-inner .cta-text {
-    color: var(--t3);
+    color: var(--footer-t3);
     font-size: 0.78rem;
     letter-spacing: 0.18em;
   }
-  & .contact-footer .footer-cta-band .footer-cta-inner .cta-heading { color: var(--t1); font-weight: 700; }
-  & .contact-footer .footer-cta-band .footer-cta-inner .cta-underline { background: var(--line-strong); height: 1px; }
+  & .contact-footer .footer-cta-band .footer-cta-inner .cta-heading { color: var(--footer-t1); font-weight: 700; }
+  & .contact-footer .footer-cta-band .footer-cta-inner .cta-underline { background: var(--footer-line-strong); height: 1px; }
   & .contact-footer .footer-cta-band .footer-cta-inner .cta-button {
     background: transparent;
-    color: var(--t1);
-    border: 1px solid var(--line-strong);
+    color: var(--footer-t1);
+    border: 1px solid var(--footer-line-strong);
     border-radius: var(--r-ctl);
   }
   & .contact-footer .footer-cta-band .footer-cta-inner .cta-button:hover {
-    background: var(--t1);
-    border-color: var(--t1);
-    color: var(--footer);
+    background: var(--footer-btn-bg);
+    border-color: var(--footer-btn-bg);
+    color: var(--footer-btn-fg);
     transform: none;
   }
-  & .contact-footer .footer-dark-band { background: var(--footer); }
+  & .contact-footer :focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 2px; }
+  & .contact-footer .footer-cta-band .footer-cta-inner .cta-button:focus { outline-color: var(--footer-accent); }
+  & .contact-footer .footer-dark-band { background: var(--footer); color: var(--footer-t2); }
   & .contact-footer .footer-dark-band .footer-dark-inner { padding-top: 3rem; padding-bottom: 3rem; }
   & .contact-footer .footer-dark-band .footer-dark-inner :is(.office-heading, .newsletter-heading, .social-heading) {
-    color: var(--t1);
+    color: var(--footer-t1);
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     margin-bottom: 1.1rem;
   }
-  & .contact-footer .footer-dark-band .footer-dark-inner .footer-office :is(p, .office-address, .office-email) { color: var(--t2); }
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-office :is(p, .office-address, .office-email) { color: var(--footer-t2); }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-office a,
-  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-cta { color: var(--t2); }
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-cta { color: var(--footer-t2); }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-office a:hover,
-  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-cta:hover {
-    color: var(--t1);
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-office a:focus-visible,
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-cta:hover,
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-cta:focus-visible {
+    color: var(--footer-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-contact-row .footer-office:nth-child(2),
-  & .contact-footer .footer-dark-band .footer-dark-inner .footer-divider { border-color: var(--line); }
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-divider { border-color: var(--footer-line); }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter { max-width: 480px; }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter input {
-    background: var(--surface);
-    border: 1px solid var(--field);
+    background: var(--footer-input-bg);
+    border: 1px solid var(--footer-input-border);
     border-radius: var(--r-ctl);
-    color: var(--t1);
+    color: var(--footer-input-fg);
   }
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter input::placeholder { color: var(--footer-t3); }
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter input:focus { border-color: var(--footer-accent); }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter button {
-    background: var(--t1);
-    color: var(--footer);
+    background: var(--footer-btn-bg);
+    color: var(--footer-btn-fg);
     border-radius: var(--r-ctl);
   }
-  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter button:hover { background: var(--t0); transform: none; }
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter button:hover { background: var(--footer-btn-hover); transform: none; }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons { gap: 0.5rem; }
   & .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons a {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--line-strong);
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--footer-line-strong);
     border-radius: var(--r-ctl);
-    color: var(--t2);
-    font-size: 0.95rem;
+    color: var(--footer-t2);
+    font-size: 1.14rem;
+    text-decoration: none;
   }
-  & .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons a:hover {
-    color: var(--t1);
-    border-color: var(--field);
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons a:hover,
+  & .contact-footer .footer-dark-band .footer-dark-inner .footer-follow .footer-social-icons a:focus-visible {
+    color: var(--footer-accent);
+    border-color: var(--footer-accent);
     transform: none;
+    text-decoration: none;
   }
-  & .hk-footer { background: var(--footer); border-top: 1px solid var(--line); }
+  & .hk-footer { background: var(--footer); border-top: 1px solid var(--footer-line); }
   & .hk-footer .copyright { padding: 1.1rem 1rem; }
-  & .hk-footer .copyright p { color: var(--t3); font-size: 0.85rem; }
+  & .hk-footer .copyright p { color: var(--footer-t3); font-size: 0.85rem; }
+
+  /* Section, filter and menu headings take the Shop by Season label style
+     (.photo-card-label); each keeps its own size and colour. Last in the
+     layer so it wins ties with the per-section h2 rules above. */
+  & :is(main h2:not(.cart-item-title), .recently-added .banner-content h3, .sf-legend, .accordion-toggle, .search-panel-title) {
+    font-family: var(--font-heading);
+    font-weight: var(--label-weight);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+  }
+}
+
+/* Blur-up for product photos (js/shop-card.js fadeIn): the photo's box keeps
+   its reserved size and a neutral colour while loading. .img-blur is the
+   blurred, slightly enlarged state (the box clips the edges); on load the JS
+   swaps it for .img-sharpen, which animates back to sharp. On error the class
+   is just removed, so a failed photo is never left blurred. A keyframe
+   animation and the `scale` property, so it never fights the cards' hover
+   transforms. */
+@keyframes img-sharpen {
+  from { filter: blur(var(--img-blur)); scale: var(--img-blur-scale); }
+  to { filter: blur(0); scale: 1; }
+}
+.img-blur { filter: blur(var(--img-blur)); scale: var(--img-blur-scale); }
+.img-sharpen { animation: img-sharpen var(--img-sharpen-time) ease-out; }
+.product .product-media img,
+.product-gallery-main img,
+.product-gallery-thumb img,
+.rv-img { background-color: var(--img-placeholder); }
+@media (prefers-reduced-motion: reduce) {
+  .img-sharpen { animation: none; }
 }

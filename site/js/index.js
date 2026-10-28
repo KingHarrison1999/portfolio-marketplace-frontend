@@ -56,9 +56,9 @@ async function loadRecentlyAdded() {
   }
 
   track.innerHTML = '';
-  for (const listing of listings) {
-    track.appendChild(window.ShopCard.render(listing, { showCondition: false }));
-  }
+  listings.forEach((listing, i) => {
+    track.appendChild(window.ShopCard.render(listing, { showCondition: false, eager: i < 4 }));
+  });
 }
 
 // "Popular This Week": 8 listings ranked by units sold in the last 7 days,
@@ -87,9 +87,9 @@ async function loadPopularThisWeek() {
   }
 
   track.innerHTML = '';
-  for (const listing of listings) {
-    track.appendChild(window.ShopCard.render(listing, { showCondition: false }));
-  }
+  listings.forEach((listing, i) => {
+    track.appendChild(window.ShopCard.render(listing, { showCondition: false, eager: i < 4 }));
+  });
 }
 
 // Arrows for a product carousel: scroll by one card (card width + the
@@ -164,10 +164,9 @@ async function loadTopSellers() {
 
 // Top Sellers moves by itself: a slow continuous scroll that loops with no
 // visible jump (the sellers are cloned once, and the scroll wraps by exactly
-// one set's width). The first click or tap anywhere on it -- either arrow or
-// a seller -- stops it for good (until the page reloads); hovering doesn't.
-// After that, the arrows move one seller at a time and wrap at the ends.
-// No auto-scroll at all with prefers-reduced-motion. It also pauses while
+// one set's width). It holds while a mouse is over it or focus is inside, and
+// resumes when the mouse leaves; clicking a seller never stops it. The arrows
+// nudge it by one seller, then it carries on. No auto-scroll at all with prefers-reduced-motion. It also pauses while
 // the section is off-screen or the tab is hidden: a frame loop that never
 // rests keeps the page from going idle and costs every scroll frame work.
 const TOP_SELLERS_SPEED = 28; // px per second
@@ -179,6 +178,8 @@ function wireTopSellersCarousel(section, track) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let running = false;
+  let held = false; // mouse over it, focus inside it, or just nudged by an arrow
+  let holdTimer = 0;
   let onScreen = false;
   let frame = 0;
   let pos = 0;
@@ -206,7 +207,7 @@ function wireTopSellersCarousel(section, track) {
 
   // Runs the frame loop only while it's started, on screen and visible.
   function resume() {
-    if (frame || !running || !onScreen || document.hidden) return;
+    if (frame || !running || held || !onScreen || document.hidden) return;
     frame = requestAnimationFrame(tick);
   }
 
@@ -233,19 +234,6 @@ function wireTopSellersCarousel(section, track) {
     resume();
   }
 
-  function stop() {
-    if (!running) return;
-    running = false;
-    pause();
-    // Back into the original set at the same visual spot, then drop the clones.
-    let left = track.scrollLeft;
-    if (width > 0 && left >= width) left -= width;
-    clones.forEach((clone) => clone.remove());
-    clones = [];
-    track.classList.remove('is-auto-scrolling');
-    track.scrollTo({ left, behavior: 'instant' });
-  }
-
   // Slide offsets within the track, for one-step arrow moves.
   const slideLefts = () => originals.map((slide) => slide.offsetLeft - originals[0].offsetLeft);
 
@@ -264,11 +252,29 @@ function wireTopSellersCarousel(section, track) {
     track.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
-  shell.addEventListener('pointerdown', stop);
+  function hold(value) {
+    held = value;
+    if (held) pause();
+    else resume();
+  }
+
+  // Touch has no mouse-leave, so only a real mouse holds it.
+  shell.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hold(true));
+  shell.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && hold(false));
+  shell.addEventListener('focusin', () => hold(true));
+  shell.addEventListener('focusout', () => hold(false));
+
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      stop(); // keyboard activation has no pointerdown
-      step(btn.dataset.dir === 'next' ? 1 : -1);
+      const dir = btn.dataset.dir === 'next' ? 1 : -1;
+      if (!running) return step(dir);
+      // Auto-scrolling: nudge one seller, let the smooth scroll land, then carry on.
+      const slideStep = originals[0].offsetWidth + (originals[1] ? originals[1].offsetLeft - originals[0].offsetLeft - originals[0].offsetWidth : 0);
+      if (dir < 0 && track.scrollLeft < slideStep) track.scrollLeft += width; // wrap backwards
+      track.scrollBy({ left: dir * slideStep, behavior: 'smooth' });
+      clearTimeout(holdTimer);
+      hold(true);
+      holdTimer = setTimeout(() => hold(false), 700);
     });
   });
 
@@ -359,6 +365,7 @@ function renderRecentlyViewedCard(item) {
   img.alt = '';
   img.loading = 'lazy';
   img.decoding = 'async';
+  window.ShopCard.fadeIn(img);
 
   const overlay = document.createElement('span');
   overlay.className = 'ov';

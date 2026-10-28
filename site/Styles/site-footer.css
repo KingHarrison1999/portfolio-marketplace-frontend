@@ -51,9 +51,11 @@ body > main.container {
   font-family: inherit;
 }
 
+/* border-box, like .masthead .bar and .container, so the footer's content
+   edges line up with the header and page sections at every width. */
 .contact-footer .footer-cta-inner,
 .contact-footer .footer-dark-inner {
-  box-sizing: content-box;
+  box-sizing: border-box;
 }
 
 .contact-footer .footer-cta-band {
@@ -63,7 +65,7 @@ body > main.container {
 }
 
 .contact-footer .footer-cta-band .footer-cta-inner {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 2rem 1rem 1.5rem 1rem;
   display: flex;
@@ -147,7 +149,7 @@ body > main.container {
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 2.5rem 1rem;
   display: flex;
@@ -186,6 +188,7 @@ body > main.container {
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.1em;
+  margin-top: 1.33em; /* the h4 default it had before becoming an h3 */
   margin-bottom: 1rem;
 }
 
@@ -327,7 +330,7 @@ body > main.container {
 }
 
 .hk-footer .copyright {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0.5rem 1rem;
   box-sizing: border-box;

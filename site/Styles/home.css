@@ -93,7 +93,7 @@ body.home.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-to
 }
 
 .masthead .bar {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0.6rem 1rem;
   display: flex;
@@ -329,7 +329,7 @@ body.home .carousel-hero .overlay .search.wide button {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 1rem;
   /* site-footer.css gives body > main.container width:100% (body is a flex
@@ -432,7 +432,7 @@ body.home .hero-section + .home-main > .container:first-child {
   gap: 0.5rem;
 }
 
-.features-grid .feature.block h3 {
+.features-grid .feature.block h2 {
   margin: 0;
   font-family: var(--font-heading);
 }
@@ -674,7 +674,10 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  padding: 0.25rem 0;
+  /* Room for the hover lift and shadow (overflow-x clips them); the negative
+     margins cancel the extra padding so the section keeps its layout. */
+  padding: 0.75rem 0 1.25rem;
+  margin: -0.5rem 0 -1rem;
 }
 
 .top-sellers .carousel::-webkit-scrollbar {
@@ -701,11 +704,13 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   white-space: nowrap;
   text-align: center;
   transition: all 200ms ease;
+  cursor: pointer;
 }
 
 .top-sellers .carousel .slide:hover {
   border-color: var(--accent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
 }
 
 .top-sellers .carousel-nav,
@@ -1701,30 +1706,8 @@ body.home > main.home-main {
     font-size: min(3.25rem, 100cqi / 11.3);
   }
 
-  /* Buy: "Someone's Old," and a 1fr area share the first row, "Your New"
-     sits under it. The button is centred on that first line, its centre 75%
-     of the way across the area (margin-left 75% of the area, then back by
-     half its own width). The negative block margin keeps the button from
-     making the first row taller than the line. */
-  .split-buy .split-content {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0;
-  }
-  .split-buy .split-title {
-    display: contents;
-  }
-  .split-buy .split-line {
-    grid-column: 1;
-  }
-  .split-buy .split-btn {
-    grid-area: 1 / 2;
-    align-self: center;
-    justify-self: start;
-    margin: -2rem 0 -2rem 75%;
-    translate: -50% 0;
-    white-space: nowrap;
-  }
+  /* Buy: headline at the top, its button underneath at the same 24px gap
+     (.split-content gap) that Sell Now keeps above its headline. */
 
   /* Sell: button on top, headline underneath, flush with --hero-inset. */
   .split-sell .split-content {
@@ -1767,11 +1750,12 @@ body.home > main.home-main {
   }
 }
 
-/* Shop by Price: five text cards, brand rust accent; the card fills with
-   the accent on hover and keyboard focus. */
+/* Shop by Price: six text cards (five price caps + Shop all), brand rust
+   accent; the card fills with the accent on hover and keyboard focus.
+   6 / 3 / 2 columns, so the rows are always full. */
 .price-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1rem;
   margin-top: 0.5rem;
 }

@@ -29,7 +29,8 @@
   const year = new Date().getFullYear();
 
   const markup = `
-  <footer class="contact-footer">
+  <footer class="site-footer">
+  <div class="contact-footer">
     <div class="footer-cta-band">
       <div class="footer-cta-inner">
         <div class="cta-right">
@@ -43,12 +44,12 @@
       <div class="footer-dark-inner">
         <div class="footer-contact-row">
           <div class="footer-office">
-            <h4 class="office-heading">Office</h4>
+            <h3 class="office-heading">Office</h3>
             <p class="office-address">Manchester, England</p>
             <p class="office-email"><a href="mailto:kingharrison1999@gmail.com">kingharrison1999@gmail.com</a></p>
           </div>
           <div class="footer-office">
-            <h4 class="office-heading">Quick Links</h4>
+            <h3 class="office-heading">Quick Links</h3>
             <p><a href="${root}browse.html">Browse</a></p>
             <p><a href="${root}terms.html">Terms of Service</a></p>
             <p><a href="${root}shipping-returns.html">Shipping &amp; Returns</a></p>
@@ -56,7 +57,7 @@
         </div>
         <hr class="footer-divider" />
         <div class="footer-newsletter">
-          <h4 class="newsletter-heading">Newsletter</h4>
+          <h3 class="newsletter-heading">Newsletter</h3>
           <form class="newsletter">
             <input type="email" placeholder="Your email" />
             <button type="submit">Subscribe</button>
@@ -64,7 +65,7 @@
           <div class="newsletter-message" hidden></div>
         </div>
         <div class="footer-follow">
-          <h4 class="social-heading">Follow</h4>
+          <h3 class="social-heading">Follow</h3>
           <div class="footer-social-icons">
             <a href="https://x.com/" target="_blank" rel="noreferrer noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
             <a href="https://instagram.com/" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -73,12 +74,13 @@
         </div>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <footer class="hk-footer">
+  <div class="hk-footer">
     <div class="copyright">
       <p>${year} <span class="fa-solid fa-copyright"></span> Copyright InSeason - All Rights Reserved. Built by Harrison King.</p>
     </div>
+  </div>
   </footer>`;
 
   script.insertAdjacentHTML('beforebegin', markup);

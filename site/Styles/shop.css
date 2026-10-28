@@ -42,7 +42,7 @@
   }
 }
 
-.shop-sidebar h3 {
+.shop-sidebar h2 {
   margin: 0 0 0.75rem;
   color: inherit;
   font-family: var(--font-heading);
@@ -70,6 +70,14 @@
 @media (min-width: 1024px) {
   .shop-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Past 1366px the page widens (--container-max): add columns at about the
+   1366px card width instead of stretching four cards. */
+@media (min-width: 1367px) {
+  .shop-grid {
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
   }
 }
 

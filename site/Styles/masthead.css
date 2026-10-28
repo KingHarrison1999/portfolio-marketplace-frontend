@@ -85,10 +85,27 @@
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(17, 24, 39, 0.14);
   font-family: "Source Sans 3", system-ui, sans-serif;
+  /* Closed: invisible, unclickable and out of the tab order (visibility), but
+     still laid out so it can fade. Visibility flips after the fade on close. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 150ms ease-in, transform 150ms ease-in, visibility 0s linear 150ms;
 }
 
-.masthead-dropdown[hidden] {
-  display: none;
+.masthead-nav-item.open > .masthead-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 200ms ease-out, transform 200ms ease-out, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead-dropdown,
+  .masthead-nav-item.open > .masthead-dropdown {
+    transition: none;
+    transform: none;
+  }
 }
 
 .masthead-dropdown-grid {
@@ -902,4 +919,23 @@ body.theme-dark .site-toast-error i {
   .site-toast {
     transition: none;
   }
+}
+
+/* Skip link (js/masthead.js): off-screen until it has keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  background: var(--t1);
+  color: var(--page);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--r-ctl);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
