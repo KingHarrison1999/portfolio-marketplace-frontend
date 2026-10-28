@@ -1,7 +1,7 @@
 @use '../Utils/variables' as vars;
 
 .container {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 1.25rem 1rem;
 }

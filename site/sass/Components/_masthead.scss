@@ -47,7 +47,7 @@ body.theme-dark :is(.masthead .bar, .offcanvas .panel) .mode-toggle.pill-toggle[
 }
 
 .masthead .bar {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0.6rem 1rem;
   display: flex;
