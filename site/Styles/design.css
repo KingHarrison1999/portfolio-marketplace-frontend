@@ -186,7 +186,8 @@ html:root body:not(.design-off) {
     gap: 0.85rem;
     align-content: start;
   }
-  & .features-grid .feature.block.feature-ad { padding: 0; overflow: hidden; }
+  & .features-grid .promo-stack .feature.block { align-content: center; }
+  & .features-grid .feature.block.feature-ad { padding: 0; overflow: hidden; align-content: stretch; }
   /* Tile titles become eyebrow labels. */
   & .features-grid .feature.block h2 {
     font-family: var(--font-heading);

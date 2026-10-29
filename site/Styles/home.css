@@ -416,11 +416,22 @@ body.home .hero-section + .home-main > .container:first-child {
 
 .features-grid {
   display: grid;
-  /* The 3rd column holds the "Hearth & Mend" ad tile -- wider than a
-     plain 1fr so its copy fits on one line instead of wrapping. */
-  grid-template-columns: 1.6fr 1fr 1.6fr 1fr;
-  gap: 0.75rem;
+  /* Two equal halves: Popular Searches + Stay in the Loop stacked on the
+     left, the Hearth & Mend ad on the right. One gap for both. */
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
   margin-top: 1rem;
+}
+
+.features-grid .promo-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .features-grid .promo-stack {
+    grid-auto-rows: 1fr;
+  }
 }
 
 .features-grid .feature.block {
@@ -923,29 +934,11 @@ body.home.theme-dark .features-grid .feature.block .carousel.snap a {
   }
 }
 
-@media (max-width: 1024px) {
+/* Below 1024px the row stacks full width: Popular Searches, Stay in the
+   Loop, then the ad. */
+@media (max-width: 1023px) {
   .features-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  /* The ad tile's 2-column desktop ratio doesn't apply here (this
-     breakpoint flattens everything to 1fr 1fr) -- give it the full row
-     instead of a single narrow 1fr column, so its copy still has room. */
-  .features-grid .feature.block.feature-ad {
-    grid-column: span 2;
-  }
-}
-
-/* Phones: the newsletter box takes the full row like the ad above it,
-   heading on the left and blurb beside it. */
-@media (max-width: 767px) {
-  .features-grid .feature.block.feature-newsletter {
-    grid-column: span 2;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 1rem;
-  }
-  .features-grid .feature.block.feature-newsletter p {
-    margin: 0;
+    grid-template-columns: 1fr;
   }
 }
 
