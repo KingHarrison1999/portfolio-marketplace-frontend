@@ -64,7 +64,7 @@
           <h3 class="newsletter-heading">Newsletter</h3>
           <form class="newsletter">
             <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" required />
-            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
             <button type="submit">Subscribe</button>
           </form>
           <p class="newsletter-consent">We'll only use your email for this. See our <a href="${root}privacy.html">Privacy Policy</a>.</p>

@@ -371,7 +371,7 @@ body[data-content-pending] .contact-footer {
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-consent {
   margin: -0.5rem 0 1rem;
   font-size: 0.8rem;
-  color: #d1d5db;
+  color: var(--footer-t2, #d1d5db);
 }
 
 .contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-consent a {
