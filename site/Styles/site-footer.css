@@ -344,21 +344,29 @@ body > main.container {
   margin: 0;
 }
 
-.hk-footer .copyright a {
+.hk-footer .copyright-link {
+  display: block;
   color: inherit;
-  font: inherit;
   text-decoration: none;
   cursor: pointer;
 }
 
-.hk-footer .copyright a:hover {
+.hk-footer .copyright-link:hover .copyright-name {
   text-decoration: underline;
 }
 
-.hk-footer .copyright a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-  border-radius: 2px;
+.hk-footer .copyright-link:focus-visible {
+  outline: 2px solid var(--footer-t1, #fff);
+  outline-offset: -4px;
+}
+
+.hk-footer .copyright-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Footer Responsive - Mobile (max-width: 639px): the Office/Quick Links

@@ -83,9 +83,11 @@
   </div>
 
   <div class="hk-footer">
-    <div class="copyright">
-      <p>${year} <span class="fa-solid fa-copyright"></span> Copyright InSeason - All Rights Reserved. Built by <a href="https://progress-dev.com" target="_blank" rel="noopener">Harrison King</a>.</p>
-    </div>
+    <a class="copyright-link" href="https://progress-dev.com" target="_blank" rel="noopener">
+      <div class="copyright">
+        <p>${year} <span class="fa-solid fa-copyright"></span> Copyright InSeason - All Rights Reserved. Built by <span class="copyright-name">Harrison King</span>.<span class="copyright-sr"> (opens in a new tab)</span></p>
+      </div>
+    </a>
   </div>
   </footer>`;
 
