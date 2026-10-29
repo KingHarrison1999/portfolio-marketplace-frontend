@@ -1308,6 +1308,16 @@ button {
   color: var(--t3);
 }
 
+.form-consent {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--t3);
+}
+.form-consent a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .form-field-checks {
   border: 0;
   margin: 0;
@@ -4599,6 +4609,9 @@ body.theme-dark {
   color: var(--dark-muted);
 }
 .theme-dark .form-field .form-field-hint {
+  color: var(--dark-muted);
+}
+.theme-dark .form-consent {
   color: var(--dark-muted);
 }
 .theme-dark .form-field-checks legend {

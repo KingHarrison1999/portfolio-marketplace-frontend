@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="Styles/masthead.css" />
   <link rel="stylesheet" href="Styles/design.css" />
   <script src="https://kit.fontawesome.com/66b2869aef.js" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4/dist/umd/supabase.js" defer></script>
   <script src="js/auth.js" defer></script>
   <script src="js/shop-card.js" defer></script>
   <script src="js/recently-viewed.js" defer></script>
@@ -135,6 +135,13 @@
         <div class="feature block feature-newsletter">
           <h2>Stay in the Loop</h2>
           <p>Style finds and new arrivals, straight to your inbox.</p>
+          <form class="newsletter">
+            <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" required />
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+            <button type="submit" class="btn-primary">Subscribe</button>
+          </form>
+          <p class="form-consent">We'll only use your email for this. See our <a href="privacy.html">Privacy Policy</a>.</p>
+          <div class="newsletter-message" role="status" hidden></div>
         </div>
       </div>
       <!-- House ad. An active ad space with placement "homepage-features"

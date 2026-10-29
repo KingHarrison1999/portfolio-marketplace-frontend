@@ -366,3 +366,15 @@ body > main.container {
 body[data-content-pending] .contact-footer {
   visibility: hidden;
 }
+
+/* Consent line under the footer newsletter form. */
+.contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-consent {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.8rem;
+  color: #d1d5db;
+}
+
+.contact-footer .footer-dark-band .footer-dark-inner .footer-newsletter .newsletter-consent a {
+  color: inherit;
+  text-decoration: underline;
+}

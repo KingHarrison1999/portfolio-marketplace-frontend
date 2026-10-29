@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
           name: nameInput.value.trim(),
           email: emailInput.value.trim(),
           message: messageInput.value.trim(),
+          website: form.elements.website.value,
         }),
         // A stalled backend would otherwise leave the button stuck on "Sending…".
         signal: AbortSignal.timeout(TIMEOUT_MS),

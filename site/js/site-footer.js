@@ -28,6 +28,9 @@
   // its own every January instead of needing a manual edit.
   const year = new Date().getFullYear();
 
+  // The one place the contact address lives (footer and privacy.html).
+  const CONTACT_EMAIL = 'kingharrison1999@gmail.com';
+
   const markup = `
   <footer class="site-footer">
   <div class="contact-footer">
@@ -46,12 +49,13 @@
           <div class="footer-office">
             <h3 class="office-heading">Office</h3>
             <p class="office-address">Manchester, England</p>
-            <p class="office-email"><a href="mailto:kingharrison1999@gmail.com">kingharrison1999@gmail.com</a></p>
+            <p class="office-email"><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
           </div>
           <div class="footer-office">
             <h3 class="office-heading">Quick Links</h3>
             <p><a href="${root}browse.html">Browse</a></p>
             <p><a href="${root}terms.html">Terms of Service</a></p>
+            <p><a href="${root}privacy.html">Privacy</a></p>
             <p><a href="${root}shipping-returns.html">Shipping &amp; Returns</a></p>
           </div>
         </div>
@@ -59,9 +63,11 @@
         <div class="footer-newsletter">
           <h3 class="newsletter-heading">Newsletter</h3>
           <form class="newsletter">
-            <input type="email" placeholder="Your email" />
+            <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" required />
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
             <button type="submit">Subscribe</button>
           </form>
+          <p class="newsletter-consent">We'll only use your email for this. See our <a href="${root}privacy.html">Privacy Policy</a>.</p>
           <div class="newsletter-message" hidden></div>
         </div>
         <div class="footer-follow">
@@ -84,6 +90,11 @@
   </footer>`;
 
   script.insertAdjacentHTML('beforebegin', markup);
+  // Pages (privacy.html) that quote the contact address take it from here.
+  document.querySelectorAll('[data-contact-email]').forEach((el) => {
+    el.textContent = CONTACT_EMAIL;
+    if (el.tagName === 'A') el.href = `mailto:${CONTACT_EMAIL}`;
+  });
 
   if (document.body && document.body.hasAttribute('data-content-pending')) {
     setTimeout(() => document.body.removeAttribute('data-content-pending'), 6000);

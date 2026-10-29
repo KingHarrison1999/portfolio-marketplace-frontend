@@ -61,6 +61,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const problem = window.MarketplaceAuth.passwordProblem(password);
+    if (problem) {
+      showMessage(problem, 'error');
+      return;
+    }
+
     submitBtn.disabled = true;
     const { error } = await window.MarketplaceAuth.supabaseClient.auth.updateUser({ password });
 

@@ -430,7 +430,7 @@ body.home .hero-section + .home-main > .container:first-child {
 
 @media (min-width: 1024px) {
   .features-grid .promo-stack {
-    grid-auto-rows: 1fr;
+    grid-template-rows: auto 1fr;
   }
 }
 
@@ -1960,4 +1960,33 @@ body.home.theme-dark .split-panel:focus-visible {
 
 .top-sellers .carousel .slide.slide-skeleton:nth-child(3n + 1) {
   width: 7.5rem;
+}
+
+/* Stay in the Loop signup form, consent line and result message. */
+.features-grid .feature-newsletter .newsletter {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.features-grid .feature-newsletter .newsletter input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--t1);
+  font: inherit;
+}
+
+.features-grid .feature-newsletter .form-consent,
+.features-grid .feature-newsletter .newsletter-message {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--t3);
+}
+
+.features-grid .feature-newsletter .form-consent a {
+  color: inherit;
+  text-decoration: underline;
 }

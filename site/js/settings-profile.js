@@ -128,6 +128,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
+    const problem = window.MarketplaceAuth.passwordProblem(newPassword);
+    if (problem) {
+      showMessage(changePasswordMessageEl, problem, 'error');
+      return;
+    }
+
     changePasswordBtn.disabled = true;
 
     // A signed-in session's own auth.updateUser() doesn't require the

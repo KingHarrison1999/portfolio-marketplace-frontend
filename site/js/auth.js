@@ -88,7 +88,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 });
 
+// Returns an error message if the password breaks our rule (8+ characters,
+// with a letter and a number), else ''.
+function passwordProblem(password) {
+  if (password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password)) return '';
+  return 'Password must be at least 8 characters, with letters and numbers.';
+}
+
 window.MarketplaceAuth = {
+  passwordProblem,
   supabaseClient,
   getSession,
   fetchWithAuth,

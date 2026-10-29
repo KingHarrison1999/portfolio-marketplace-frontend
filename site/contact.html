@@ -19,7 +19,7 @@
   <script src="js/newsletter.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/site-banner.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4/dist/umd/supabase.js" defer></script>
   <script src="js/auth.js" defer></script>
 </head>
 <body>
@@ -47,7 +47,9 @@
           <label for="message">Message</label>
           <textarea id="message" placeholder="How can we help?" maxlength="5000" required></textarea>
         </div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
         <button type="submit" class="btn-primary" id="contact-submit-btn">Send message</button>
+        <p class="form-consent">We'll only use your email for this. See our <a href="privacy.html">Privacy Policy</a>.</p>
         <div id="contact-form-message" class="form-message" role="status"></div>
       </form>
     </div>

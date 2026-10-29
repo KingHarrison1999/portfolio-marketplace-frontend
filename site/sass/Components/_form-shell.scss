@@ -210,6 +210,18 @@
   }
 }
 
+// Small consent line under a form's button; links to the privacy page.
+.form-consent {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--t3);
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
 // A row of checkboxes as one field: <fieldset class="form-field
 // form-field-checks"> with a <legend> (the listing form's Season). Undoes
 // the text-input box styling above for the checkboxes themselves.
