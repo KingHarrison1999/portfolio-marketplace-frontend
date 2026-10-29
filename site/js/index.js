@@ -445,11 +445,23 @@ async function loadRecentlyViewed() {
 // when present and otherwise fall back to the business name, the
 // destination's domain and "Learn more". With no image_url the ad keeps a
 // plain patterned background (.display-ad without .display-ad-img).
+// An ad's link only if it's an absolute http(s) URL -- never javascript: or
+// data:, which would run in this page when clicked. Null otherwise.
+function safeDisplayAdUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 function renderDisplayAd(adSpace) {
   const a = document.createElement('a');
   a.className = 'display-ad';
-  a.href = adSpace.click_through_url || '#';
-  if (adSpace.click_through_url) {
+  const clickUrl = safeDisplayAdUrl(adSpace.click_through_url);
+  a.href = clickUrl || '#';
+  if (clickUrl) {
     a.target = '_blank';
     a.rel = 'noreferrer noopener sponsored';
   }
@@ -466,7 +478,7 @@ function renderDisplayAd(adSpace) {
 
   let domain = '';
   try {
-    domain = adSpace.click_through_url ? new URL(adSpace.click_through_url).hostname.replace(/^www\./, '') : '';
+    domain = clickUrl ? new URL(clickUrl).hostname.replace(/^www\./, '') : '';
   } catch {
     // Not a full URL -- no domain line.
   }

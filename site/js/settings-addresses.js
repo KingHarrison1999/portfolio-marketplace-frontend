@@ -45,7 +45,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function loadAddresses() {
     const { addresses, error } = await window.MarketplaceAddresses.fetchAddresses();
     if (error) {
-      listEl.innerHTML = `<p class="address-empty-note">${error}</p>`;
+      listEl.innerHTML = '<p class="address-empty-note"></p>';
+      listEl.firstChild.textContent = error;
       return;
     }
 

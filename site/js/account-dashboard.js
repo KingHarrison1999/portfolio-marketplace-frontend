@@ -58,9 +58,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       tr.innerHTML = `
         <td>#${order.id.slice(0, 8)}</td>
         <td>${dateText}</td>
-        <td><span class="status-badge ${badgeClass}">${statusLabel}</span></td>
+        <td><span class="status-badge ${badgeClass}"></span></td>
         <td>£${Number(order.total).toFixed(2)}</td>
       `;
+      // The label can fall back to the raw status string: text, not HTML.
+      tr.querySelector('.status-badge').textContent = statusLabel;
 
       tbody.appendChild(tr);
     }

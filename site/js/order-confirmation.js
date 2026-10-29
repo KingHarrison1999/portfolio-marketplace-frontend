@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const label = statusLabels[order.status] || order.status;
 
       const heading = document.createElement('h2');
-      heading.innerHTML = `Order <span class="order-confirmation-id">#${order.id.slice(0, 8).toUpperCase()}</span> <span class="status-badge ${badgeClass}">${label}</span>`;
+      heading.innerHTML = `Order <span class="order-confirmation-id">#${order.id.slice(0, 8).toUpperCase()}</span> <span class="status-badge ${badgeClass}">${escapeHtml(label)}</span>`;
       card.appendChild(heading);
 
       const itemsWrap = document.createElement('div');
