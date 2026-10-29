@@ -474,7 +474,8 @@ body.theme-dark .offcanvas .mobile-nav ul li a.accordion-all {
 /* ---------- Floating search button ---------- */
 
 .floating-search-btn {
-  --fsb-bottom: 1.25rem;
+  --fsb-base: 20px; /* resting gap; masthead.js lifts --fsb-bottom above the footer */
+  --fsb-bottom: var(--fsb-base);
   position: fixed;
   right: 1.25rem;
   bottom: var(--fsb-bottom);
@@ -494,7 +495,11 @@ body.theme-dark .offcanvas .mobile-nav ul li a.accordion-all {
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 10px 25px color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: background 200ms ease, box-shadow 200ms ease, transform 200ms ease, opacity 200ms ease, visibility 200ms ease;
+  transition: background 200ms ease, box-shadow 200ms ease, transform 200ms ease, opacity 200ms ease, visibility 200ms ease, bottom 350ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-search-btn { transition: none; }
 }
 
 .floating-search-btn i {

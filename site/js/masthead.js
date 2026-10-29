@@ -768,14 +768,13 @@ ${toggleKnob}        </button>
     });
 
     // Step aside (fade out) while something clickable scrolls underneath the
-    // button: the footer's "READY TO START?" heading and newsletter form on
-    // every page, listing.html's Buy / Add to Cart buttons on phones, and the
+    // button: listing.html's Buy / Add to Cart buttons on phones, and the
     // homepage's Buy Now / Sell Now buttons, the Sell panel's headline (it
     // sits near the panel's bottom edge), Popular This Week arrows and photo
     // card labels ("New Arrivals", "Winter"...).
     const obstacles = Array.from(
       document.querySelectorAll(
-        '.footer-cta-band .cta-text, .newsletter, .purchase-panel-actions, .home-split .split-btn, .split-sell .split-title, .popular-week .carousel-btn, .photo-card-label',
+        '.purchase-panel-actions, .home-split .split-btn, .split-sell .split-title, .popular-week .carousel-btn, .photo-card-label',
       ),
     );
     // No scroll listener: an IntersectionObserver whose root is shrunk (by
@@ -824,6 +823,32 @@ ${toggleKnob}        </button>
         });
       });
       observe();
+    }
+
+    // Rise above the footer: once the copyright bar is on screen the button
+    // lifts (CSS transitions `bottom`) to sit the usual gap above the top of
+    // the footer, so it never covers any of it. The lift is measured from the
+    // page end, where scrolling stops, so it doesn't depend on scroll position.
+    const footer = document.querySelector('.site-footer');
+    const bar = footer && footer.querySelector('.hk-footer');
+    if (bar && 'IntersectionObserver' in window) {
+      let barVisible = false;
+      const lift = () => {
+        let bottom = '';
+        if (barVisible) {
+          const base = parseFloat(getComputedStyle(btn).getPropertyValue('--fsb-base')) || 20;
+          const footerTop = footer.getBoundingClientRect().top + window.scrollY;
+          const fromEnd = document.documentElement.scrollHeight - footerTop + base;
+          // A footer taller than the screen can't be cleared; stay on screen.
+          bottom = `${Math.min(fromEnd, window.innerHeight - btn.offsetHeight - base)}px`;
+        }
+        btn.style.setProperty('--fsb-bottom', bottom);
+      };
+      new IntersectionObserver((entries) => {
+        barVisible = entries[entries.length - 1].isIntersecting;
+        lift();
+      }).observe(bar);
+      window.addEventListener('resize', lift);
     }
 
     // Homepage: the hero already has a search bar, so the floating button
