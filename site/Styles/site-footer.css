@@ -344,6 +344,23 @@ body > main.container {
   margin: 0;
 }
 
+.hk-footer .copyright a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hk-footer .copyright a:hover {
+  text-decoration: underline;
+}
+
+.hk-footer .copyright a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* Footer Responsive - Mobile (max-width: 639px): the Office/Quick Links
    row collapses to one column, trading the vertical divider between
    them for a top rule, same as the divider between rows elsewhere in
