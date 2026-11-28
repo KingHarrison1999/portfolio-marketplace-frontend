@@ -833,16 +833,22 @@ ${toggleKnob}        </button>
     const bar = footer && footer.querySelector('.hk-footer');
     if (bar && 'IntersectionObserver' in window) {
       let barVisible = false;
+      const headerClearance = 80; // sticky header plus a gap
       const lift = () => {
         let bottom = '';
+        let hide = false;
         if (barVisible) {
           const base = parseFloat(getComputedStyle(btn).getPropertyValue('--fsb-base')) || 20;
           const footerTop = footer.getBoundingClientRect().top + window.scrollY;
           const fromEnd = document.documentElement.scrollHeight - footerTop + base;
-          // A footer taller than the screen can't be cleared; stay on screen.
-          bottom = `${Math.min(fromEnd, window.innerHeight - btn.offsetHeight - base)}px`;
+          // A footer taller than the screen can't be cleared (the button would end
+          // up over the sticky header), so hide it there instead of pinning it.
+          const room = window.innerHeight - btn.offsetHeight - base - headerClearance;
+          if (fromEnd <= room) bottom = `${fromEnd}px`;
+          else hide = true;
         }
         btn.style.setProperty('--fsb-bottom', bottom);
+        btn.classList.toggle('is-footer-hidden', hide && !isOpen());
       };
       new IntersectionObserver((entries) => {
         barVisible = entries[entries.length - 1].isIntersecting;

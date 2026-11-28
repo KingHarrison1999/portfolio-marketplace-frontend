@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://portfolio-marketplace-backend-production.up.railway.app" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="Images/hero-vintage.webp" fetchpriority="high" />
   <link rel="stylesheet" href="Styles/home.css" />
   <link rel="stylesheet" href="Styles/hero.css" />
   <link rel="stylesheet" href="Styles/site-footer.css" />
@@ -52,7 +53,7 @@
           </span>
         </a>
         <a class="slide" href="browse.html">
-          <img class="slide-img" src="Images/hero-beach-1280.webp" srcset="Images/hero-beach-1280.webp 1280w, Images/hero-beach-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: center 70%" />
+          <img class="slide-img" data-src="Images/hero-beach-1280.webp" data-srcset="Images/hero-beach-1280.webp 1280w, Images/hero-beach-1920.webp 1920w" sizes="100vw" alt="" decoding="async" style="object-position: center 70%" />
           <span class="slide-caption">
             <span class="slide-title">Loud Shirts, Quiet Beaches</span>
             <span class="slide-sub">Holiday prints that have already seen a few sunsets.</span>
@@ -60,7 +61,7 @@
           </span>
         </a>
         <a class="slide" href="browse.html">
-          <img class="slide-img" src="Images/hero-shoes-1280.webp" srcset="Images/hero-shoes-1280.webp 1280w, Images/hero-shoes-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" />
+          <img class="slide-img" data-src="Images/hero-shoes-1280.webp" data-srcset="Images/hero-shoes-1280.webp 1280w, Images/hero-shoes-1920.webp 1920w" sizes="100vw" alt="" decoding="async" />
           <span class="slide-caption">
             <span class="slide-title">Already Broken In</span>
             <span class="slide-sub">Boots and shoes with the hard miles done for you.</span>
@@ -68,7 +69,7 @@
           </span>
         </a>
         <a class="slide" href="browse.html">
-          <img class="slide-img" src="Images/hero-winter-1280.webp" srcset="Images/hero-winter-1280.webp 1280w, Images/hero-winter-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: center 30%" />
+          <img class="slide-img" data-src="Images/hero-winter-1280.webp" data-srcset="Images/hero-winter-1280.webp 1280w, Images/hero-winter-1920.webp 1920w" sizes="100vw" alt="" decoding="async" style="object-position: center 30%" />
           <span class="slide-caption">
             <span class="slide-title">Knit Happens</span>
             <span class="slide-sub">Scarves, bobbles and big coats for when it does.</span>
@@ -76,7 +77,7 @@
           </span>
         </a>
         <a class="slide" href="browse.html">
-          <img class="slide-img" src="Images/hero-summer.webp" alt="" loading="lazy" decoding="async" style="object-position: center 60%" />
+          <img class="slide-img" data-src="Images/hero-summer.webp" alt="" decoding="async" style="object-position: center 60%" />
           <span class="slide-caption">
             <span class="slide-title">Sun&rsquo;s Out, Thrift&rsquo;s Out</span>
             <span class="slide-sub">Warm-weather finds that cost less than the petrol.</span>
@@ -84,7 +85,7 @@
           </span>
         </a>
         <a class="slide" href="browse.html">
-          <img class="slide-img" src="Images/hero-glasses-1280.webp" srcset="Images/hero-glasses-1280.webp 1280w, Images/hero-glasses-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" />
+          <img class="slide-img" data-src="Images/hero-glasses-1280.webp" data-srcset="Images/hero-glasses-1280.webp 1280w, Images/hero-glasses-1600.webp 1600w" sizes="100vw" alt="" decoding="async" />
           <span class="slide-caption">
             <span class="slide-title">Throwing Shade Since &rsquo;74</span>
             <span class="slide-sub">Sunglasses and accessories with a past.</span>
@@ -349,6 +350,12 @@
     (function () {
       // The masthead nav, off-canvas menu and floating search button are
       // wired by js/masthead.js.
+
+      // Hero slides after the first load once the page has loaded, so they don't compete with the first image.
+      window.addEventListener('load', () => document.querySelectorAll('img[data-src]').forEach((img) => {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+      }));
 
       // Hero carousel: auto-advance + clickable dots
       const heroSlides = document.getElementById('hero-slides');

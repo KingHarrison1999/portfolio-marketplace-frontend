@@ -525,6 +525,7 @@ body.theme-dark .floating-search-btn:focus-visible {
 /* is-hidden: homepage hero search in view. is-dodging: the footer
    newsletter form or listing.html's purchase buttons are underneath it. */
 .floating-search-btn.is-hidden,
+.floating-search-btn.is-footer-hidden,
 .floating-search-btn.is-dodging {
   opacity: 0;
   visibility: hidden;
