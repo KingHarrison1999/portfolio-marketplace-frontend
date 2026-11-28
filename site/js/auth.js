@@ -35,6 +35,13 @@ async function getSession() {
 // back to an unauthenticated request if there's no session, rather than
 // throwing, so callers can rely on the backend's own 401 handling.
 async function fetchWithAuth(path, options = {}) {
+  // A public GET the page already started in its <head> (window.__early, see the inline
+  // script in index/browse/listing.html): reuse it instead of waiting for the session check.
+  const early = !options.method && window.__early && window.__early[path];
+  if (early && Date.now() - early.t < 10000) {
+    const res = await early.r;
+    if (res) return res.clone();
+  }
   const session = await getSession();
   const headers = new Headers(options.headers || {});
   if (session) {

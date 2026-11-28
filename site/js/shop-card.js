@@ -63,7 +63,9 @@
       // few (render's eager option) are in view and load straight away.
       img.loading = eager ? 'eager' : 'lazy';
       img.decoding = 'async';
-      fadeIn(img);
+      // eager: 'high' marks the likely LCP photos: top priority, and no blur-up so they paint at once.
+      if (eager === 'high') img.fetchPriority = 'high';
+      else fadeIn(img);
       media.appendChild(img);
     } else {
       const imagePlaceholder = document.createElement('div');

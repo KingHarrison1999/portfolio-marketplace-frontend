@@ -14,10 +14,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://portfolio-marketplace-backend-production.up.railway.app" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://wtjhtsjvbmkanjvgnxvs.supabase.co" />
+  <script>
+    // Start the first API calls now, before the deferred scripts download. Anonymous visitors only
+    // (a signed-in request needs a token); js/auth.js fetchWithAuth picks these up.
+    (function () {
+      var h = location.hostname;
+      if (h === "localhost" || h === "127.0.0.1") return;
+      try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token/.test(localStorage.key(i))) return; } catch (e) { return; }
+      var api = "https://portfolio-marketplace-backend-production.up.railway.app", early = (window.__early = {});
+      function get(p) { early[p] = { t: Date.now(), r: fetch(api + p).catch(function () { return null; }) }; return early[p].r; }
+      if (!location.search) get("/api/listings?sort=newest&page=1&limit=24");
+      get("/api/listings?limit=100");
+      get("/api/categories");
+    })();
+  </script>
+  <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/merriweather-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>@font-face{font-family:"Merriweather";font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/merriweather-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <style>.masthead-placeholder{height:54.19px}@media(min-width:1024px){.masthead-placeholder{height:58.19px}}</style>
   <link rel="stylesheet" href="Styles/main.compiled.css" />
   <link rel="stylesheet" href="Styles/site-footer.css" />
   <link rel="stylesheet" href="Styles/tokens.css" />
@@ -37,7 +53,9 @@
 </head>
 <body class="theme-light" data-content-pending>
   <div id="site-announcement-banner" class="site-announcement-banner" hidden></div>
-  <script src="js/masthead.js"></script>
+  <script>try{if(localStorage.getItem("marketplace-theme")==="dark")document.body.classList.add("theme-dark")}catch(e){}</script>
+  <div class="masthead-placeholder" aria-hidden="true"></div>
+  <script src="js/masthead.js" defer></script>
 
   <main id="main">
 

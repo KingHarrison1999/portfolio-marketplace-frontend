@@ -156,6 +156,9 @@ ${toggleKnob}        </button>
     </form>
   </div>`;
 
+  // The pages that load this script with `defer` hold the header's space with a placeholder.
+  const placeholder = script.previousElementSibling;
+  if (placeholder && placeholder.classList.contains('masthead-placeholder')) placeholder.remove();
   script.insertAdjacentHTML('beforebegin', markup);
 
   // First focusable element on the page (before the announcement banner), so
