@@ -29,7 +29,7 @@
   const year = new Date().getFullYear();
 
   // The one place the contact address lives (footer and privacy.html).
-  const CONTACT_EMAIL = 'kingharrison1999@gmail.com';
+  const CONTACT_EMAIL = 'harrison@progress-dev.com';
 
   const markup = `
   <footer class="site-footer">
