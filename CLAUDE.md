@@ -117,3 +117,11 @@ from old client-era branding) with no connection to this project's real content 
 history. **The Cloudflare Worker above
 (portfolio-marketplace-frontend.kingharrison1999.workers.dev) is the only host serving current,
 real content going forward.**
+
+## Fonts and icons are self-hosted
+- Fonts: `site/fonts/` (Merriweather, Source Sans 3, latin variable), `@font-face` inlined in each page's head.
+- Icons: `site/Styles/icons.css` + subset fonts in `site/fonts/fa-*-subset.woff2` replace the Font Awesome kit.
+  Only the icons in use are included. A new icon needs a `.fa-<name>{--fa:"\f..."}` rule and its glyph added to
+  the subset fonts (`python -m fontTools.subset` on the Font Awesome Free 6.7.2 woff2 with `--unicodes`).
+- `js/vendor/supabase.js` is supabase-js 2.112.4 (was the jsDelivr copy).
+- index/browse/listing start their first API calls in an inline head script (`window.__early`, used by `fetchWithAuth`).

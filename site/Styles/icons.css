@@ -1,0 +1,44 @@
+/* The icons the site uses, from Font Awesome Free 6.7.2 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT;
+   https://fontawesome.com/license/free). Replaces the Font Awesome kit script: same-origin, subset fonts.
+   New icon? Add its rule and re-subset the fonts (see CLAUDE.md). */
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(/fonts/fa-solid-900-subset.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:block;src:url(/fonts/fa-brands-400-subset.woff2) format("woff2")}
+.fa-solid,.fa-brands{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-style:normal;font-variant:normal;line-height:1;text-rendering:auto}
+.fa-solid::before,.fa-brands::before{content:var(--fa)}
+.fa-solid{font-family:"Font Awesome 6 Free";font-weight:900}
+.fa-brands{font-family:"Font Awesome 6 Brands";font-weight:400}
+.fa-arrow-right{--fa:"\f061"}
+.fa-bag-shopping{--fa:"\f290"}
+.fa-bars{--fa:"\f0c9"}
+.fa-boxes-stacked{--fa:"\f468"}
+.fa-camera{--fa:"\f030"}
+.fa-cart-shopping{--fa:"\f07a"}
+.fa-check{--fa:"\f00c"}
+.fa-chevron-down{--fa:"\f078"}
+.fa-chevron-left{--fa:"\f053"}
+.fa-chevron-right{--fa:"\f054"}
+.fa-circle-check{--fa:"\f058"}
+.fa-circle-exclamation{--fa:"\f06a"}
+.fa-circle-info{--fa:"\f05a"}
+.fa-circle-xmark{--fa:"\f057"}
+.fa-copyright{--fa:"\f1f9"}
+.fa-gauge{--fa:"\f624"}
+.fa-gear{--fa:"\f013"}
+.fa-image{--fa:"\f03e"}
+.fa-magnifying-glass{--fa:"\f002"}
+.fa-percent{--fa:"\25"}
+.fa-receipt{--fa:"\f543"}
+.fa-rectangle-ad{--fa:"\f641"}
+.fa-right-from-bracket{--fa:"\f2f5"}
+.fa-rotate-left{--fa:"\f2ea"}
+.fa-store{--fa:"\f54e"}
+.fa-tag{--fa:"\f02b"}
+.fa-tags{--fa:"\f02c"}
+.fa-truck{--fa:"\f0d1"}
+.fa-user{--fa:"\f007"}
+.fa-user-shield{--fa:"\f505"}
+.fa-users{--fa:"\f0c0"}
+.fa-xmark{--fa:"\f00d"}
+.fa-x-twitter{--fa:"\e61b"}
+.fa-instagram{--fa:"\f16d"}
+.fa-facebook-f{--fa:"\f39e"}
