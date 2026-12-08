@@ -2,7 +2,7 @@
   "name": "marketplace-frontend",
   "private": true,
   "scripts": {
-    "build:css": "sass \"site/sass/main.scss\" \"site/Styles/main.compiled.css\"",
+    "build:css": "sass \"site/sass/main.scss\" \"site/Styles/main.compiled.css\" && node check-csp.js",
     "watch:css": "sass --watch \"site/sass/main.scss\" \"site/Styles/main.compiled.css\""
   },
   "devDependencies": {

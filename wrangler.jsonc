@@ -5,6 +5,7 @@
   "name": "portfolio-marketplace-frontend",
   "compatibility_date": "2026-10-12",
   "assets": {
-    "directory": "./site"
+    "directory": "./site",
+    "not_found_handling": "404-page"
   }
 }

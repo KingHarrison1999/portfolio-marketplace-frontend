@@ -125,3 +125,9 @@ real content going forward.**
   the subset fonts (`python -m fontTools.subset` on the Font Awesome Free 6.7.2 woff2 with `--unicodes`).
 - `js/vendor/supabase.js` is supabase-js 2.112.4 (was the jsDelivr copy).
 - index/browse/listing start their first API calls in an inline head script (`window.__early`, used by `fetchWithAuth`).
+
+## Security headers
+
+`site/_headers` sets HSTS, CSP and the rest on every asset. Editing an inline `<script>` changes its
+sha256: `npm run build:css` runs `check-csp.js`, which fails and prints the hash to use. No `on*=`
+attributes. A new third-party host needs adding to the CSP. Inline styles are allowed.
